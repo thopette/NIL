@@ -209,6 +209,39 @@ details.how .in{padding:0 16px 12px}details.how ol{margin:4px 0;padding-left:20p
 .kpin button{font:700 15px Barlow,sans-serif;background:var(--deep);color:#fff;border:0;border-radius:999px;padding:10px 18px;min-height:44px;cursor:pointer}
 .kpin .err{color:var(--red);font-weight:600;font-size:14px;flex-basis:100%}
 .kpin .ok{font-size:15px;flex-basis:100%}
+
+.kreg{background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:var(--sh);padding:18px}
+.klock{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center}
+.klock .lk{flex:none;width:48px;height:48px;border-radius:14px;background:var(--ice);display:grid;place-items:center}
+.klock .lk svg{width:24px;height:24px;stroke:var(--head);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.klock p{margin:0;flex:1 1 260px}
+.klock form{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.klock input{font:600 20px Barlow,sans-serif;letter-spacing:.3em;width:7em;text-align:center;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:44px}
+.kb{font:700 15px Barlow,sans-serif;border:0;border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer;background:var(--deep);color:#fff;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+.kb.sec{background:var(--ice);color:var(--head)}.kb.sm{min-height:36px;padding:6px 12px;font-size:14px}
+.kb.danger{background:var(--redbg);color:var(--red)}
+.kb:disabled{opacity:.6;cursor:wait}
+.kmsg{flex-basis:100%;font-size:14px;font-weight:600;margin:0}.kmsg.err{color:var(--red)}
+.ktool{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.ktool input[type=search]{flex:1 1 220px;font:16px Barlow,sans-serif;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);min-height:44px}
+.kchips{display:flex;gap:6px;flex-wrap:wrap}
+.kchips button{font:700 14px Barlow,sans-serif;border:1px solid var(--line);background:var(--paper);color:var(--head);border-radius:999px;padding:6px 12px;min-height:36px;cursor:pointer}
+.kchips button.on{background:var(--head);color:var(--paper);border-color:var(--head)}
+.kform{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px 14px;background:var(--ice);border-radius:14px;padding:14px 16px;margin-bottom:14px}
+.kform label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600;color:var(--mut)}
+.kform input,.kform select{font:16px Barlow,sans-serif;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);min-height:44px}
+.kform .wide{grid-column:1/-1}
+.kform .act{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}
+.kcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px}
+.kc{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--bg);display:flex;flex-direction:column;gap:4px}
+.kc .top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.kc b{font:700 20px/1.1 "Barlow Condensed",sans-serif;color:var(--head)}
+.kc .ty{font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.ty.Kanonvakt{background:#e3edfb;color:#12398a}.ty.Teknisk{background:#dff4ec;color:#0f6e56}.ty.NIL{background:#fde7e9;color:#b3122a}.ty.Annet{background:#eceef1;color:#53657a}
+.kc a{font-weight:700;text-decoration:none;font-size:15px;overflow-wrap:anywhere}
+.kc .kn{font-size:14px;color:var(--mut)}
+.kc .ed{display:flex;gap:6px;margin-top:6px}
+.kempty{color:var(--mut);padding:10px 2px}
 /* PRAKTISK INFO */
 .subnav{position:sticky;top:var(--barh,66px);z-index:25;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:8px max(5vw,18px)}
 .subnav .wrap{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
@@ -322,7 +355,7 @@ footer b{color:#fff;font:700 20px "Barlow Condensed",sans-serif;display:block;ma
 </svg>
 <div class="inner"><div class="wrap">
 <div class="brand"><div class="logo" data-logo>NIL</div><div><b>Nittedal IL</b>Snøproduksjon Sørli</div></div>
-<div class="pill"><i></i>Utkast v1.6 – under arbeid</div>
+<div class="pill"><i></i>Utkast v1.7 – under arbeid</div>
 <h1>Snøproduksjon, <span>steg for steg</span></h1>
 <p class="lead">Slik kobler du opp og ned de to TechnoAlpin TR8-kanonene og pumpeanlegget. Laget for frivillige – du trenger ingen forkunnskaper.</p>
 <div class="search hsearch"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.8-4.8"/></svg><input type="search" placeholder="Søk – f.eks. H4, drenering, ventil" autocomplete="off" aria-label="Søk i manualen"><div class="res"></div></div>
@@ -453,11 +486,26 @@ footer b{color:#fff;font:700 20px "Barlow Condensed",sans-serif;display:block;ma
 </div>
 
 <div class="sec" id="kontakt"><h3><svg><use href="#i-phone"/></svg>Kontakter</h3>
-<p class="sub">Hvem du kan ringe – frivillige, tekniske og leverandør.</p>
-<div class="klist"><p><b>Kontaktlisten</b> ligger i et eget regneark som bare frivillige har tilgang til, så telefonnumre ikke ligger åpent på nettet. Du trenger en kode for å åpne den. Legg gjerne inn deg selv.
-<span class="ktypes"><span>Kanonvakt</span><span>Teknisk</span><span>NIL</span><span>Annet</span></span></p>
-<button type="button" class="kbtn" id="kbtn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Åpne kontaktlisten</span></button>
-<form class="kpin" id="kpin" autocomplete="off"><label for="kpinin">Kode</label><input id="kpinin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" aria-label="Kode for kontaktlisten"><button type="submit">Lås opp</button><div class="err" id="kerr" hidden>Feil kode. Prøv igjen.</div><div class="ok" id="kok" hidden></div></form></div>
+<p class="sub">Hvem du kan ringe – frivillige, tekniske og leverandør. Legg gjerne inn deg selv.</p>
+<div class="kreg" id="kreg">
+<div class="klock" id="klock"><div class="lk"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
+<p><b>Kontaktregisteret</b> er låst så telefonnumre ikke ligger åpent på nettet. Skriv koden for å se, legge til og endre kontakter.</p>
+<form id="kpin" autocomplete="off"><input id="kpinin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" aria-label="Kode"><button class="kb" type="submit">Lås opp</button></form>
+<p class="kmsg" id="kmsg" hidden></p></div>
+<div id="kopen" hidden>
+<div class="ktool"><input type="search" id="ksok" placeholder="Søk i kontakter" aria-label="Søk i kontakter">
+<div class="kchips" id="kchips"><button type="button" class="on" data-t="">Alle</button><button type="button" data-t="Kanonvakt">Kanonvakt</button><button type="button" data-t="Teknisk">Teknisk</button><button type="button" data-t="NIL">NIL</button><button type="button" data-t="Annet">Annet</button></div>
+<button type="button" class="kb" id="knew">+ Ny kontakt</button><a class="kb sec sm" id="ksheet" hidden target="_blank" rel="noopener">Regnearket</a><button type="button" class="kb sec sm" id="klockbtn">Lås</button></div>
+<form class="kform" id="kform" hidden autocomplete="off">
+<label>Navn<input name="navn" required maxlength="80"></label>
+<label>Telefon<input name="telefon" type="tel" maxlength="30"></label>
+<label>E-post<input name="epost" type="email" maxlength="100"></label>
+<label>Type kontakt<select name="type"><option>Kanonvakt</option><option>Teknisk</option><option>NIL</option><option>Annet</option></select></label>
+<label class="wide">Merknad<input name="merknad" maxlength="200"></label>
+<div class="act"><button class="kb" type="submit">Lagre</button><button class="kb sec" type="button" id="kcancel">Avbryt</button></div></form>
+<p class="kmsg" id="kstat" hidden></p>
+<div class="kcards" id="kcards"></div></div>
+</div>
 <h4 class="mini">Support og nødnummer</h4>
 <div class="kgrid">
 <div class="kcard"><b>TechnoAlpin service</b><div class="row"><span>Telefon</span><a href="tel:+390471550534">+39 0471 550 534</a></div><div class="row"><span>E-post</span><a href="mailto:service@technoalpin.com">service@technoalpin.com</a></div><small>Internasjonal hotline og fjernsupport. Utvidet åpningstid i sesongen.</small></div>
@@ -537,7 +585,7 @@ footer b{color:#fff;font:700 20px "Barlow Condensed",sans-serif;display:block;ma
 
 <nav class="next" id="nextnav" aria-label="Forrige og neste"></nav>
 </div></main>
-<footer><div class="wrap"><b>Snøproduksjon Sørli</b>Nittedal IL · Utkast v1.6, 3. desember 2026. Ikke bruk som eneste instruks før innholdet er kontrollert.</div></footer>
+<footer><div class="wrap"><b>Snøproduksjon Sørli</b>Nittedal IL · Utkast v1.7, 3. desember 2026. Ikke bruk som eneste instruks før innholdet er kontrollert.</div></footer>
 </div>
 
 <script>
@@ -657,20 +705,55 @@ document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&mw.classList.contains('fs')&&!document.fullscreenElement)fsOff()});
 addEventListener('hashchange',()=>{if(mw.classList.contains('fs'))fsOff()});
 
-/* kontaktliste: lenken er kryptert med koden (AES-GCM, PBKDF2) */
+/* kontaktregister – data i Google-regnearket via Apps Script. Koden sjekkes hos Google. */
+const KONTAKT_API='';
 const KL={"s":"P2j7+4ylnlVLRbMAsbhI/A==","i":"l4Z6Ytv3vo4d5b8x","c":"Yzla1IZghl2UkM15QCJijYD4ue6bz7yjZDGhxNZodLcvfnjOLm/I3UcZcAp8wy2wDEe+k3iq+xrJqnOLqS0+GuS6MzD7p+7bOnDe1E1rX9I0pfSqX+RFUx/dRpsE1mOWcGoPT4ijlZY14LFUKfBJis1JQOUqBbwVw/WqGp8u"};
-{const kb=document.getElementById('kbtn'),kf=document.getElementById('kpin'),ki=document.getElementById('kpinin'),ke=document.getElementById('kerr'),ko=document.getElementById('kok');
+{const $=id=>document.getElementById(id);
+ const lockEl=$('klock'),openEl=$('kopen'),pinF=$('kpin'),pinI=$('kpinin'),msg=$('kmsg'),stat=$('kstat'),cards=$('kcards'),form=$('kform'),sok=$('ksok');
+ let PIN='',DATA=[],FILTER='',EDIT=null;
  const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
- async function dec(pin){const s=crypto.subtle,base=await s.importKey('raw',new TextEncoder().encode(pin),'PBKDF2',false,['deriveKey']);
+ async function sheetUrl(pin){const s=crypto.subtle,base=await s.importKey('raw',new TextEncoder().encode(pin),'PBKDF2',false,['deriveKey']);
    const key=await s.deriveKey({name:'PBKDF2',salt:b64(KL.s),iterations:600000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
-   return JSON.parse(new TextDecoder().decode(await s.decrypt({name:'AES-GCM',iv:b64(KL.i)},key,b64(KL.c))))}
- function show(d){kf.classList.add('open');ki.hidden=true;kf.querySelector('label').hidden=true;kf.querySelector('button').hidden=true;ke.hidden=true;ko.hidden=false;
-   ko.innerHTML=d.url?'<a class="kbtn" href="'+d.url.replace(/"/g,'&quot;')+'" target="_blank" rel="noopener">Åpne kontaktlisten i nytt vindu →</a>':'Koden er riktig, men lenken til kontaktlisten er ikke lagt inn ennå.'}
- kb.addEventListener('click',()=>{kf.classList.toggle('open');if(kf.classList.contains('open')&&!ki.hidden)ki.focus()});
- kf.addEventListener('submit',async e=>{e.preventDefault();ke.hidden=true;const btn=kf.querySelector('button');btn.disabled=true;btn.textContent='Sjekker …';
-   try{const d=await dec(ki.value.trim());try{sessionStorage.setItem('kl-ok',ki.value.trim())}catch(_){}show(d)}catch(_){ke.hidden=false;ki.select()}
-   btn.disabled=false;btn.textContent='Lås opp'});
- try{const p=sessionStorage.getItem('kl-ok');if(p)dec(p).then(d=>{show(d);kf.classList.remove('open')}).catch(()=>{})}catch(_){}
+   return JSON.parse(new TextDecoder().decode(await s.decrypt({name:'AES-GCM',iv:b64(KL.i)},key,b64(KL.c)))).url}
+ async function api(body){const r=await fetch(KONTAKT_API,{method:'POST',body:JSON.stringify(Object.assign({pin:PIN},body))});return r.json()}
+ const say=(el,txt,err)=>{el.textContent=txt;el.hidden=!txt;el.classList.toggle('err',!!err)};
+ const telHref=s=>'tel:'+String(s).replace(/[^0-9+]/g,'');
+ function render(){const q=sok.value.trim().toLowerCase();
+   const list=DATA.filter(k=>(!FILTER||k.type===FILTER)&&(!q||[k.navn,k.telefon,k.epost,k.merknad,k.type].join(' ').toLowerCase().includes(q)))
+     .sort((a,b)=>a.navn.localeCompare(b.navn,'no'));
+   cards.innerHTML=list.length?list.map(k=>`<article class="kc"><div class="top"><b>${esc(k.navn)}</b><span class="ty ${esc(k.type)}">${esc(k.type||'Annet')}</span></div>`+
+     (k.telefon?`<a href="${esc(telHref(k.telefon))}">${esc(k.telefon)}</a>`:'')+(k.epost?`<a href="mailto:${esc(k.epost)}">${esc(k.epost)}</a>`:'')+
+     (k.merknad?`<div class="kn">${esc(k.merknad)}</div>`:'')+
+     `<div class="ed"><button type="button" class="kb sec sm" data-e="${esc(k.id)}">Endre</button><button type="button" class="kb danger sm" data-d="${esc(k.id)}">Slett</button></div></article>`).join('')
+     :`<div class="kempty">${DATA.length?'Ingen treff.':'Ingen kontakter ennå. Trykk «+ Ny kontakt» for å legge inn den første.'}</div>`}
+ function setData(r){if(r&&r.ok){DATA=r.kontakter||[];render();return true}
+   say(stat,r&&r.feil==='sperret'?'For mange feil koder. Prøv igjen om 10 minutter.':'Noe gikk galt: '+(r&&r.feil||'ukjent feil'),true);return false}
+ async function unlock(pin,quiet){PIN=pin;
+   if(!KONTAKT_API){try{const u=await sheetUrl(pin);showOpen(u);say(stat,'Registeret er ikke koblet til ennå. Bruk regnearket så lenge.');cards.innerHTML='';$('knew').hidden=true;return true}catch(_){if(!quiet)say(msg,'Feil kode. Prøv igjen.',true);return false}}
+   try{const r=await api({handling:'liste'});
+     if(!r.ok){if(!quiet)say(msg,r.feil==='sperret'?'For mange feil koder. Prøv igjen om 10 minutter.':'Feil kode. Prøv igjen.',true);return false}
+     let u='';try{u=await sheetUrl(pin)}catch(_){}
+     showOpen(u);setData(r);return true}
+   catch(_){if(!quiet)say(msg,'Får ikke kontakt med registeret. Sjekk nettet og prøv igjen.',true);return false}}
+ function showOpen(u){lockEl.hidden=true;openEl.hidden=false;say(msg,'');const s=$('ksheet');if(u){s.href=u;s.hidden=false}try{sessionStorage.setItem('kl-ok',PIN)}catch(_){}}
+ pinF.addEventListener('submit',async e=>{e.preventDefault();const bt=pinF.querySelector('button');bt.disabled=true;bt.textContent='Sjekker …';say(msg,'');
+   await unlock(pinI.value.trim());bt.disabled=false;bt.textContent='Lås opp'});
+ $('klockbtn').addEventListener('click',()=>{PIN='';DATA=[];cards.innerHTML='';try{sessionStorage.removeItem('kl-ok')}catch(_){}openEl.hidden=true;lockEl.hidden=false;pinI.value=''});
+ sok.addEventListener('input',render);
+ $('kchips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;FILTER=b.dataset.t;$('kchips').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));render()});
+ function openForm(k){EDIT=k||null;form.hidden=false;form.reset();if(k)['navn','telefon','epost','type','merknad'].forEach(f=>form.elements[f].value=k[f]||'');
+   form.querySelector('button[type=submit]').textContent=k?'Lagre endringer':'Legg til';form.elements.navn.focus()}
+ $('knew').addEventListener('click',()=>openForm());$('kcancel').addEventListener('click',()=>{form.hidden=true;EDIT=null});
+ form.addEventListener('submit',async e=>{e.preventDefault();const k={};['navn','telefon','epost','type','merknad'].forEach(f=>k[f]=form.elements[f].value.trim());
+   if(!k.navn){say(stat,'Skriv inn navn.',true);return}
+   const bt=form.querySelector('button[type=submit]');bt.disabled=true;say(stat,'Lagrer …');
+   try{const r=await api(EDIT?{handling:'endre',kontakt:Object.assign(k,{id:EDIT.id})}:{handling:'ny',kontakt:k});if(setData(r)){form.hidden=true;say(stat,EDIT?'Endringen er lagret.':'Kontakten er lagt til.');EDIT=null}}
+   catch(_){say(stat,'Kunne ikke lagre. Prøv igjen.',true)}bt.disabled=false});
+ cards.addEventListener('click',async e=>{const eb=e.target.closest('[data-e]'),db=e.target.closest('[data-d]');
+   if(eb){openForm(DATA.find(k=>k.id===eb.dataset.e));form.scrollIntoView({block:'nearest'})}
+   if(db){if(db.dataset.sure!=='1'){db.dataset.sure='1';db.textContent='Bekreft sletting';setTimeout(()=>{if(db.isConnected){db.dataset.sure='';db.textContent='Slett'}},4000);return}
+     db.disabled=true;say(stat,'Sletter …');try{const r=await api({handling:'slett',id:db.dataset.d});if(setData(r))say(stat,'Kontakten er slettet.')}catch(_){say(stat,'Kunne ikke slette. Prøv igjen.',true)}}});
+ try{const p=sessionStorage.getItem('kl-ok');if(p)unlock(p,true)}catch(_){}
 }
 /* oppstart: alltid hovedmenyen, unntatt direkte kumlenker (QR) */
 if('scrollRestoration' in history)history.scrollRestoration='manual';
