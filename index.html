@@ -254,6 +254,7 @@ details.how .in{padding:0 16px 12px}details.how ol{margin:4px 0;padding-left:20p
 #info:not(.paged) .sec{display:none}
 #info.paged .ihome{display:none}
 .erf{margin-top:32px}
+.fbg{font:600 12px/1 Barlow,sans-serif;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:3px 8px;vertical-align:4px;margin-left:6px;letter-spacing:.02em}
 /* PRAKTISK INFO */
 .subnav{position:sticky;top:var(--barh,66px);z-index:25;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:8px max(5vw,18px)}
 .subnav .wrap{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
@@ -479,7 +480,7 @@ footer b{color:#fff;font:700 20px "Barlow Condensed",sans-serif;display:block;ma
 <li>Velg bruker <span class="tbd">brukernavn</span> og trykk pil høyre.</li>
 <li>Trykk <b>Stop</b> ved WLCP101 – Skistua eller WLCP102 – Hesteskoen.</li>
 <li>Sjekk at ventilsymbolet på linjen blir grått.</li></ol></div></details></div></li>
-<li><div class="card"><h4>Tøm vannrøret</h4>
+<li><div class="card"><h4>Tøm vannrøret <span class="fbg">forebyggende</span></h4>
 <p>For å få vannet ut må det komme inn luft i enden av røret. <b>Åpne derfor alltid den siste hydranten i kretsen.</b></p>
 <ul><li><b>Skistua:</b> åpne dreneringskrana i <span class="tag">Dreneringskummen</span>, og åpne <span class="tag">H2</span> (siste hydrant) så det kommer inn luft.</li>
 <li><b>Hesteskoen:</b> åpne dreneringsskruen i <span class="tag">Fordelings- og dreneringskummen</span> og på hydrantene med dråpe på kartet. Åpne siste hydrant på grenen du brukte, <span class="tag">H3</span> eller <span class="tag">H6</span>, så det kommer inn luft.</li>
@@ -603,10 +604,9 @@ footer b{color:#fff;font:700 20px "Barlow Condensed",sans-serif;display:block;ma
 <p class="sub">Ting vi tester ut i drift, og som kan føre til endringer i instruksen. Fortell hva du ser, så oppdaterer vi listen.</p>
 <div class="tbl"><table class="stack"><thead><tr><th>Tema</th><th>Hva vi tester</th><th>Erfaring så langt</th></tr></thead><tbody>
 <tr><td>Sildring i siste hydrant</td><td>Er det nødvendig å la siste hydrant (H2 eller H6) sildre når kanonen står på H1, H4 eller H5? Hvor liten åpning holder?</td><td><span class="tbd">ingen ennå</span></td></tr>
-<tr><td>Rekkefølge: pumpe og kraner</td><td>Bør krana i fordelings- og dreneringskummen åpnes før eller etter at pumpa startes?</td><td><b>Avklart:</b> Start pumpa først og vent til ventilen på PC-en er grønn (lukket). Åpne krana etterpå.</td></tr>
 <tr><td>Utlufting av slange</td><td>Er det nødvendig å lufte ut slangen før den kobles til kanonen?</td><td><span class="tbd">ingen ennå</span></td></tr>
 <tr><td>Tid til trykk</td><td>Hvor lang tid tar det fra Start på PC-en til ventilen blir grønn?</td><td><span class="tbd">ingen ennå</span></td></tr>
-<tr><td>Tømming</td><td>Blir kretsene helt tomme med dagens fremgangsmåte? Står det igjen vann noe sted?</td><td><span class="tbd">ingen ennå</span></td></tr>
+<tr><td>Tømming</td><td>Er manuell tømming av kretsene nødvendig? Rørene har varmekabler og god isolasjon. Fremgangsmåten i instruksen er forebyggende. Blir kretsene helt tomme når vi tømmer?</td><td><span class="tbd">ingen ennå</span></td></tr>
 </tbody></table></div></div>
 </div>
 </section>
