@@ -640,8 +640,7 @@ footer b{color:#fff;font:700 20px "Barlow Condensed",sans-serif;display:block;ma
 <p class="kmsg" id="kmsg" hidden></p></div>
 <div id="kopen" hidden>
 <div class="ktool"><input type="search" id="ksok" placeholder="Søk i kontakter" aria-label="Søk i kontakter">
-<div class="kchips" id="kchips"><button type="button" class="on" data-t="">Alle</button><button type="button" data-t="Kanonvakt">Kanonvakt</button><button type="button" data-t="Teknisk">Teknisk</button><button type="button" data-t="NIL">NIL</button><button type="button" data-t="Annet">Annet</button></div>
-<button type="button" class="kb" id="knew">+ Ny kontakt</button><a class="kb alt sm" id="ksheet" hidden target="_blank" rel="noopener">Regnearket</a><button type="button" class="kb alt sm" id="klockbtn">Lås</button></div>
+<button type="button" class="kb" id="knew">+ Ny kontakt</button></div>
 <form class="kform" id="kform" hidden autocomplete="off">
 <label>Navn<input name="navn" required maxlength="80"></label>
 <label>Telefon<input name="telefon" type="tel" maxlength="30"></label>
@@ -895,15 +894,12 @@ const KL={"s":"P2j7+4ylnlVLRbMAsbhI/A==","i":"l4Z6Ytv3vo4d5b8x","c":"Yzla1IZghl2
    if(!KONTAKT_API){try{const u=await sheetUrl(pin);showOpen(u);say(stat,'Registeret er ikke koblet til ennå. Bruk regnearket så lenge.');cards.innerHTML='';$('knew').hidden=true;return true}catch(_){if(!quiet)say(msg,'Feil kode. Prøv igjen.',true);return false}}
    try{const r=await api({handling:'liste'});
      if(!r.ok){if(!quiet)say(msg,r.feil==='sperret'?'For mange feil koder. Prøv igjen om 10 minutter.':'Feil kode. Prøv igjen.',true);return false}
-     let u='';try{u=await sheetUrl(pin)}catch(_){}
-     showOpen(u);setData(r);return true}
+     showOpen();setData(r);return true}
    catch(_){if(!quiet)say(msg,'Får ikke kontakt med registeret. Sjekk nettet og prøv igjen.',true);return false}}
- function showOpen(u){lockEl.hidden=true;openEl.hidden=false;$('kpub').hidden=true;say(msg,'');const s=$('ksheet');if(u){s.href=u;s.hidden=false}try{sessionStorage.setItem('kl-ok',PIN)}catch(_){}}
+ function showOpen(u){lockEl.hidden=true;openEl.hidden=false;$('kpub').hidden=true;say(msg,'');window.NILPIN=PIN}
  pinF.addEventListener('submit',async e=>{e.preventDefault();const bt=pinF.querySelector('button');bt.disabled=true;bt.textContent='Sjekker …';say(msg,'');
    await unlock(pinI.value.trim());bt.disabled=false;bt.textContent='Lås opp'});
- $('klockbtn').addEventListener('click',()=>{PIN='';DATA=[];cards.innerHTML='';try{sessionStorage.removeItem('kl-ok')}catch(_){}openEl.hidden=true;lockEl.hidden=false;pinI.value='';loadPub(true)});
  sok.addEventListener('input',render);
- $('kchips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;FILTER=b.dataset.t;$('kchips').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));render()});
  function openForm(k){EDIT=k||null;form.hidden=false;form.reset();if(k)['navn','telefon','epost','type','merknad'].forEach(f=>form.elements[f].value=k[f]||'');form.elements.apen.checked=!!(k&&k.apen);
    form.querySelector('button[type=submit]').textContent=k?'Lagre endringer':'Legg til';form.elements.navn.focus()}
  $('knew').addEventListener('click',()=>openForm());$('kcancel').addEventListener('click',()=>{form.hidden=true;EDIT=null});
@@ -924,20 +920,20 @@ const KL={"s":"P2j7+4ylnlVLRbMAsbhI/A==","i":"l4Z6Ytv3vo4d5b8x","c":"Yzla1IZghl2
        (k.telefon?`<a href="${esc(telHref(k.telefon))}">${esc(k.telefon)}</a>`:'')+(k.epost?`<a href="mailto:${esc(k.epost)}">${esc(k.epost)}</a>`:'')+'</article>').join('');
      $('kpub').hidden=false}catch(_){pubDone=false}}
  if('IntersectionObserver' in window)new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){loadPub();o.disconnect()}}).observe($('kreg'));
- try{const p=sessionStorage.getItem('kl-ok');if(p)unlock(p,true)}catch(_){}
+ // låst ved hver innlasting; låses opp av seg selv hvis koden alt er brukt i manualsøket i denne økten
+ addEventListener('hashchange',()=>{if(location.hash==='#kontakt'&&window.NILPIN&&openEl.hidden)unlock(window.NILPIN,true)});
 }
 /* søk i TR8-manualen – teksten ligger i Google-arket, koden sjekkes hos Google */
 {const $=id=>document.getElementById(id),f=$('mform'),pin=$('mpin'),q=$('mq'),st=$('mstat'),res=$('mres'),pdf=$('mpdf'),box=f.closest('.msok');
- let P='';try{P=sessionStorage.getItem('kl-ok')||''}catch(_){}
- if(P)box.classList.add('ok');
+ let P='';const syncP=()=>{P=P||window.NILPIN||'';box.classList.toggle('ok',!!P)};addEventListener('hashchange',syncP);
  const say=(t,e)=>{st.textContent=t;st.hidden=!t;st.classList.toggle('err',!!e)};
- async function sok(){const ord=q.value.trim();if(ord.length<2){say('Skriv minst to bokstaver.',true);return}
+ async function sok(){syncP();const ord=q.value.trim();if(ord.length<2){say('Skriv minst to bokstaver.',true);return}
    const kode=P||pin.value.trim();if(!kode){say('Skriv inn koden.',true);pin.focus();return}
    const bt=f.querySelector('button');bt.disabled=true;say('Søker …');res.innerHTML='';
    try{const r=await(await fetch(KONTAKT_API,{method:'POST',body:JSON.stringify({pin:kode,handling:'manual',q:ord})})).json();
-     if(!r.ok){if(r.feil==='kode'){P='';box.classList.remove('ok');try{sessionStorage.removeItem('kl-ok')}catch(_){}say('Feil kode. Prøv igjen.',true)}
+     if(!r.ok){if(r.feil==='kode'){P='';window.NILPIN='';box.classList.remove('ok');say('Feil kode. Prøv igjen.',true)}
        else say(r.feil==='sperret'?'For mange feil koder. Prøv igjen om 10 minutter.':r.feil==='handling'?'Manualsøket er ikke koblet til ennå.':'Noe gikk galt: '+r.feil,true);return}
-     P=kode;box.classList.add('ok');try{sessionStorage.setItem('kl-ok',kode)}catch(_){}
+     P=kode;window.NILPIN=kode;box.classList.add('ok');
      if(r.url){pdf.href=r.url;pdf.hidden=false}
      TERMS=ord.toLowerCase().split(/\s+/).filter(t=>t.length>=2);$('mread').hidden=true;res.hidden=false;
      const terms=ord.toLowerCase().split(/\s+/).filter(t=>t.length>=2);
@@ -960,7 +956,7 @@ const KL={"s":"P2j7+4ylnlVLRbMAsbhI/A==","i":"l4Z6Ytv3vo4d5b8x","c":"Yzla1IZghl2
  $('mprev').addEventListener('click',()=>{if(CUR>FIRST)les(CUR-1)});$('mnext').addEventListener('click',()=>{if(CUR<LAST)les(CUR+1)});
  $('mback').addEventListener('click',()=>{rd.hidden=true;res.hidden=false;res.scrollIntoView({block:'nearest',behavior:'smooth'})});
  f.addEventListener('submit',e=>{e.preventDefault();sok()});
- document.addEventListener('msok',e=>{q.value=e.detail||'';setTimeout(()=>{(P?q:pin).focus({preventScroll:true});if(P&&q.value)sok()},300)});
+ document.addEventListener('msok',e=>{syncP();q.value=e.detail||'';setTimeout(()=>{(P?q:pin).focus({preventScroll:true});if(P&&q.value)sok()},300)});
 }
 /* oppstart: alltid hovedmenyen, unntatt direkte kumlenker (QR) */
 if('scrollRestoration' in history)history.scrollRestoration='manual';
