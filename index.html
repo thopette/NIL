@@ -189,11 +189,17 @@ details.how .in{padding:0 16px 12px}details.how ol{margin:4px 0;padding-left:20p
 
 .kgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px;margin-top:12px}
 .kcard{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:var(--sh)}
-.kcard b{display:block;font:700 20px/1.1 "Barlow Condensed",sans-serif;color:var(--head);margin-bottom:6px}
+.kcard>b{display:block;font:700 20px/1.1 "Barlow Condensed",sans-serif;color:var(--head);margin-bottom:6px}
 .kcard .row{display:flex;gap:8px;align-items:baseline;font-size:15px;margin:3px 0;flex-wrap:wrap}
 .kcard .row span{color:var(--mut);min-width:58px}
 .kcard a{font-weight:700;text-decoration:none;white-space:nowrap}
 .kcard small{display:block;color:var(--mut);font-size:13px;margin-top:6px}
+.ksub{font:700 24px/1.1 "Barlow Condensed",sans-serif;color:var(--head);margin:30px 0 4px}
+.kp{margin:2px 0;font-size:15px}
+.kl{margin:4px 0 0;padding-left:20px;font-size:15px}.kl li{margin:4px 0}
+kbd{display:inline-block;font:700 13px/1 Barlow,system-ui,sans-serif;padding:4px 7px;border-radius:6px;border:1px solid var(--line);border-bottom-width:2px;background:var(--bg);color:var(--ink);vertical-align:1px}
+kbd.g{background:#2e9e4f;border-color:#1f7a3a;color:#fff}kbd.r{background:#d23b30;border-color:#a32b22;color:#fff}
+b.in{font-weight:700;color:var(--head)}
 .kcard.red{border-color:color-mix(in srgb,var(--red) 35%,transparent);background:var(--redbg)}.kcard.red b{color:var(--red)}
 .klist{display:flex;flex-wrap:wrap;align-items:center;gap:14px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:var(--sh)}
 .klist p{margin:0;flex:1 1 280px}
@@ -391,6 +397,7 @@ footer b{color:#fff;font:700 20px "Barlow Condensed",sans-serif;display:block;ma
 </div></div>
 <div class="vtop"><div class="wrap"><div class="kick" id="vkick"></div><h2 id="vname"></h2><p id="vlead"></p></div></div>
 <nav class="subnav" id="subnav" aria-label="Emner i Praktisk info" hidden><div class="wrap">
+<a href="#kanon"><svg><use href="#i-snow"/></svg>Snøkanonene</a>
 <a href="#kontakt"><svg><use href="#i-phone"/></svg>Kontakter</a>
 <a href="#hydranter"><svg><use href="#i-map"/></svg>Hydranter og kummer</a>
 <a href="#pc"><svg><use href="#i-pc"/></svg>PC-en</a>
@@ -495,9 +502,10 @@ footer b{color:#fff;font:700 20px "Barlow Condensed",sans-serif;display:block;ma
 
 
 
-<section class="view" id="info" data-k="Oppslag" data-t="Praktisk info / FAQ" data-l="Alt du kan slå opp: kontakter, hydranter og kummer, PC-en, feilsøking og ordliste." hidden>
+<section class="view" id="info" data-k="Oppslag" data-t="Praktisk info / FAQ" data-l="Alt du kan slå opp: snøkanonene, kontakter, hydranter og kummer, PC-en, feilsøking og ordliste." hidden>
 
 <div class="ihome" id="ihome">
+<a href="#kanon"><svg><use href="#i-snow"/></svg><b>Snøkanonene</b><span>TR8-AM: starte, stoppe og justere vinkel</span></a>
 <a href="#kontakt"><svg><use href="#i-phone"/></svg><b>Kontakter</b><span>Kontaktregister, support og nødnummer</span></a>
 <a href="#hydranter"><svg><use href="#i-map"/></svg><b>Hydranter og kummer</b><span>Navn, typer og kort for hver enkelt</span></a>
 <a href="#pc"><svg><use href="#i-pc"/></svg><b>PC-en</b><span>Logge inn, starte og stoppe pumpa</span></a>
@@ -505,7 +513,90 @@ footer b{color:#fff;font:700 20px "Barlow Condensed",sans-serif;display:block;ma
 <a href="#ord"><svg><use href="#i-book"/></svg><b>Ordliste</b><span>Ord og forkortelser</span></a>
 <a href="#apne"><svg><use href="#i-list"/></svg><b>Åpne punkter og erfaringer</b><span>Det som skal avklares og testes</span></a>
 </div>
-<div class="sec first" id="kontakt"><h3><svg><use href="#i-phone"/></svg>Kontakter</h3>
+<div class="sec first" id="kanon"><h3><svg><use href="#i-snow"/></svg>Snøkanonene</h3>
+<p class="sub">Vi har to TechnoAlpin TR8-AM. Her er det du trenger for å starte, stoppe, stille snøkvalitet og justere vinkelen. Teknisk oppsett tar de tekniske bidragsyterne seg av.</p>
+<div class="note warn"><svg><use href="#i-warn"/></svg><p><b>Stå ved siden av kanonen, ved kontrollpanelet.</b> Aldri foran eller bak turbinen. Viften går en stund etter at du har trykket stopp. Sjekk at det ikke er is i turbinen før start, og bruk hørselvern.</p></div>
+
+<h4 class="ksub">Aggregatet</h4>
+<div class="kgrid">
+<div class="kcard"><b>Kontrollpanel</b><p class="kp">Display og knapper bak en luke som låses med nøkkel. Her starter, stopper og stiller du kanonen.</p></div>
+<div class="kcard"><b>Hovedbryter</b><p class="kp">Sitter på el-skapet. <kbd>I</kbd> = på, <kbd>0</kbd> = av. Står den på <kbd>I</kbd>, tennes displayet.</p></div>
+<div class="kcard red"><b>Nødstopp</b><p class="kp">Rød knapp. Stopper kanonen med en gang. Displayet står fortsatt på, så slå av hovedbryteren etterpå.</p></div>
+<div class="kcard"><b>Reset</b><p class="kp">Nullstiller kanonen etter en feil eller en nødstopp. Finn og rett årsaken før du trykker reset. Kommer feilen tilbake, ta kontakt med de tekniske bidragsyterne.</p></div>
+<div class="kcard"><b>Lys</b><p class="kp">Arbeidslyset tennes når kanonen starter. Blinklyset blinker ved oppstart og når det er en feil.</p></div>
+</div>
+
+<h4 class="ksub">Displayet og knappene</h4>
+<div class="kgrid">
+<div class="kcard"><b>Knappene</b><ul class="kl">
+<li><kbd class="g">Start</kbd> starter kanonen.</li>
+<li><kbd class="r">Stop</kbd> stopper kanonen.</li>
+<li><kbd>▲</kbd> <kbd>▼</kbd> flytter mellom linjer og endrer en verdi.</li>
+<li><kbd>◀</kbd> <kbd>▶</kbd> går inn og ut av menyene.</li>
+<li><kbd>OK</kbd> bekrefter. <kbd>ESC</kbd> avbryter uten å lagre.</li></ul></div>
+<div class="kcard"><b>Menyene</b><ul class="kl">
+<li><b class="in">INFO</b> viser lufttemperatur, luftfuktighet, våtkuletemperatur (wetbulb), vanntrykk og vannmengde.</li>
+<li><b class="in">INNSTILLINGER</b> er der du velger driftsmodus og snøkvalitet og justerer vinkelen.</li>
+<li>Ikonet øverst til venstre viser om kanonen står på <b class="in">AUTO</b>.</li></ul></div>
+</div>
+<div class="ph" style="min-height:110px"><div><b>Bilde av displayet</b><span>Foto av kanonens display med knappene merket kommer.</span></div></div>
+
+<h4 class="ksub">Starte og stoppe</h4>
+<div class="kgrid">
+<div class="kcard"><b>Sett kanonen i auto</b><ol class="kl">
+<li>Hovedbryter på <kbd>I</kbd>.</li>
+<li>Gå til <b class="in">INNSTILLINGER › Driftsmodus</b>.</li>
+<li>Velg <b class="in">AUTO</b> og trykk <kbd>OK</kbd>.</li></ol>
+<small>Kanonen skal alltid stå på AUTO når vi lager snø. MANUELL er for teknisk personell.</small></div>
+<div class="kcard"><b>Starte</b><ol class="kl">
+<li>Displayet står på <b class="in">AUTO</b>.</li>
+<li>Snøkvalitet står på <b class="in">4 eller 5</b>.</li>
+<li>Trykk <kbd class="g">Start</kbd> og vent til turbinen blåser.</li>
+<li>Koble til vannslangen og åpne hydranten.</li></ol>
+<small>Hele rekkefølgen står i <a href="#start">Starte produksjon</a>.</small></div>
+<div class="kcard"><b>Stoppe</b><ol class="kl">
+<li>Trykk <kbd class="r">Stop</kbd>.</li>
+<li>Vent til kanonen står helt stille.</li>
+<li>Steng hydranten og fortsett med tømming.</li></ol>
+<small>Hele rekkefølgen står i <a href="#stopp">Stanse produksjon</a>.</small></div>
+</div>
+
+<h4 class="ksub" id="snokvalitet">Endre snøkvalitet</h4>
+<div class="kgrid">
+<div class="kcard"><b>Slik gjør du</b><ol class="kl">
+<li>Gå til <b class="in">INNSTILLINGER › Snøkvalitet</b>.</li>
+<li>Endre med <kbd>▲</kbd> <kbd>▼</kbd>.</li>
+<li>Trykk <kbd>OK</kbd> for å lagre.</li></ol>
+<small>Vi bruker normalt 4 eller 5.</small></div>
+<div class="kcard"><b>Hvis snøen er feil</b><ul class="kl">
+<li><b>For våt snø:</b> senk verdien med 1–2.</li>
+<li><b>For tørr snø:</b> øk verdien med 1–2.</li>
+<li>Endre litt om gangen, og se på snøen en stund før du endrer igjen.</li></ul>
+<small>Er det mildere enn ca. −1 °C, blir snøen våt uansett.</small></div>
+</div>
+
+<h4 class="ksub" id="vinkel">Justere vinkel</h4>
+<div class="kgrid">
+<div class="kcard"><b>Høyde (opp og ned)</b><ul class="kl">
+<li>Drei sveiven rundt til turbinen peker der du vil.</li>
+<li>Turbinen kan vippes fra 0° til 45°.</li>
+<li>Kjør alltid med <b>mer enn 10°</b>.</li></ul></div>
+<div class="kcard"><b>Side (sving)</b><ol class="kl">
+<li>Løft spaken nede ved understellet.</li>
+<li>Dytt kanonkroppen i retningen du vil ha den.</li>
+<li>Slipp spaken, så kanonen låser seg.</li></ol></div>
+</div>
+<div class="note warn"><svg><use href="#i-warn"/></svg><p><b>Sjekk slanger og rør under kanonen før du vrir den.</b> De må ikke komme i klem når kanonkroppen dreies.</p></div>
+
+<h4 class="ksub">Plassering</h4>
+<div class="kcard"><ul class="kl">
+<li>Omtrent i vater, ellers tømmer den seg ikke helt.</li>
+<li>Tenk på vindretningen.</li>
+<li>Det skal gå an å dra den ut med ATV eller traktor.</li></ul></div>
+<p class="kp" style="margin-top:14px;color:var(--mut);font-size:13px">Kort sammendrag med egne ord fra TechnoAlpins brukermanual for mobile automatiske viftekanoner (2023). Ved tvil gjelder manualen. Spør de tekniske bidragsyterne.</p>
+<div class="kcard" style="margin-top:12px"><b>Hele manualen</b><p class="kp">Den fullstendige manualen er en søkbar PDF i vår delte Google Disk-mappe. Den er bare tilgjengelig for de som er gitt tilgang. <span class="tbd">Lenke kommer</span></p></div>
+</div>
+<div class="sec" id="kontakt"><h3><svg><use href="#i-phone"/></svg>Kontakter</h3>
 <p class="sub">Hvem du kan ringe – frivillige, tekniske og leverandør. Legg gjerne inn deg selv.</p>
 <div class="kreg" id="kreg">
 <div class="klock" id="klock"><div class="lk"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
@@ -651,7 +742,7 @@ function spy(){}
 const infoV=document.getElementById('info');
 function infoPage(sec){const on=!!sec;infoV.classList.toggle('paged',on);infoV.querySelectorAll('.sec').forEach(s=>s.classList.toggle('cur',s===sec));
   chips.forEach(c=>c.classList.toggle('on',on&&c.getAttribute('href')==='#'+sec.id));
-  const c=chips.find(x=>x.classList.contains('on')),w=subnav.querySelector('.wrap');if(c)w.scrollTo({left:c.offsetLeft-16,behavior:'smooth'});
+  const c=chips.find(x=>x.classList.contains('on')),w=subnav.querySelector('.wrap');if(c){const r=c.getBoundingClientRect(),wr=w.getBoundingClientRect();if(r.left<wr.left||r.right>wr.right)w.scrollBy({left:r.left-wr.left-16,behavior:'smooth'})}
   const k=document.getElementById('vkick'),n=document.getElementById('vname'),l=document.getElementById('vlead');
   if(on){k.innerHTML='<a href="#info" style="color:inherit">Praktisk info / FAQ</a>';n.textContent=sec.querySelector('h3').textContent.trim();const s=sec.querySelector('.sub');l.textContent=s?s.textContent:'';document.title=n.textContent+' – Snøproduksjon'}}
 chips.forEach(c=>c.addEventListener('click',e=>{if(location.hash===c.getAttribute('href')){e.preventDefault();route()}}));
