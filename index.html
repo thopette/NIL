@@ -706,7 +706,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&mw.classList.contai
 addEventListener('hashchange',()=>{if(mw.classList.contains('fs'))fsOff()});
 
 /* kontaktregister – data i Google-regnearket via Apps Script. Koden sjekkes hos Google. */
-const KONTAKT_API='';
+const KONTAKT_API='https://script.google.com/macros/s/AKfycbxCB8y6wWZSS7M9iQrnruIlhmJkOBQxRrTElwpq57yMjCTjkbeyCAJkM6xE4XYl3b9x/exec';
 const KL={"s":"P2j7+4ylnlVLRbMAsbhI/A==","i":"l4Z6Ytv3vo4d5b8x","c":"Yzla1IZghl2UkM15QCJijYD4ue6bz7yjZDGhxNZodLcvfnjOLm/I3UcZcAp8wy2wDEe+k3iq+xrJqnOLqS0+GuS6MzD7p+7bOnDe1E1rX9I0pfSqX+RFUx/dRpsE1mOWcGoPT4ijlZY14LFUKfBJis1JQOUqBbwVw/WqGp8u"};
 {const $=id=>document.getElementById(id);
  const lockEl=$('klock'),openEl=$('kopen'),pinF=$('kpin'),pinI=$('kpinin'),msg=$('kmsg'),stat=$('kstat'),cards=$('kcards'),form=$('kform'),sok=$('ksok');
