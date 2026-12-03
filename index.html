@@ -56,7 +56,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{o
 .hero .lead{font-size:clamp(17px,1.6vw,20px);color:#d6e6f7;max-width:46ch;margin-top:14px}
 .hsearch{max-width:520px;margin-top:20px}
 .menu{position:relative;z-index:3;padding:28px max(5vw,18px) clamp(24px,5vh,48px)}
-.quick{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:14px}
+.quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 @media(max-width:1000px) and (min-width:761px){.quick{grid-template-columns:1fr 1fr}}
 .quick a{position:relative;display:flex;flex-direction:column;gap:10px;background:var(--paper);color:var(--ink);text-decoration:none;border-radius:20px;padding:22px 22px 20px;box-shadow:0 2px 4px rgba(7,26,51,.08),0 18px 40px rgba(7,26,51,.22);border:1px solid var(--line);transition:transform .2s}
 .quick a:hover{transform:translateY(-3px)}
@@ -166,6 +166,26 @@ details.how .in{padding:0 16px 12px}details.how ol{margin:4px 0;padding-left:20p
 @media(max-width:760px){.minfo{position:relative;left:auto;top:auto;width:auto;margin-top:12px}.maphint .wide{display:none}}
 @media(min-width:761px){.maphint .narrow{display:none}}
 
+
+.maptools{display:flex;justify-content:flex-end;margin:0 0 10px}
+.fsbtn,.fsclose{display:inline-flex;align-items:center;gap:8px;font:700 15px Barlow,sans-serif;color:#fff;background:var(--deep);border:0;border-radius:999px;padding:10px 16px 10px 12px;min-height:44px;cursor:pointer;box-shadow:var(--sh)}
+.fsbtn:hover,.fsclose:hover{background:#1d5aa5}
+.fsbtn svg,.fsclose svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.fsclose{display:none;position:absolute;right:14px;top:14px;z-index:7;background:rgba(6,25,54,.88);backdrop-filter:blur(6px)}
+.mapwrap.fs{position:fixed;inset:0;z-index:300;background:#e9eef2;display:flex}
+.mapwrap.fs .fsclose{display:inline-flex}
+.mapwrap.fs .mapscroll{flex:1;border:0;border-radius:0;box-shadow:none;overflow:auto;display:grid;place-items:center;background:#e9eef2;overscroll-behavior:contain}
+.mapwrap.fs .map{min-width:0;width:min(100vw,calc(100vh*1.778));width:min(100vw,calc(100dvh*1.778))}
+@media(max-width:760px),(max-height:520px){
+ .mapwrap.fs .mapscroll{display:block}
+ .mapwrap.fs .map{width:calc(100vh*1.778);width:calc(100dvh*1.778);height:100vh;height:100dvh}
+ .mapwrap.fs .minfo{position:absolute;left:8px;right:8px;bottom:8px;top:auto;width:auto;margin:0;max-height:46vh;overflow:auto}
+ .mapwrap.fs .fsclose span{display:none}.mapwrap.fs .fsclose{padding:10px;right:10px;top:10px}
+}
+.mapwrap.fs .minfo.empty{display:none}
+.mapwrap.fs .map{margin:0 auto}
+@media(max-height:520px) and (orientation:landscape){.mapwrap.fs .minfo{left:auto;right:8px;top:64px;bottom:8px;width:320px;max-height:none}}
+@media(max-width:760px){.maptools{justify-content:stretch}.fsbtn{width:100%;justify-content:center}}
 /* PRAKTISK INFO */
 .subnav{position:sticky;top:var(--barh,66px);z-index:25;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:8px max(5vw,18px)}
 .subnav .wrap{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
@@ -278,15 +298,15 @@ footer b{color:#fff;font:700 20px "Barlow Condensed",sans-serif;display:block;ma
 </svg>
 <div class="inner"><div class="wrap">
 <div class="brand"><div class="logo" data-logo>NIL</div><div><b>Nittedal IL</b>Snøproduksjon Sørli</div></div>
-<div class="pill"><i></i>Utkast v1.1 – under arbeid</div>
+<div class="pill"><i></i>Utkast v1.2 – under arbeid</div>
 <h1>Snøproduksjon, <span>steg for steg</span></h1>
 <p class="lead">Slik kobler du opp og ned de to TechnoAlpin TR8-kanonene og pumpeanlegget. Laget for frivillige – du trenger ingen forkunnskaper.</p>
 <div class="search hsearch"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.8-4.8"/></svg><input type="search" placeholder="Søk – f.eks. H4, drenering, ventil" autocomplete="off" aria-label="Søk i manualen"><div class="res"></div></div>
 </div></div>
 <nav class="menu" aria-label="Hovedvalg"><div class="wrap quick">
-<a href="#start" class="pri"><svg class="ic"><use href="#i-snow"/></svg><div><b>Starte produksjon</b><span>Kanon, strøm, vann og pumpe – i riktig rekkefølge</span></div><svg class="go"><use href="#i-arrow"/></svg></a>
+<a href="#kart"><svg class="ic"><use href="#i-map"/></svg><div><b>Kart</b><span>Hvor hydranter, kummer og strøm er</span></div><svg class="go"><use href="#i-arrow"/></svg></a>
+<a href="#start"><svg class="ic"><use href="#i-snow"/></svg><div><b>Starte produksjon</b><span>Kanon, strøm, vann og pumpe i riktig rekkefølge</span></div><svg class="go"><use href="#i-arrow"/></svg></a>
 <a href="#stopp"><svg class="ic"><use href="#i-stop"/></svg><div><b>Stanse produksjon</b><span>Stoppe, koble fra og tømme så ingenting fryser</span></div><svg class="go"><use href="#i-arrow"/></svg></a>
-<a href="#kart"><svg class="ic"><use href="#i-map"/></svg><div><b>Kart</b><span>Trykk på hydranter og kummer for å se hva de er</span></div><svg class="go"><use href="#i-arrow"/></svg></a>
 <a href="#info"><svg class="ic"><use href="#i-book"/></svg><div><b>Praktisk info / FAQ</b><span>Hydranter, PC-en, feilsøking og ordliste</span></div><svg class="go"><use href="#i-arrow"/></svg></a>
 </div></nav>
 </header>
@@ -296,7 +316,7 @@ footer b{color:#fff;font:700 20px "Barlow Condensed",sans-serif;display:block;ma
 <div id="sub" hidden>
 <div class="bar"><div class="wrap">
 <a class="home" href="#" aria-label="Til hovedmenyen"><div class="logo" data-logo>NIL</div><span class="lg">Hovedmeny</span><span class="sm">Meny</span></a>
-<nav class="tabs" id="tabs" aria-label="Hovedvalg"><a href="#start">Starte</a><a href="#stopp">Stanse</a><a href="#kart">Kart</a><a href="#info"><span class="lg">Praktisk info / </span>FAQ</a></nav>
+<nav class="tabs" id="tabs" aria-label="Hovedvalg"><a href="#kart">Kart</a><a href="#start">Starte</a><a href="#stopp">Stanse</a><a href="#info"><span class="lg">Praktisk info / </span>FAQ</a></nav>
 <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.8-4.8"/></svg><input type="search" placeholder="Søk i manualen" autocomplete="off" aria-label="Søk i manualen"><div class="res"></div></div>
 </div></div>
 <div class="vtop"><div class="wrap"><div class="kick" id="vkick"></div><h2 id="vname"></h2><p id="vlead"></p></div></div>
@@ -310,6 +330,18 @@ footer b{color:#fff;font:700 20px "Barlow Condensed",sans-serif;display:block;ma
 </div></nav>
 
 <main class="body"><div class="wrap">
+
+<section class="view" id="kart" data-k="Oversikt" data-t="Kart over anlegget" data-l="Trykk på et symbol eller en linje for å se hva det er." hidden>
+<div class="maptools"><button type="button" class="fsbtn" id="fsbtn"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Vis i fullskjerm</span></button></div>
+<div class="mapwrap" id="mapwrap">
+<button type="button" class="fsclose" id="fsclose" aria-label="Lukk fullskjerm"><svg viewBox="0 0 24 24"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg><span>Lukk fullskjerm</span></button>
+<div class="mapscroll"><div class="map" id="map"><img src="kart.jpg" alt="Kart over snøproduksjonsanlegget på Sørli med hydranter, kummer, strømuttak og vannlinjer" width="2667" height="1500">
+<svg class="ml" viewBox="0 0 13.333 7.5" preserveAspectRatio="none"><path data-l="0" d="M6.407 0.64 L7.547 1.308 L8.76 1.569 L9.362 2.51"/><path data-l="1" d="M6.407 0.64 L4.798 2.613"/><path data-l="2" d="M4.798 2.613 L2.453 3.25"/><path data-l="3" d="M4.81 2.656 L4.038 2.866 L3.978 7.12"/></svg>
+<button type="button" class="hot" data-i="0" style="left:39.751%;top:0.133%;width:5.775%;height:5.6%" aria-label="PC"><span class="tip">PC</span></button><button type="button" class="hot" data-i="1" style="left:46.479%;top:5.733%;width:7.05%;height:5.6%" aria-label="Pumpe"><span class="tip">Pumpe</span></button><button type="button" class="hot" data-i="2" style="left:55.029%;top:14.64%;width:6.15%;height:5.6%" aria-label="H1"><span class="tip">H1</span></button><button type="button" class="hot" data-i="3" style="left:68.642%;top:30.667%;width:6.15%;height:5.6%" aria-label="H2"><span class="tip">H2</span></button><button type="button" class="hot" data-i="4" style="left:64.127%;top:18.12%;width:11.235%;height:5.6%" aria-label="Drenering"><span class="tip">Drenering</span></button><button type="button" class="hot" data-i="5" style="left:34.411%;top:32.04%;width:11.025%;height:6.667%" aria-label="Fordeling og drenering"><span class="tip">Fordeling og drenering</span></button><button type="button" class="hot" data-i="6" style="left:16.823%;top:40.533%;width:6.15%;height:5.6%" aria-label="H3"><span class="tip">H3</span></button><button type="button" class="hot" data-i="7" style="left:28.651%;top:42.667%;width:5.475%;height:5.6%" aria-label="H4"><span class="tip">H4</span></button><button type="button" class="hot" data-i="8" style="left:28.313%;top:68.533%;width:6.773%;height:5.6%" aria-label="H5"><span class="tip">H5</span></button><button type="button" class="hot" data-i="9" style="left:28.261%;top:92.133%;width:6.15%;height:5.6%" aria-label="H6"><span class="tip">H6</span></button><button type="button" class="hot" data-i="10" style="left:30.188%;top:81.067%;width:6.45%;height:4.533%" aria-label="Strøm"><span class="tip">Strøm</span></button><button type="button" class="hot" data-i="11" style="left:30.728%;top:37.893%;width:6.45%;height:4.533%" aria-label="Strøm"><span class="tip">Strøm</span></button><button type="button" class="hot" data-i="12" style="left:46.359%;top:26.84%;width:6.458%;height:4.533%" aria-label="Strøm"><span class="tip">Strøm</span></button><button type="button" class="hot" data-i="13" style="left:59.611%;top:51.907%;width:6.45%;height:4.533%" aria-label="Strøm"><span class="tip">Strøm</span></button></div></div>
+<aside class="minfo empty" id="minfo" aria-live="polite"><h3>Trykk på kartet</h3><p>Velg en hydrant, en kum, et strømuttak eller en vannlinje for å se hva det er.</p></aside>
+</div>
+<p class="maphint"><span class="wide">Hold musa over et symbol for å se navnet. Trykk for å se forklaring.</span><span class="narrow">Sveip sidelengs for å se hele kartet. Trykk på et symbol for forklaring.</span> Kartgrunnlag © Kartverket.</p>
+</section>
 
 <section class="view" id="start" data-k="Steg 1–9" data-t="Starte produksjon" data-l="Følg stegene i rekkefølge. Kanonen startes før vannet slippes på." hidden>
 <ol class="steps">
@@ -381,15 +413,7 @@ footer b{color:#fff;font:700 20px "Barlow Condensed",sans-serif;display:block;ma
 </ol>
 </section>
 
-<section class="view" id="kart" data-k="Oversikt" data-t="Kart over anlegget" data-l="Trykk på et symbol eller en linje for å se hva det er." hidden>
-<div class="mapwrap">
-<div class="mapscroll"><div class="map" id="map"><img src="kart.jpg" alt="Kart over snøproduksjonsanlegget på Sørli med hydranter, kummer, strømuttak og vannlinjer" width="2667" height="1500">
-<svg class="ml" viewBox="0 0 13.333 7.5" preserveAspectRatio="none"><path data-l="0" d="M6.407 0.64 L7.547 1.308 L8.76 1.569 L9.362 2.51"/><path data-l="1" d="M6.407 0.64 L4.798 2.613"/><path data-l="2" d="M4.798 2.613 L2.453 3.25"/><path data-l="3" d="M4.81 2.656 L4.038 2.866 L3.978 7.12"/></svg>
-<button type="button" class="hot" data-i="0" style="left:39.751%;top:0.133%;width:5.775%;height:5.6%" aria-label="PC"><span class="tip">PC</span></button><button type="button" class="hot" data-i="1" style="left:46.479%;top:5.733%;width:7.05%;height:5.6%" aria-label="Pumpe"><span class="tip">Pumpe</span></button><button type="button" class="hot" data-i="2" style="left:55.029%;top:14.64%;width:6.15%;height:5.6%" aria-label="H1"><span class="tip">H1</span></button><button type="button" class="hot" data-i="3" style="left:68.642%;top:30.667%;width:6.15%;height:5.6%" aria-label="H2"><span class="tip">H2</span></button><button type="button" class="hot" data-i="4" style="left:64.127%;top:18.12%;width:11.235%;height:5.6%" aria-label="Drenering"><span class="tip">Drenering</span></button><button type="button" class="hot" data-i="5" style="left:34.411%;top:32.04%;width:11.025%;height:6.667%" aria-label="Fordeling og drenering"><span class="tip">Fordeling og drenering</span></button><button type="button" class="hot" data-i="6" style="left:16.823%;top:40.533%;width:6.15%;height:5.6%" aria-label="H3"><span class="tip">H3</span></button><button type="button" class="hot" data-i="7" style="left:28.651%;top:42.667%;width:5.475%;height:5.6%" aria-label="H4"><span class="tip">H4</span></button><button type="button" class="hot" data-i="8" style="left:28.313%;top:68.533%;width:6.773%;height:5.6%" aria-label="H5"><span class="tip">H5</span></button><button type="button" class="hot" data-i="9" style="left:28.261%;top:92.133%;width:6.15%;height:5.6%" aria-label="H6"><span class="tip">H6</span></button><button type="button" class="hot" data-i="10" style="left:30.188%;top:81.067%;width:6.45%;height:4.533%" aria-label="Strøm"><span class="tip">Strøm</span></button><button type="button" class="hot" data-i="11" style="left:30.728%;top:37.893%;width:6.45%;height:4.533%" aria-label="Strøm"><span class="tip">Strøm</span></button><button type="button" class="hot" data-i="12" style="left:46.359%;top:26.84%;width:6.458%;height:4.533%" aria-label="Strøm"><span class="tip">Strøm</span></button><button type="button" class="hot" data-i="13" style="left:59.611%;top:51.907%;width:6.45%;height:4.533%" aria-label="Strøm"><span class="tip">Strøm</span></button></div></div>
-<aside class="minfo empty" id="minfo" aria-live="polite"><h3>Trykk på kartet</h3><p>Velg en hydrant, en kum, et strømuttak eller en vannlinje for å se hva det er.</p></aside>
-</div>
-<p class="maphint"><span class="wide">Hold musa over et symbol for å se navnet. Trykk for å se forklaring.</span><span class="narrow">Sveip sidelengs for å se hele kartet. Trykk på et symbol for forklaring.</span> Kartgrunnlag © Kartverket.</p>
-</section>
+
 
 <section class="view" id="info" data-k="Oppslag" data-t="Praktisk info / FAQ" data-l="Alt du kan slå opp: før du starter, hydranter og kummer, PC-en, feilsøking og ordliste." hidden>
 
@@ -468,7 +492,7 @@ footer b{color:#fff;font:700 20px "Barlow Condensed",sans-serif;display:block;ma
 
 <nav class="next" id="nextnav" aria-label="Forrige og neste"></nav>
 </div></main>
-<footer><div class="wrap"><b>Snøproduksjon Sørli</b>Nittedal IL · Utkast v1.1, 3. desember 2026. Ikke bruk som eneste instruks før innholdet er kontrollert.</div></footer>
+<footer><div class="wrap"><b>Snøproduksjon Sørli</b>Nittedal IL · Utkast v1.2, 3. desember 2026. Ikke bruk som eneste instruks før innholdet er kontrollert.</div></footer>
 </div>
 
 <script>
@@ -569,11 +593,24 @@ function mapShow(d,el){
   minfo.innerHTML=`<button type="button" class="x" aria-label="Lukk">×</button><div class="hd">${ic}<div><h3>${esc(d.t)}${drop}</h3><div class="sub">${esc(d.s||'')}</div></div></div>`+
     (rows?`<dl>${rows}</dl>`:'')+(d.p?`<p>${esc(d.p)}</p>`:'')+(d.foto?`<div class="foto">${esc(d.foto)}</div>`:'')+(d.link?`<a class="more" href="${d.link[0]}">${esc(d.link[1])} →</a>`:'');
   minfo.querySelector('.x').addEventListener('click',mapReset);
-  if(innerWidth<=760)minfo.scrollIntoView({block:'nearest',behavior:'smooth'})}
+  if(innerWidth<=760&&!document.getElementById('mapwrap').classList.contains('fs'))minfo.scrollIntoView({block:'nearest',behavior:'smooth'})}
 function mapReset(){mapEl.querySelectorAll('.on').forEach(e=>e.classList.remove('on'));minfo.classList.add('empty');minfo.innerHTML='<h3>Trykk på kartet</h3><p>Velg en hydrant, en kum, et strømuttak eller en vannlinje for å se hva det er.</p>'}
 mapEl.querySelectorAll('.hot').forEach(b=>b.addEventListener('click',()=>mapShow(MAPI[+b.dataset.i],b)));
 mapEl.querySelectorAll('svg.ml path').forEach(p=>p.addEventListener('click',()=>mapShow(MAPL[+p.dataset.l],p)));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!minfo.classList.contains('empty'))mapReset()});
+
+/* fullskjerm for kartet */
+const mw=document.getElementById('mapwrap'),fsb=document.getElementById('fsbtn'),fsc=document.getElementById('fsclose'),msc=mw.querySelector('.mapscroll');
+let nativeFs=false;
+function fsOn(){mw.classList.add('fs');document.body.style.overflow='hidden';
+  if(mw.requestFullscreen){mw.requestFullscreen().then(()=>{nativeFs=true}).catch(()=>{})}
+  setTimeout(()=>{const mp=document.getElementById('map');if(mp.offsetWidth>msc.clientWidth+4)msc.scrollLeft=Math.max(0,mp.offsetWidth*0.17)},120)}
+function fsOff(){mw.classList.remove('fs');document.body.style.overflow='';
+  if(document.fullscreenElement){document.exitFullscreen().catch(()=>{})}nativeFs=false}
+fsb.addEventListener('click',fsOn);fsc.addEventListener('click',fsOff);
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&mw.classList.contains('fs'))fsOff()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&mw.classList.contains('fs')&&!document.fullscreenElement)fsOff()});
+addEventListener('hashchange',()=>{if(mw.classList.contains('fs'))fsOff()});
 /* oppstart: alltid hovedmenyen, unntatt direkte kumlenker (QR) */
 if('scrollRestoration' in history)history.scrollRestoration='manual';
 if(/^#(hydrant-|kum-)/.test(location.hash))route();
