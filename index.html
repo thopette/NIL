@@ -209,7 +209,13 @@ b.in{font-weight:700;color:var(--head)}
 .msok.ok #mpin{display:none}
 .mstat{font-size:14px;color:var(--mut);margin:6px 0}.mstat.err{color:var(--red);font-weight:600}
 .mres{display:grid;gap:8px;margin-top:8px}
-.mres .mh{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg);font-size:15px}
+.mres .mh{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg);font:15px/1.5 Barlow,sans-serif;color:var(--ink);text-align:left;cursor:pointer;width:100%}
+.mres .mh:hover{border-color:var(--acc)}.mres .mh i{display:block;font-style:normal;font-weight:700;color:var(--acc);font-size:13px;margin-top:4px}
+.mread{margin-top:10px}.mnav{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:4px 0}
+.mnav .sp{flex:1}.mnav b{font:700 18px Barlow,sans-serif;color:var(--head);min-width:5.5em;text-align:center}
+.mtxt{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--bg);font-size:16px;line-height:1.55;max-height:70vh;overflow:auto}
+.mtxt p{margin:0 0 .6em;overflow-wrap:anywhere}
+@media(max-width:520px){.mnav .sp{flex-basis:100%;height:0}.mnav b{flex:1}}.mfoot{font-size:13px;color:var(--mut);margin:6px 0 0}
 .mres .mh b{display:inline-block;font:700 14px/1 Barlow,sans-serif;background:var(--deep);color:#fff;border-radius:999px;padding:4px 9px;margin-right:8px}
 .mres mark{background:color-mix(in srgb,var(--acc) 30%,transparent);color:inherit;border-radius:3px;padding:0 2px}
 .kcard.red{border-color:color-mix(in srgb,var(--red) 35%,transparent);background:var(--redbg)}.kcard.red b{color:var(--red)}
@@ -444,7 +450,7 @@ footer b{color:#fff;font:700 20px "Barlow Condensed",sans-serif;display:block;ma
 <li>Tenk på vindretning og nedrigging: det skal gå an å dra den ut med ATV eller traktor.</li></ul></div></li>
 <li><div class="card"><h4>Koble til strøm</h4>
 <ul><li>Koble kabelen <b>først til kanonen</b>, deretter til strømuttaket.</li>
-<li>Slå på strøm på kanon og aggregat. Aggregat: nøkkel til <b>auto</b>. Kanonens display: <b>auto</b>.</li>
+<li>Vri de røde hovedbryterne til <b>I</b>, både på aggregatet og på kanonen. Nøkkelbryteren på el-skapet til <b>auto</b>. Kanonens display: <b>auto</b>.</li>
 <li>Snøkvalitet skal stå på <b>4 eller 5</b>.</li></ul>
 <div class="note tip"><svg><use href="#i-info"/></svg><p>Få på strøm tidlig. Kanonen har varmekabler som da kan begynne å varme.</p></div></div></li>
 <li><div class="card"><h4>Legg ut vannslangen</h4>
@@ -537,6 +543,7 @@ footer b{color:#fff;font:700 20px "Barlow Condensed",sans-serif;display:block;ma
 <div class="kgrid">
 <div class="kcard"><b>Kontrollpanel</b><p class="kp">Display og knapper bak et deksel som alltid er ulåst. Her starter, stopper og stiller du kanonen. Døra til aggregatet (el-skapet) er låst, og der skal du ikke inn.</p></div>
 <div class="kcard"><b>Hovedbrytere</b><p class="kp">To røde vribrytere: én på aggregatet (el-skapet) og én på siden av selve kanonen. <kbd>I</kbd> = på, <kbd>0</kbd> = av. Begge må stå på <kbd>I</kbd>.</p></div>
+<div class="kcard"><b>Nøkkelbryter</b><p class="kp">Sitter på el-skapet, egen bryter ved siden av den røde. Skal stå på <b class="in">AUTO</b>.</p></div>
 <div class="kcard red"><b>Nødstopp</b><p class="kp">Rød knapp. Stopper kanonen med en gang. Displayet står fortsatt på, så slå av hovedbryterne etterpå.</p></div>
 <div class="kcard"><b>Reset</b><p class="kp">Nullstiller kanonen etter en feil eller en nødstopp. Finn og rett årsaken før du trykker reset. Kommer feilen tilbake, ta kontakt med de tekniske bidragsyterne.</p></div>
 <div class="kcard"><b>Lys</b><p class="kp">Arbeidslyset tennes når kanonen starter. Blinklyset blinker ved oppstart og når det er en feil.</p></div>
@@ -560,8 +567,9 @@ footer b{color:#fff;font:700 20px "Barlow Condensed",sans-serif;display:block;ma
 <h4 class="ksub">Starte og stoppe</h4>
 <div class="kgrid">
 <div class="kcard"><b>Sett kanonen i auto</b><ol class="kl">
-<li>Begge hovedbryterne på <kbd>I</kbd>: på aggregatet og på kanonen.</li>
-<li>Gå til <b class="in">INNSTILLINGER › Driftsmodus</b>.</li>
+<li>Begge de røde hovedbryterne på <kbd>I</kbd>: på aggregatet og på kanonen.</li>
+<li>Nøkkelbryteren på el-skapet til <b class="in">AUTO</b>.</li>
+<li>På displayet: gå til <b class="in">INNSTILLINGER › Driftsmodus</b>.</li>
 <li>Velg <b class="in">AUTO</b> og trykk <kbd>OK</kbd>.</li></ol>
 <small>Kanonen skal alltid stå på AUTO når vi lager snø. MANUELL er for teknisk personell.</small></div>
 <div class="kcard"><b>Starte</b><ol class="kl">
@@ -611,10 +619,12 @@ footer b{color:#fff;font:700 20px "Barlow Condensed",sans-serif;display:block;ma
 <li>Det skal gå an å dra den ut med ATV eller traktor.</li></ul></div>
 <p class="kp" style="margin-top:14px;color:var(--mut);font-size:13px">Kort sammendrag med egne ord fra TechnoAlpins brukermanual for mobile automatiske viftekanoner (2023). Ved tvil gjelder manualen. Spør de tekniske bidragsyterne.</p>
 <h4 class="ksub" id="msok">Søk i hele TR8-manualen</h4>
-<div class="kcard msok"><p class="kp">Søk i TechnoAlpins fulle manual (152 sider). Treffene viser sidetallet, så du kan slå opp i PDF-en. Krever samme kode som kontaktlisten.</p>
+<div class="kcard msok"><p class="kp">Søk i TechnoAlpins fulle manual (152 sider). Trykk på et treff for å lese hele siden. Krever samme kode som kontaktlisten.</p>
 <form id="mform" autocomplete="off"><input id="mpin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" placeholder="Kode" aria-label="Kode"><input id="mq" type="search" placeholder="F.eks. snøkvalitet, sving, nødstopp" aria-label="Søkeord"><button class="kb" type="submit">Søk</button></form>
 <p class="mstat" id="mstat" hidden></p><a class="kb alt sm" id="mpdf" hidden target="_blank" rel="noopener">Åpne manualen (PDF)</a>
-<div class="mres" id="mres"></div></div>
+<div class="mres" id="mres"></div>
+<div class="mread" id="mread" hidden><div class="mnav"><button type="button" class="kb alt sm" id="mback">← Til treffene</button><span class="sp"></span><button type="button" class="kb alt sm" id="mprev" aria-label="Forrige side">‹ Forrige</button><b id="mside"></b><button type="button" class="kb alt sm" id="mnext" aria-label="Neste side">Neste ›</button></div>
+<div class="mtxt" id="mtxt"></div><p class="mfoot">Teksten er lest maskinelt fra manualen og kan ha småfeil. Bilder og tegninger finner du i PDF-en på samme side.</p></div></div>
 </div>
 <div class="sec" id="kontakt"><h3><svg><use href="#i-phone"/></svg>Kontakter</h3>
 <p class="sub">Hvem du kan ringe – frivillige, tekniske og leverandør. Legg gjerne inn deg selv.</p>
@@ -922,11 +932,26 @@ const KL={"s":"P2j7+4ylnlVLRbMAsbhI/A==","i":"l4Z6Ytv3vo4d5b8x","c":"Yzla1IZghl2
        else say(r.feil==='sperret'?'For mange feil koder. Prøv igjen om 10 minutter.':r.feil==='handling'?'Manualsøket er ikke koblet til ennå.':'Noe gikk galt: '+r.feil,true);return}
      P=kode;box.classList.add('ok');try{sessionStorage.setItem('kl-ok',kode)}catch(_){}
      if(r.url){pdf.href=r.url;pdf.hidden=false}
+     TERMS=ord.toLowerCase().split(/\s+/).filter(t=>t.length>=2);$('mread').hidden=true;res.hidden=false;
      const terms=ord.toLowerCase().split(/\s+/).filter(t=>t.length>=2);
      say(r.antall?`${r.antall} ${r.antall===1?'side':'sider'} med treff${r.antall>r.treff.length?`, viser de ${r.treff.length} beste`:''}.`:'Ingen treff. Prøv et annet ord.');
-     res.innerHTML=r.treff.map(h=>{let s=esc(h.bit);terms.forEach(t=>{s=s.replace(new RegExp('('+rx(esc(t))+')','gi'),'<mark>$1</mark>')});return `<div class="mh"><b>Side ${h.side}</b>${s}</div>`}).join('')}
+     res.innerHTML=r.treff.map(h=>{let s=esc(h.bit);terms.forEach(t=>{s=s.replace(new RegExp('('+rx(esc(t))+')','gi'),'<mark>$1</mark>')});return `<button type="button" class="mh" data-s="${h.side}"><b>Side ${h.side}</b>${s}<i>Les hele siden →</i></button>`}).join('')}
    catch(_){say('Får ikke kontakt. Sjekk nettet og prøv igjen.',true)}
    finally{bt.disabled=false}}
+ let TERMS=[],CUR=0,FIRST=1,LAST=1;
+ const rd=$('mread'),txt=$('mtxt');
+ async function les(n){if(!P)return;CUR=n;$('mside').textContent='Side '+n;txt.innerHTML='<p>Henter …</p>';rd.hidden=false;res.hidden=true;
+   try{const r=await(await fetch(KONTAKT_API,{method:'POST',body:JSON.stringify({pin:P,handling:'side',side:n})})).json();
+     if(!r.ok){txt.innerHTML=`<p>${r.feil==='handling'?'Lesevisningen er ikke koblet til ennå.':'Kunne ikke hente siden: '+esc(r.feil)}</p>`;return}
+     FIRST=r.forste||1;LAST=r.siste||n;if(r.url){pdf.href=r.url;pdf.hidden=false}
+     $('mprev').disabled=n<=FIRST;$('mnext').disabled=n>=LAST;
+     txt.innerHTML=String(r.tekst||'').split('\n').map(l=>{let s=esc(l);TERMS.forEach(t=>{s=s.replace(new RegExp('('+rx(esc(t))+')','gi'),'<mark>$1</mark>')});return `<p>${s}</p>`}).join('');
+     txt.scrollTop=0;const m=txt.querySelector('mark');if(m)txt.scrollTop=Math.max(0,m.offsetTop-txt.offsetTop-60);
+     rd.scrollIntoView({block:'nearest',behavior:'smooth'})}
+   catch(_){txt.innerHTML='<p>Får ikke kontakt. Sjekk nettet og prøv igjen.</p>'}}
+ res.addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b)les(+b.dataset.s)});
+ $('mprev').addEventListener('click',()=>{if(CUR>FIRST)les(CUR-1)});$('mnext').addEventListener('click',()=>{if(CUR<LAST)les(CUR+1)});
+ $('mback').addEventListener('click',()=>{rd.hidden=true;res.hidden=false;res.scrollIntoView({block:'nearest',behavior:'smooth'})});
  f.addEventListener('submit',e=>{e.preventDefault();sok()});
  document.addEventListener('msok',e=>{q.value=e.detail||'';setTimeout(()=>{(P?q:pin).focus({preventScroll:true});if(P&&q.value)sok()},300)});
 }
