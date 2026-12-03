@@ -200,6 +200,16 @@ details.how .in{padding:0 16px 12px}details.how ol{margin:4px 0;padding-left:20p
 kbd{display:inline-block;font:700 13px/1 Barlow,system-ui,sans-serif;padding:4px 7px;border-radius:6px;border:1px solid var(--line);border-bottom-width:2px;background:var(--bg);color:var(--ink);vertical-align:1px}
 kbd.g{background:#2e9e4f;border-color:#1f7a3a;color:#fff}kbd.r{background:#d23b30;border-color:#a32b22;color:#fff}
 b.in{font-weight:700;color:var(--head)}
+.msok form{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px}
+.msok input{font:500 17px Barlow,sans-serif;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:44px}
+.msok #mpin{width:6.5em;letter-spacing:.2em;text-align:center}.msok #mq{flex:1 1 220px}
+.msok input:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 22%,transparent)}
+.msok.ok #mpin{display:none}
+.mstat{font-size:14px;color:var(--mut);margin:6px 0}.mstat.err{color:var(--red);font-weight:600}
+.mres{display:grid;gap:8px;margin-top:8px}
+.mres .mh{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg);font-size:15px}
+.mres .mh b{display:inline-block;font:700 14px/1 Barlow,sans-serif;background:var(--deep);color:#fff;border-radius:999px;padding:4px 9px;margin-right:8px}
+.mres mark{background:color-mix(in srgb,var(--acc) 30%,transparent);color:inherit;border-radius:3px;padding:0 2px}
 .kcard.red{border-color:color-mix(in srgb,var(--red) 35%,transparent);background:var(--redbg)}.kcard.red b{color:var(--red)}
 .klist{display:flex;flex-wrap:wrap;align-items:center;gap:14px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:var(--sh)}
 .klist p{margin:0;flex:1 1 280px}
@@ -594,7 +604,11 @@ footer b{color:#fff;font:700 20px "Barlow Condensed",sans-serif;display:block;ma
 <li>Tenk på vindretningen.</li>
 <li>Det skal gå an å dra den ut med ATV eller traktor.</li></ul></div>
 <p class="kp" style="margin-top:14px;color:var(--mut);font-size:13px">Kort sammendrag med egne ord fra TechnoAlpins brukermanual for mobile automatiske viftekanoner (2023). Ved tvil gjelder manualen. Spør de tekniske bidragsyterne.</p>
-<div class="kcard" style="margin-top:12px"><b>Hele manualen</b><p class="kp">Den fullstendige manualen er en søkbar PDF i vår delte Google Disk-mappe. Den er bare tilgjengelig for de som er gitt tilgang. <span class="tbd">Lenke kommer</span></p></div>
+<h4 class="ksub" id="msok">Søk i hele TR8-manualen</h4>
+<div class="kcard msok"><p class="kp">Søk i TechnoAlpins fulle manual (152 sider). Treffene viser sidetallet, så du kan slå opp i PDF-en. Krever samme kode som kontaktlisten.</p>
+<form id="mform" autocomplete="off"><input id="mpin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" placeholder="Kode" aria-label="Kode"><input id="mq" type="search" placeholder="F.eks. snøkvalitet, sving, nødstopp" aria-label="Søkeord"><button class="kb" type="submit">Søk</button></form>
+<p class="mstat" id="mstat" hidden></p><a class="kb sec sm" id="mpdf" hidden target="_blank" rel="noopener">Åpne manualen (PDF)</a>
+<div class="mres" id="mres"></div></div>
 </div>
 <div class="sec" id="kontakt"><h3><svg><use href="#i-phone"/></svg>Kontakter</h3>
 <p class="sub">Hvem du kan ringe – frivillige, tekniske og leverandør. Legg gjerne inn deg selv.</p>
@@ -784,10 +798,12 @@ document.querySelectorAll('.search').forEach(box=>{
       let sn=esc((s?'…':'')+t.slice(s,s+140)+(t.length>s+140?'…':''));
       terms.forEach(tt=>{sn=sn.replace(new RegExp('('+rx(esc(tt))+')','gi'),'<mark>$1</mark>')});
       return `<a href="#${b.el.id}"><small>${esc(b.h)}</small>${sn}</a>`}).join(''):'<div class="none">Ingen treff. Prøv et annet ord.</div>';
+    res.innerHTML+=`<a href="#msok" data-mq="${esc(q.value.trim())}" class="mlink"><small>TR8-manualen</small>Søk etter «${esc(q.value.trim())}» i hele manualen →</a>`;
     res.style.display='block'};
   q.addEventListener('input',run);q.addEventListener('focus',run);
   res.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();res.style.display='none';q.blur();
-    const id=a.getAttribute('href').slice(1);if(location.hash==='#'+id)route();else location.hash=id});
+    const id=a.getAttribute('href').slice(1);if(location.hash==='#'+id)route();else location.hash=id;
+    if(a.dataset.mq!=null)setTimeout(()=>document.dispatchEvent(new CustomEvent('msok',{detail:a.dataset.mq})),60)});
   q.addEventListener('keydown',e=>{if(e.key==='Escape'){q.value='';res.style.display='none'}if(e.key==='ArrowDown'){const f=res.querySelector('a');if(f){e.preventDefault();f.focus()}}});
   res.addEventListener('keydown',e=>{const a=document.activeElement;if(e.key==='ArrowDown'&&a.nextElementSibling){e.preventDefault();a.nextElementSibling.focus()}if(e.key==='ArrowUp'){e.preventDefault();(a.previousElementSibling||q).focus()}});
 });
@@ -874,6 +890,27 @@ const KL={"s":"P2j7+4ylnlVLRbMAsbhI/A==","i":"l4Z6Ytv3vo4d5b8x","c":"Yzla1IZghl2
    if(db){if(db.dataset.sure!=='1'){db.dataset.sure='1';db.textContent='Bekreft sletting';setTimeout(()=>{if(db.isConnected){db.dataset.sure='';db.textContent='Slett'}},4000);return}
      db.disabled=true;say(stat,'Sletter …');try{const r=await api({handling:'slett',id:db.dataset.d});if(setData(r))say(stat,'Kontakten er slettet.')}catch(_){say(stat,'Kunne ikke slette. Prøv igjen.',true)}}});
  try{const p=sessionStorage.getItem('kl-ok');if(p)unlock(p,true)}catch(_){}
+}
+/* søk i TR8-manualen – teksten ligger i Google-arket, koden sjekkes hos Google */
+{const $=id=>document.getElementById(id),f=$('mform'),pin=$('mpin'),q=$('mq'),st=$('mstat'),res=$('mres'),pdf=$('mpdf'),box=f.closest('.msok');
+ let P='';try{P=sessionStorage.getItem('kl-ok')||''}catch(_){}
+ if(P)box.classList.add('ok');
+ const say=(t,e)=>{st.textContent=t;st.hidden=!t;st.classList.toggle('err',!!e)};
+ async function sok(){const ord=q.value.trim();if(ord.length<2){say('Skriv minst to bokstaver.',true);return}
+   const kode=P||pin.value.trim();if(!kode){say('Skriv inn koden.',true);pin.focus();return}
+   const bt=f.querySelector('button');bt.disabled=true;say('Søker …');res.innerHTML='';
+   try{const r=await(await fetch(KONTAKT_API,{method:'POST',body:JSON.stringify({pin:kode,handling:'manual',q:ord})})).json();
+     if(!r.ok){if(r.feil==='kode'){P='';box.classList.remove('ok');try{sessionStorage.removeItem('kl-ok')}catch(_){}say('Feil kode. Prøv igjen.',true)}
+       else say(r.feil==='sperret'?'For mange feil koder. Prøv igjen om 10 minutter.':r.feil==='handling'?'Manualsøket er ikke koblet til ennå.':'Noe gikk galt: '+r.feil,true);return}
+     P=kode;box.classList.add('ok');try{sessionStorage.setItem('kl-ok',kode)}catch(_){}
+     if(r.url){pdf.href=r.url;pdf.hidden=false}
+     const terms=ord.toLowerCase().split(/\s+/).filter(t=>t.length>=2);
+     say(r.antall?`${r.antall} ${r.antall===1?'side':'sider'} med treff${r.antall>r.treff.length?`, viser de ${r.treff.length} beste`:''}.`:'Ingen treff. Prøv et annet ord.');
+     res.innerHTML=r.treff.map(h=>{let s=esc(h.bit);terms.forEach(t=>{s=s.replace(new RegExp('('+rx(esc(t))+')','gi'),'<mark>$1</mark>')});return `<div class="mh"><b>Side ${h.side}</b>${s}</div>`}).join('')}
+   catch(_){say('Får ikke kontakt. Sjekk nettet og prøv igjen.',true)}
+   finally{bt.disabled=false}}
+ f.addEventListener('submit',e=>{e.preventDefault();sok()});
+ document.addEventListener('msok',e=>{q.value=e.detail||'';setTimeout(()=>{(P?q:pin).focus({preventScroll:true});if(P&&q.value)sok()},300)});
 }
 /* oppstart: alltid hovedmenyen, unntatt direkte kumlenker (QR) */
 if('scrollRestoration' in history)history.scrollRestoration='manual';
