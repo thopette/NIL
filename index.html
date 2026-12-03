@@ -242,6 +242,18 @@ details.how .in{padding:0 16px 12px}details.how ol{margin:4px 0;padding-left:20p
 .kc .kn{font-size:14px;color:var(--mut)}
 .kc .ed{display:flex;gap:6px;margin-top:6px}
 .kempty{color:var(--mut);padding:10px 2px}
+
+.ihome{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px}
+.ihome a{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:12px;align-items:center;text-decoration:none;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--sh);transition:transform .15s}
+.ihome a:hover{transform:translateY(-2px);border-color:var(--acc)}
+.ihome svg{grid-row:1/3;width:44px;height:44px;padding:9px;border-radius:12px;background:var(--ice);stroke:var(--head);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ihome b{font:700 21px/1.1 "Barlow Condensed",sans-serif;color:var(--head)}
+.ihome span{font-size:14px;color:var(--mut)}
+#info.paged .sec{display:none;padding-top:0}#info.paged .sec.cur{display:block}
+#info.paged .sec>h3,#info.paged .sec>.sub:first-of-type{display:none}
+#info:not(.paged) .sec{display:none}
+#info.paged .ihome{display:none}
+.erf{margin-top:32px}
 /* PRAKTISK INFO */
 .subnav{position:sticky;top:var(--barh,66px);z-index:25;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:8px max(5vw,18px)}
 .subnav .wrap{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
@@ -355,7 +367,7 @@ footer b{color:#fff;font:700 20px "Barlow Condensed",sans-serif;display:block;ma
 </svg>
 <div class="inner"><div class="wrap">
 <div class="brand"><div class="logo" data-logo>NIL</div><div><b>Nittedal IL</b>Snøproduksjon Sørli</div></div>
-<div class="pill"><i></i>Utkast v1.7 – under arbeid</div>
+<div class="pill"><i></i>Utkast v1.9 – under arbeid</div>
 <h1>Snøproduksjon, <span>steg for steg</span></h1>
 <p class="lead">Slik kobler du opp og ned de to TechnoAlpin TR8-kanonene og pumpeanlegget. Laget for frivillige – du trenger ingen forkunnskaper.</p>
 <div class="search hsearch"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.8-4.8"/></svg><input type="search" placeholder="Søk – f.eks. H4, drenering, ventil" autocomplete="off" aria-label="Søk i manualen"><div class="res"></div></div>
@@ -384,7 +396,7 @@ footer b{color:#fff;font:700 20px "Barlow Condensed",sans-serif;display:block;ma
 <a href="#pc"><svg><use href="#i-pc"/></svg>PC-en</a>
 <a href="#faq"><svg><use href="#i-q"/></svg>Feilsøking</a>
 <a href="#ord"><svg><use href="#i-book"/></svg>Ordliste</a>
-<a href="#apne"><svg><use href="#i-list"/></svg>Åpne punkter</a>
+<a href="#apne"><svg><use href="#i-list"/></svg>Åpne punkter og erfaringer</a>
 </div></nav>
 
 <main class="body"><div class="wrap">
@@ -417,18 +429,20 @@ footer b{color:#fff;font:700 20px "Barlow Condensed",sans-serif;display:block;ma
 <li><b>H4, H5 og H6</b> (hydrant i kum): bruk den armerte stussen fra tilkoblingen nede i kummen og opp. Den gir fin bøy og beskytter mot kanten.</li>
 <li>Strekk slangen frem til kanonen med minst mulig tvist og slake svinger.</li></ul>
 <div class="note warn"><svg><use href="#i-warn"/></svg><p><b>Ikke åpne hydranten ennå.</b> Kanonen skal startes først.</p></div></div></li>
+<li><div class="card"><h4>Start pumpa på PC-en i garasjen</h4>
+<p>Logg inn og trykk <b>Start</b> på riktig krets. <b>Vent til ventilen på skjermen er grønn.</b> Da har ventilen lukket og kretsen har trykk. Det kan ta litt tid.</p>
+<details class="how"><summary>Slik gjør du det på PC-en</summary><div class="in"><ol>
+<li>Velg bruker <span class="tbd">brukernavn</span> og trykk pil høyre. Det er ikke passord.</li>
+<li>Finn kretsen: <b>WLCP101 – Skistua</b> eller <b>WLCP102 – Hesteskoen</b>.</li>
+<li>Trykk <b>Start</b>. Grønn sirkel ved tanken betyr at pumpa går.</li>
+<li>Vent til ventilsymbolet på linjen blir grønt.</li></ol></div></details></div></li>
 <li><div class="card"><h4>Led vannet riktig vei (bare Hesteskoen)</h4>
+<div class="note warn"><svg><use href="#i-warn"/></svg><p><b>Først når ventilen på PC-en er grønn.</b> Ventilen må ha lukket før du åpner krana i kummen.</p></div>
 <p>Bruker du Skistua-kretsen, hopp til neste steg. For Hesteskoen: gå til <span class="tag">Fordelings- og dreneringskummen</span> ved Løvlies bru. Kummen har to kraner, én for hver gren:</p>
 <ul><li>Til <span class="tag">H3</span>: åpne krana <b>mot nord</b> (merket «H3»).</li>
 <li>Til <span class="tag">H4</span> <span class="tag">H5</span> <span class="tag">H6</span>: åpne krana <b>mot sør</b> (merket «H4–H6»).</li>
 <li>Skal du bruke begge grenene: åpne begge.</li></ul>
 <div class="ph" style="min-height:90px;margin:10px 0 0"><div><b>Bilde av kranene</b><span>Foto med lapp «H3» og «H4–H6» på kranene kommer.</span></div></div></div></li>
-<li><div class="card"><h4>Start pumpa på PC-en i garasjen</h4>
-<p>Logg inn og trykk <b>Start</b> på riktig krets. Ventilen blir grønn når trykket er oppe. Det kan ta litt tid.</p>
-<details class="how"><summary>Slik gjør du det på PC-en</summary><div class="in"><ol>
-<li>Velg bruker <span class="tbd">brukernavn</span> og trykk pil høyre. Det er ikke passord.</li>
-<li>Finn kretsen: <b>WLCP101 – Skistua</b> eller <b>WLCP102 – Hesteskoen</b>.</li>
-<li>Trykk <b>Start</b>. Grønn sirkel ved tanken betyr at pumpa går.</li></ol></div></details></div></li>
 <li><div class="card"><h4>Luft ut og koble sammen</h4>
 <ul><li>Med stussen på hydranten og enden ut av kummen: åpne forsiktig til det bare kommer vann. Steng.</li>
 <li>Koble sammen slangene frem til kanonen, men <b>vent med siste kobling inn på kanonen</b>.</li>
@@ -439,10 +453,14 @@ footer b{color:#fff;font:700 20px "Barlow Condensed",sans-serif;display:block;ma
 <li>Koble slangen til kanonen, gå til hydranten og åpne.</li>
 <li>Ventilene under kanonen lukker med et lite klikk, og snøen kommer.</li></ul></div></li>
 <li><div class="card"><h4>Hold vannet i bevegelse helt ut</h4>
-<p>Bruker du en hydrant som <b>ikke er siste</b> i kretsen, åpner du den siste hydranten så vidt, slik at vannet sildrer. Ellers fryser enden av røret.</p>
-<ul><li>Siste hydrant: Skistua <span class="tag">H2</span> · grenen mot H4–H6: <span class="tag">H6</span>. På grenen mot H3 er <span class="tag">H3</span> eneste og siste hydrant.</li>
-<li>Bruk en stuss som leder vannet opp av kummen og ut av løypa.</li>
-<li>Gjøres <b>etter</b> at kanonen lager snø.</li></ul></div></li>
+<p>Vi må unngå at vannet fryser i enden av kretsen. Bruker du en hydrant som <b>ikke er siste</b> i kretsen, åpner du den siste hydranten <b>så vidt</b>, slik at vannet sildrer ut.</p>
+<ul><li>Kanonen på <span class="tag">H1</span>: åpne <span class="tag">H2</span> så vidt.</li>
+<li>Kanonen på <span class="tag">H4</span> eller <span class="tag">H5</span>: åpne <span class="tag">H6</span> så vidt.</li>
+<li>Bruker du H2, H3 eller H6, er du allerede på siste hydrant. Da trengs ikke dette.</li></ul>
+<div class="note warn"><svg><use href="#i-warn"/></svg><p><b>Bare en svært liten åpning.</b> Akkurat nok til at det sildrer. Åpner du mer, mister kanonen trykk.</p></div>
+<ul><li>Bruk en stuss som leder vannet opp av kummen og ut av løypa.</li>
+<li>Gjøres <b>etter</b> at kanonen lager snø.</li></ul>
+<div class="note tip"><svg><use href="#i-info"/></svg><p><b>Erfaringspunkt.</b> Vi vet ennå ikke sikkert om dette er nødvendig, men det er et godt sikringstiltak mot frost. Skriv ned hva du ser – se <a href="#erfaring">Erfaringslisten</a>.</p></div></div></li>
 <li><div class="card"><h4>Sikre anlegget</h4>
 <ul><li>Legg isolasjonsmattene tilbake i kummene du har brukt.</li>
 <li>Lukk lokkene så godt det går der stussen kommer ut. Skru igjen lokk på kummer du har brukt.</li>
@@ -479,6 +497,15 @@ footer b{color:#fff;font:700 20px "Barlow Condensed",sans-serif;display:block;ma
 
 <section class="view" id="info" data-k="Oppslag" data-t="Praktisk info / FAQ" data-l="Alt du kan slå opp: før du starter, hydranter og kummer, PC-en, feilsøking og ordliste." hidden>
 
+<div class="ihome" id="ihome">
+<a href="#for"><svg><use href="#i-shield"/></svg><b>Før du starter</b><span>Det viktigste å vite</span></a>
+<a href="#kontakt"><svg><use href="#i-phone"/></svg><b>Kontakter</b><span>Kontaktregister, support og nødnummer</span></a>
+<a href="#hydranter"><svg><use href="#i-map"/></svg><b>Hydranter og kummer</b><span>Navn, typer og kort for hver enkelt</span></a>
+<a href="#pc"><svg><use href="#i-pc"/></svg><b>PC-en</b><span>Logge inn, starte og stoppe pumpa</span></a>
+<a href="#faq"><svg><use href="#i-q"/></svg><b>Feilsøking / FAQ</b><span>Vanlige spørsmål og løsninger</span></a>
+<a href="#ord"><svg><use href="#i-book"/></svg><b>Ordliste</b><span>Ord og forkortelser</span></a>
+<a href="#apne"><svg><use href="#i-list"/></svg><b>Åpne punkter og erfaringer</b><span>Det som skal avklares og testes</span></a>
+</div>
 <div class="sec first" id="for"><h3><svg><use href="#i-shield"/></svg>Før du starter</h3>
 <div class="note warn"><svg><use href="#i-warn"/></svg><p><b>Vann som står stille, fryser.</b> Når du stanser, skal slanger og rør alltid tømmes. Se <a href="#stopp">Stanse produksjon</a>.</p></div>
 <div class="note tip"><svg><use href="#i-info"/></svg><p>Alle vannuttak heter <b>hydrant</b> og har en kode fra H1 til H6, for eksempel <span class="tag">H4</span>. En blå dråpe på kartet betyr at det finnes dreneringsskrue der. Trykk på et navn for å se kortet, eller søk på det.</p></div>
@@ -540,7 +567,7 @@ footer b{color:#fff;font:700 20px "Barlow Condensed",sans-serif;display:block;ma
 <h4 class="mini">Hva symbolene betyr</h4>
 <div class="tbl"><table class="stack"><thead><tr><th>Symbol</th><th>Betyr</th></tr></thead><tbody>
 <tr><td>Grønn sirkel ved tanken</td><td>Pumpa går.</td></tr>
-<tr><td>Grønn ventil</td><td>Kretsen har trykk. <span class="tbd">Ordlyd må bekreftes</span></td></tr>
+<tr><td>Grønn ventil</td><td>Ventilen har lukket, og kretsen har trykk. Først nå åpner du krana i fordelings- og dreneringskummen.</td></tr>
 <tr><td>Grå ventil</td><td>Ingen trykk mot kretsen. Slik skal det se ut etter Stop.</td></tr>
 </tbody></table></div>
 </div>
@@ -569,23 +596,32 @@ footer b{color:#fff;font:700 20px "Barlow Condensed",sans-serif;display:block;ma
 <div><dt>Aggregat</dt><dd><span class="tbd">Hva det er og hvor det står</span></dd></div>
 </dl></div>
 
-<div class="sec" id="apne"><h3><svg><use href="#i-list"/></svg>Åpne punkter</h3>
+<div class="sec" id="apne"><h3><svg><use href="#i-list"/></svg>Åpne punkter og erfaringer</h3>
 <p class="sub">Det som må avklares før manualen er klar til bruk.</p>
 <ul class="open">
 <li>Brukernavn på PC-en.</li>
 <li>Har bare H5 dreneringsskrue? (H4 er uten på Ulfs kart.)</li>
 <li>Dreneringskummen: hvordan tømmes Skistua-kretsen nøyaktig?</li>
 <li>Plassering av strømuttak.</li>
-<li>Betydning av grønn ventil på PC-en.</li>
 <li>Er utlufting før tilkobling nødvendig?</li>
 <li>Vannet som sildrer i fordelings- og dreneringskummen: fra pumpa eller fra Skistua-kretsen?</li>
 <li>Bilder: hver hydrant, begge kummene og PC-skjermen.</li>
-</ul></div>
+</ul>
+<div class="erf" id="erfaring"><h4 class="mini">Erfaringsliste</h4>
+<p class="sub">Ting vi tester ut i drift, og som kan føre til endringer i instruksen. Fortell hva du ser, så oppdaterer vi listen.</p>
+<div class="tbl"><table class="stack"><thead><tr><th>Tema</th><th>Hva vi tester</th><th>Erfaring så langt</th></tr></thead><tbody>
+<tr><td>Sildring i siste hydrant</td><td>Er det nødvendig å la siste hydrant (H2 eller H6) sildre når kanonen står på H1, H4 eller H5? Hvor liten åpning holder?</td><td><span class="tbd">ingen ennå</span></td></tr>
+<tr><td>Rekkefølge: pumpe og kraner</td><td>Bør krana i fordelings- og dreneringskummen åpnes før eller etter at pumpa startes?</td><td><b>Avklart:</b> Start pumpa først og vent til ventilen på PC-en er grønn (lukket). Åpne krana etterpå.</td></tr>
+<tr><td>Utlufting av slange</td><td>Er det nødvendig å lufte ut slangen før den kobles til kanonen?</td><td><span class="tbd">ingen ennå</span></td></tr>
+<tr><td>Tid til trykk</td><td>Hvor lang tid tar det fra Start på PC-en til ventilen blir grønn?</td><td><span class="tbd">ingen ennå</span></td></tr>
+<tr><td>Tømming</td><td>Blir kretsene helt tomme med dagens fremgangsmåte? Står det igjen vann noe sted?</td><td><span class="tbd">ingen ennå</span></td></tr>
+</tbody></table></div></div>
+</div>
 </section>
 
 <nav class="next" id="nextnav" aria-label="Forrige og neste"></nav>
 </div></main>
-<footer><div class="wrap"><b>Snøproduksjon Sørli</b>Nittedal IL · Utkast v1.7, 3. desember 2026. Ikke bruk som eneste instruks før innholdet er kontrollert.</div></footer>
+<footer><div class="wrap"><b>Snøproduksjon Sørli</b>Nittedal IL · Utkast v1.9, 3. desember 2026. Ikke bruk som eneste instruks før innholdet er kontrollert.</div></footer>
 </div>
 
 <script>
@@ -619,13 +655,13 @@ const secs=chips.map(a=>document.getElementById(a.getAttribute('href').slice(1))
 function setPad(){const bh=bar.offsetHeight;document.documentElement.style.setProperty('--barh',bh+'px');
   document.documentElement.style.scrollPaddingTop=(bh+(subnav.hidden?0:subnav.offsetHeight)+16)+'px'}
 new ResizeObserver(setPad).observe(bar);
-let spyQ=0;
-function spy(){if(subnav.hidden)return;const off=bar.offsetHeight+subnav.offsetHeight+40;let cur=0;
-  secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<=off)cur=i});
-  if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)cur=secs.length-1;
-  chips.forEach((c,i)=>c.classList.toggle('on',i===cur));
-  const c=chips[cur],w=subnav.querySelector('.wrap');if(c&&(c.offsetLeft<w.scrollLeft||c.offsetLeft+c.offsetWidth>w.scrollLeft+w.clientWidth))w.scrollTo({left:c.offsetLeft-16,behavior:'smooth'})}
-addEventListener('scroll',()=>{if(!spyQ)spyQ=requestAnimationFrame(()=>{spyQ=0;spy()})},{passive:true});
+function spy(){}
+const infoV=document.getElementById('info');
+function infoPage(sec){const on=!!sec;infoV.classList.toggle('paged',on);infoV.querySelectorAll('.sec').forEach(s=>s.classList.toggle('cur',s===sec));
+  chips.forEach(c=>c.classList.toggle('on',on&&c.getAttribute('href')==='#'+sec.id));
+  const c=chips.find(x=>x.classList.contains('on')),w=subnav.querySelector('.wrap');if(c)w.scrollTo({left:c.offsetLeft-16,behavior:'smooth'});
+  const k=document.getElementById('vkick'),n=document.getElementById('vname'),l=document.getElementById('vlead');
+  if(on){k.innerHTML='<a href="#info" style="color:inherit">Praktisk info / FAQ</a>';n.textContent=sec.querySelector('h3').textContent.trim();const s=sec.querySelector('.sub');l.textContent=s?s.textContent:'';document.title=n.textContent+' – Snøproduksjon'}}
 chips.forEach(c=>c.addEventListener('click',e=>{if(location.hash===c.getAttribute('href')){e.preventDefault();route()}}));
 function show(id,target){
   const vw=views.find(x=>x.id===id);
@@ -637,7 +673,8 @@ function show(id,target){
   const i=views.indexOf(vw),p=views[i-1],n=views[i+1];
   nextnav.innerHTML=(p?`<a href="#${p.id}">← Forrige<b>${esc(p.dataset.t)}</b></a>`:'<a href="#">← Tilbake<b>Hovedmeny</b></a>')+(n?`<a class="r" href="#${n.id}">Neste →<b>${esc(n.dataset.t)}</b></a>`:`<a class="r" href="#">Ferdig →<b>Hovedmeny</b></a>`);
   document.title=vw.dataset.t+' – Snøproduksjon';
-  if(target){const d=target.closest('details');if(d)d.open=true;requestAnimationFrame(()=>{if(target.matches('.sec')){target.scrollIntoView({block:'start'});spy();return}target.scrollIntoView({block:'center'});target.classList.remove('flash');void target.offsetWidth;target.classList.add('flash')})}else window.scrollTo(0,0)}
+  if(id==='info')infoPage(target?target.closest('.sec'):null);
+  if(target){const d=target.closest('details');if(d)d.open=true;requestAnimationFrame(()=>{if(target.matches('.sec')){window.scrollTo(0,0);return}target.scrollIntoView({block:'center'});target.classList.remove('flash');void target.offsetWidth;target.classList.add('flash')})}else window.scrollTo(0,0)}
 function route(){const h=decodeURIComponent(location.hash.slice(1));
   if(!h){show(null);return}
   if(views.some(x=>x.id===h)){show(h);return}
