@@ -130,10 +130,14 @@ details.how .in{padding:0 16px 12px}details.how ol{margin:4px 0;padding-left:20p
 .next a.r{text-align:right}
 
 /* PRAKTISK INFO */
-.topics{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:12px;margin-bottom:12px}
-.topics a{display:flex;align-items:center;gap:12px;text-decoration:none;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 14px;color:var(--head);font-weight:700;box-shadow:var(--sh);min-height:56px}
-.topics a svg{flex:none;width:34px;height:34px;padding:7px;border-radius:10px;background:var(--ice);stroke:var(--head);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.topics a:hover{border-color:var(--acc)}
+.subnav{position:sticky;top:var(--barh,66px);z-index:25;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:8px max(5vw,18px)}
+.subnav .wrap{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.subnav a{flex:none;display:inline-flex;align-items:center;gap:7px;text-decoration:none;font-weight:600;font-size:15px;color:var(--head);background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:7px 14px 7px 9px;min-height:40px;white-space:nowrap}
+.subnav a svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.subnav a:hover{border-color:var(--acc)}
+.subnav a.on{background:var(--head);border-color:var(--head);color:var(--paper)}
+.sec.first{padding-top:0}
+
 .sec{padding-top:44px}
 .sec>h3{font-size:clamp(28px,3.4vw,36px);font-weight:800;color:var(--head);margin:0 0 6px;display:flex;align-items:center;gap:12px}
 .sec>h3 svg{width:30px;height:30px;stroke:var(--head);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -237,15 +241,15 @@ footer b{color:#fff;font:700 20px "Barlow Condensed",sans-serif;display:block;ma
 </svg>
 <div class="inner"><div class="wrap">
 <div class="brand"><div class="logo" data-logo>NIL</div><div><b>Nittedal IL</b>Snøproduksjon Sørli</div></div>
-<div class="pill"><i></i>Utkast v0.6 – under arbeid</div>
+<div class="pill"><i></i>Utkast v1.0 – under arbeid</div>
 <h1>Snøproduksjon, <span>steg for steg</span></h1>
 <p class="lead">Slik kobler du opp og ned de to TechnoAlpin TR8-kanonene og pumpeanlegget. Laget for frivillige – du trenger ingen forkunnskaper.</p>
-<div class="search hsearch"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.8-4.8"/></svg><input type="search" placeholder="Søk – f.eks. KHS-2, drenering, ventil" autocomplete="off" aria-label="Søk i manualen"><div class="res"></div></div>
+<div class="search hsearch"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.8-4.8"/></svg><input type="search" placeholder="Søk – f.eks. H4, drenering, ventil" autocomplete="off" aria-label="Søk i manualen"><div class="res"></div></div>
 </div></div>
 <nav class="menu" aria-label="Hovedvalg"><div class="wrap quick">
 <a href="#start" class="pri"><svg class="ic"><use href="#i-snow"/></svg><div><b>Starte produksjon</b><span>Kanon, strøm, vann og pumpe – i riktig rekkefølge</span></div><svg class="go"><use href="#i-arrow"/></svg></a>
 <a href="#stopp"><svg class="ic"><use href="#i-stop"/></svg><div><b>Stanse produksjon</b><span>Stoppe, koble fra og tømme så ingenting fryser</span></div><svg class="go"><use href="#i-arrow"/></svg></a>
-<a href="#info"><svg class="ic"><use href="#i-book"/></svg><div><b>Praktisk info / FAQ</b><span>Kart og kummer, PC-en, feilsøking og ordliste</span></div><svg class="go"><use href="#i-arrow"/></svg></a>
+<a href="#info"><svg class="ic"><use href="#i-book"/></svg><div><b>Praktisk info / FAQ</b><span>Kart og hydranter, PC-en, feilsøking og ordliste</span></div><svg class="go"><use href="#i-arrow"/></svg></a>
 </div></nav>
 </header>
 </div>
@@ -258,13 +262,21 @@ footer b{color:#fff;font:700 20px "Barlow Condensed",sans-serif;display:block;ma
 <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.8-4.8"/></svg><input type="search" placeholder="Søk i manualen" autocomplete="off" aria-label="Søk i manualen"><div class="res"></div></div>
 </div></div>
 <div class="vtop"><div class="wrap"><div class="kick" id="vkick"></div><h2 id="vname"></h2><p id="vlead"></p></div></div>
+<nav class="subnav" id="subnav" aria-label="Emner i Praktisk info" hidden><div class="wrap">
+<a href="#for"><svg><use href="#i-shield"/></svg>Før du starter</a>
+<a href="#kart"><svg><use href="#i-map"/></svg>Kart og hydranter</a>
+<a href="#pc"><svg><use href="#i-pc"/></svg>PC-en</a>
+<a href="#faq"><svg><use href="#i-q"/></svg>Feilsøking</a>
+<a href="#ord"><svg><use href="#i-book"/></svg>Ordliste</a>
+<a href="#apne"><svg><use href="#i-list"/></svg>Åpne punkter</a>
+</div></nav>
 
 <main class="body"><div class="wrap">
 
 <section class="view" id="start" data-k="Steg 1–9" data-t="Starte produksjon" data-l="Følg stegene i rekkefølge. Kanonen startes før vannet slippes på." hidden>
 <ol class="steps">
 <li><div class="card"><h4>Klargjør utstyr og kanon</h4>
-<ul><li>Kjør ut vannslanger, strømkabler og én armert slangestuss per vannuttak.</li>
+<ul><li>Kjør ut vannslanger, strømkabler og én armert slangestuss per hydrant du skal bruke.</li>
 <li>Plasser kanonen omtrent i vater, ellers tømmer den seg ikke helt selv.</li>
 <li>Tenk på vindretning og nedrigging: det skal gå an å dra den ut med ATV eller traktor.</li></ul></div></li>
 <li><div class="card"><h4>Koble til strøm</h4>
@@ -277,9 +289,9 @@ footer b{color:#fff;font:700 20px "Barlow Condensed",sans-serif;display:block;ma
 <li>Strekk slangen frem til kanonen med minst mulig tvist og slake svinger.</li></ul>
 <div class="note warn"><svg><use href="#i-warn"/></svg><p><b>Ikke åpne hydranten ennå.</b> Kanonen skal startes først.</p></div></div></li>
 <li><div class="card"><h4>Led vannet riktig vei (bare Hesteskoen)</h4>
-<p>Bruker du Skistua-kretsen, hopp til neste steg. For Hesteskoen: gå til <span class="tag">KF</span> ved Løvlies bru. Ytterste rør går sørover, det andre nordover.</p>
-<ul><li>Sør (<span class="tag">KHS-1</span> <span class="tag">KHS-2</span> <span class="tag">KHS-3</span>): åpne <span class="tag">KF-S</span></li>
-<li>Nord (<span class="tag">KHN-1</span>): åpne <span class="tag">KF-N</span></li>
+<p>Bruker du Skistua-kretsen, hopp til neste steg. For Hesteskoen: gå til <span class="tag">Fordelings- og dreneringskummen</span> ved Løvlies bru. Ytterste rør går sørover, det andre nordover.</p>
+<ul><li>Mot sør (<span class="tag">H3</span>): åpne krana mot sør.</li>
+<li>Mot nord (<span class="tag">H4</span> <span class="tag">H5</span> <span class="tag">H6</span>): åpne krana mot nord.</li>
 <li>Begge retninger: åpne begge.</li></ul></div></li>
 <li><div class="card"><h4>Start pumpa på PC-en i garasjen</h4>
 <p>Logg inn og trykk <b>Start</b> på riktig krets. Ventilen blir grønn når trykket er oppe. Det kan ta litt tid.</p>
@@ -297,8 +309,8 @@ footer b{color:#fff;font:700 20px "Barlow Condensed",sans-serif;display:block;ma
 <li>Koble slangen til kanonen, gå til hydranten og åpne.</li>
 <li>Ventilene under kanonen lukker med et lite klikk, og snøen kommer.</li></ul></div></li>
 <li><div class="card"><h4>Hold vannet i bevegelse helt ut</h4>
-<p>Tar du vann fra en kum som <b>ikke er siste</b> i kretsen, åpner du den siste kummen så vidt, slik at vannet sildrer. Ellers fryser enden av røret.</p>
-<ul><li>Siste kum: Skistua <span class="tag">KS-2</span> · sør <span class="tag">KHS-3</span> · nord <span class="tag">KHN-1</span> <span class="tbd">bekreftes</span></li>
+<p>Bruker du en hydrant som <b>ikke er siste</b> i kretsen, åpner du den siste hydranten så vidt, slik at vannet sildrer. Ellers fryser enden av røret.</p>
+<ul><li>Siste hydrant: Skistua <span class="tag">H2</span> · nord <span class="tag">H6</span>. Hesteskoen sør har bare én hydrant (<span class="tag">H3</span>) <span class="tbd">bekreftes</span></li>
 <li>Bruk en stuss som leder vannet opp av kummen og ut av løypa.</li>
 <li>Gjøres <b>etter</b> at kanonen lager snø.</li></ul></div></li>
 <li><div class="card"><h4>Sikre anlegget</h4>
@@ -308,55 +320,51 @@ footer b{color:#fff;font:700 20px "Barlow Condensed",sans-serif;display:block;ma
 </ol>
 </section>
 
-<section class="view" id="stopp" data-k="Steg 1–7" data-t="Stanse produksjon" data-l="Når kanonen stopper og du må koble fra – for eksempel på nattevakt. Alt vann skal ut, ellers fryser det." hidden>
+<section class="view" id="stopp" data-k="Steg 1–9" data-t="Stanse produksjon" data-l="Når kanonen stopper og du må koble fra – for eksempel på nattevakt. Alt vann skal ut, ellers fryser det." hidden>
 <ol class="steps">
 <li><div class="card"><h4>Stopp kanonen</h4><p>Har den ikke stoppet selv: trykk stopp på displayet og vent til den står helt stille.</p></div></li>
-<li><div class="card"><h4>Stopp pumpa på PC-en</h4><p>Logg inn og trykk <b>Stop</b> på kretsen. Ventilsymbolet skal bli <b>grått</b>: da er det ikke trykk mot kretsen.</p>
+<li><div class="card"><h4>Steng hydranten</h4><p>Gå til hydranten kanonen er koblet til og steng den: <b>med klokka</b>.</p></div></li>
+<li><div class="card"><h4>Sjekk at slangen er trykkløs</h4><p>Kjenn på slangen der den kommer opp av kummen. Den skal være <b>myk</b>.</p>
+<div class="note warn"><svg><use href="#i-warn"/></svg><p><b>Er slangen hard, står den fortsatt under trykk.</b> Ikke koble fra. Sjekk at hydranten er helt stengt, og kjenn på nytt.</p></div></div></li>
+<li><div class="card"><h4>Koble fra og tøm slangen</h4><p>Koble slangen fra stussen og få ut så mye vann som mulig.</p></div></li>
+<li><div class="card"><h4>Stopp pumpa på PC-en</h4><p>Gå inn i garasjen, logg inn og trykk <b>Stop</b> på kretsen. Ventilsymbolet skal bli <b>grått</b>: da er det ikke trykk mot kretsen.</p>
 <details class="how"><summary>Slik gjør du det på PC-en</summary><div class="in"><ol>
 <li>Velg bruker <span class="tbd">brukernavn</span> og trykk pil høyre.</li>
 <li>Trykk <b>Stop</b> ved WLCP101 – Skistua eller WLCP102 – Hesteskoen.</li>
 <li>Sjekk at ventilsymbolet på linjen blir grått.</li></ol></div></details></div></li>
-<li><div class="card"><h4>Koble fra og tøm slangen</h4><p>Koble fra slangen i kummen og få ut så mye vann som mulig.</p></div></li>
-<li><div class="card"><h4>Tøm vannrøret</h4><ul><li>Åpne dreneringsskruen (-D) i kummen kanonen var koblet til, slik at det kommer inn luft. Har kummen ingen D, åpner du hydranten (-H).</li><li>Åpne dreneringsskruen i <b>alle kummer lenger ut</b> i kretsen. La stå til det ikke kommer mer vann.</li></ul>
+<li><div class="card"><h4>Tøm vannrøret</h4>
+<ul><li><b>Skistua:</b> åpne dreneringskrana i <span class="tag">Dreneringskummen</span> mellom H1 og H2. <span class="tbd">bekreftes</span></li>
+<li><b>Hesteskoen:</b> åpne dreneringsskruen på hydranten du brukte, og på alle hydranter lenger ut i kretsen. Har hydranten ingen dreneringsskrue, åpner du selve hydranten så det kommer inn luft.</li>
+<li>La stå åpent til det ikke kommer mer vann.</li></ul>
 <div class="note tip"><svg><use href="#i-info"/></svg><p><b>Mot klokka = åpne. Med klokka = stenge.</b></p></div></div></li>
-<li><div class="card"><h4>Sjekk KF ved Løvlies bru</h4><p>Det kan sildre litt vann her hele tiden. Steng de to kranene mot Hesteskoen. Endrer ikke vannet seg, kommer det ikke fra din krets. <span class="tbd">må verifiseres</span></p></div></li>
-<li><div class="card"><h4>Skru igjen</h4><p>Lukk drenerings- og hydrantskruene i alle kummer, og kranene <span class="tag">KF-N</span> / <span class="tag">KF-S</span> du åpnet.</p></div></li>
+<li><div class="card"><h4>Sjekk fordelings- og dreneringskummen (bare Hesteskoen)</h4><p>Det kan sildre litt vann i <span class="tag">Fordelings- og dreneringskummen</span> hele tiden. Steng de to kranene mot Hesteskoen. Endrer ikke vannet seg, kommer det ikke fra din krets. <span class="tbd">må verifiseres</span></p></div></li>
+<li><div class="card"><h4>Skru igjen</h4><p>Lukk alle dreneringskraner og -skruer du åpnet, og kranene i fordelings- og dreneringskummen.</p></div></li>
 <li><div class="card"><h4>Isolasjon og lokk</h4><p>Legg isolasjonsmattene på plass og lås eller skru igjen lokkene.</p></div></li>
 </ol>
 </section>
 
-<section class="view" id="info" data-k="Oppslag" data-t="Praktisk info / FAQ" data-l="Alt du kan slå opp: før du starter, kart og kummer, PC-en, feilsøking og ordliste." hidden>
-<nav class="topics" aria-label="Emner">
-<a href="#for"><svg><use href="#i-shield"/></svg>Før du starter</a>
-<a href="#kart"><svg><use href="#i-map"/></svg>Kart og kummer</a>
-<a href="#pc"><svg><use href="#i-pc"/></svg>PC-en i garasjen</a>
-<a href="#faq"><svg><use href="#i-q"/></svg>Feilsøking / FAQ</a>
-<a href="#ord"><svg><use href="#i-book"/></svg>Ordliste</a>
-<a href="#apne"><svg><use href="#i-list"/></svg>Åpne punkter</a>
-</nav>
+<section class="view" id="info" data-k="Oppslag" data-t="Praktisk info / FAQ" data-l="Alt du kan slå opp: før du starter, kart og hydranter, PC-en, feilsøking og ordliste." hidden>
 
-<div class="sec" id="for"><h3><svg><use href="#i-shield"/></svg>Før du starter</h3>
+<div class="sec first" id="for"><h3><svg><use href="#i-shield"/></svg>Før du starter</h3>
 <div class="note warn"><svg><use href="#i-warn"/></svg><p><b>Vann som står stille, fryser.</b> Når du stanser, skal slanger og rør alltid tømmes. Se <a href="#stopp">Stanse produksjon</a>.</p></div>
-<div class="note tip"><svg><use href="#i-info"/></svg><p>Navn som <span class="tag">KHS-2</span> står på skiltet på kummen og på kartet. Trykk på et navn for å se kortet for kummen, eller søk på det.</p></div>
+<div class="note tip"><svg><use href="#i-info"/></svg><p>Alle vannuttak heter <b>hydrant</b> og har en kode fra H1 til H6, for eksempel <span class="tag">H4</span>. En blå dråpe på kartet betyr at det finnes dreneringsskrue der. Trykk på et navn for å se kortet, eller søk på det.</p></div>
 <div class="ph" style="min-height:120px"><div><b>Kontaktliste, temperaturkrav og verneutstyr</b><span>Kommer her.</span></div></div>
 </div>
 
-<div class="sec" id="kart"><h3><svg><use href="#i-map"/></svg>Kart og kummer</h3>
-<p class="sub">Pumpa i garasjen forsyner to kretser. Skistua går til KS-1 og KS-2. Hesteskoen går til KF ved Løvlies bru og deles der nord og sør.</p>
-<div class="ph"><div><svg><use href="#i-map"/></svg><b>Oversiktskart</b><span>Prinsippskisse på kartunderlag med nummererte punkter kommer her.</span></div></div>
-<h4 class="mini" id="merking">Slik leser du merkingen</h4>
-<div class="grid2"><div class="tbl"><table class="stack"><thead><tr><th>Del</th><th>Betyr</th><th>Eksempel</th></tr></thead><tbody>
-<tr><td>K</td><td>Kum (brønn)</td><td><span class="tag">KS-1</span></td></tr>
-<tr><td>S</td><td>Krets Skistua</td><td><span class="tag">KS-2</span></td></tr>
-<tr><td>HS / HN</td><td>Hesteskoen sør / nord</td><td><span class="tag">KHS-3</span> <span class="tag">KHN-1</span></td></tr>
-<tr><td>F</td><td>Fordelingskum, Løvlies bru</td><td><span class="tag">KF</span></td></tr>
-<tr><td>-H</td><td>Hydrantskrue</td><td>KHS-1-H</td></tr>
-<tr><td>-D</td><td>Dreneringsskrue</td><td>KS-1-D</td></tr>
-<tr><td>-N / -S</td><td>Kran nord / sør i KF</td><td><span class="tag">KF-N</span> <span class="tag">KF-S</span></td></tr>
+<div class="sec" id="kart"><h3><svg><use href="#i-map"/></svg>Kart og hydranter</h3>
+<p class="sub">Alle vannuttak kalles hydranter og er nummerert 1–6. I tillegg finnes to kummer du kan trenge: fordelings- og dreneringskummen og dreneringskummen.</p>
+<div class="ph"><div><svg><use href="#i-map"/></svg><b>Oversiktskart</b><span>Kart med inntegnede og nummererte hydranter kommer her.</span></div></div>
+<h4 class="mini" id="navn">Navn på anlegget</h4>
+<div class="tbl"><table class="stack"><thead><tr><th>Navn</th><th>Krets</th><th>Hva det er</th></tr></thead><tbody>
+<tr><td><span class="tag">H1</span> <span class="tag">H2</span></td><td>Skistua</td><td>Vannuttak for kanon</td></tr>
+<tr><td><span class="tag">Dreneringskummen</span></td><td>Skistua</td><td>Dreneringskran for å tømme kretsen. Mellom H1 og H2, tre gjerdestolper rundt.</td></tr>
+<tr><td><span class="tag">Fordelings- og dreneringskummen</span></td><td>Hesteskoen</td><td>Ved Løvlies bru. Kraner som sender vannet mot sør eller nord.</td></tr>
+<tr><td><span class="tag">H3</span></td><td>Hesteskoen sør</td><td>Vannuttak for kanon. Eneste mot sør.</td></tr>
+<tr><td><span class="tag">H4</span> <span class="tag">H5</span> <span class="tag">H6</span></td><td>Hesteskoen nord</td><td>Vannuttak for kanon</td></tr>
+<tr><td>Pumpebrønnen</td><td>–</td><td>Der pumpa sitter. Ingen trenger å gå inn i den.</td></tr>
 </tbody></table></div>
-<div class="note tip" style="margin:0"><svg><use href="#i-info"/></svg><p><b>Les fra venstre.</b><br>KHS-2-D betyr <b>K</b>um, <b>H</b>esteskoen <b>S</b>ør, nummer <b>2</b>, <b>D</b>reneringsskrue.</p></div>
-</div>
-<h4 class="mini" id="kummer">Kummene</h4>
+<p class="sub" style="margin-top:10px">Nummereringen av hydrantene er et forslag. <span class="tbd">bekreftes</span></p>
+<h4 class="mini" id="kummer">Hydranter og kummer</h4>
 <div class="cards" id="kumkort"></div>
 </div>
 
@@ -376,18 +384,20 @@ footer b{color:#fff;font:700 20px "Barlow Condensed",sans-serif;display:block;ma
 <div class="sec faq" id="faq"><h3><svg><use href="#i-q"/></svg>Feilsøking / FAQ</h3>
 <p class="sub">Trykk på et spørsmål for å se svaret.</p>
 <details><summary>Ventilen på PC-en blir ikke grønn</summary><div class="a"><p>Trykket er sannsynligvis ikke oppe ennå. Vent noen minutter. <span class="tbd">Hvor lenge før man ringer?</span></p></div></details>
-<details><summary>Det sildrer vann i KF etter at jeg har tømt</summary><div class="a"><p>Det kan komme fra pumpa eller fra den andre kretsen. Steng kranene mot Hesteskoen og se om vannet endrer seg. Gjør det ikke det, kommer det ikke fra din krets.</p></div></details>
+<details><summary>Det sildrer vann i fordelings- og dreneringskummen etter at jeg har tømt</summary><div class="a"><p>Det kan komme fra pumpa eller fra den andre kretsen. Steng kranene mot Hesteskoen og se om vannet endrer seg. Gjør det ikke det, kommer det ikke fra din krets.</p></div></details>
 <details><summary>Kanonen tømmer seg ikke helt</summary><div class="a"><p>Den står trolig ikke i vater. Juster plasseringen neste gang den rigges.</p></div></details>
 <details><summary>Kanonen stopper av seg selv</summary><div class="a"><p>Følg <a href="#stopp">Stanse produksjon</a>. <span class="tbd">Feilkoder fra displayet kommer</span></p></div></details>
 <details><summary>Åpner jeg med eller mot klokka?</summary><div class="a"><p><b>Mot klokka = åpne. Med klokka = stenge.</b> Gjelder hydrant- og dreneringsskruer.</p></div></details>
-<details><summary>Hvilken kum er siste i kretsen?</summary><div class="a"><p>Skistua <span class="tag">KS-2</span>, Hesteskoen sør <span class="tag">KHS-3</span>, Hesteskoen nord <span class="tag">KHN-1</span>. <span class="tbd">bekreftes</span></p></div></details>
+<details><summary>Hvilken hydrant er siste i kretsen?</summary><div class="a"><p>Skistua <span class="tag">H2</span>, Hesteskoen nord <span class="tag">H6</span>. Hesteskoen sør har bare én hydrant, <span class="tag">H3</span>. <span class="tbd">bekreftes</span></p></div></details>
+<details><summary>Hvordan vet jeg at det er trygt å koble fra slangen?</summary><div class="a"><p>Steng hydranten først og kjenn på slangen der den kommer opp av kummen. Er den myk, er den trykkløs. Er den hard, står den fortsatt under trykk – ikke koble fra.</p></div></details>
 </div>
 
 <div class="sec" id="ord"><h3><svg><use href="#i-book"/></svg>Ordliste</h3>
 <dl class="gloss">
-<div><dt>Kum / brønn</dt><dd>Nedgravd kum med vannuttak, med navn som KS-1 eller KHS-2.</dd></div>
-<div><dt>Hydrant (-H)</dt><dd>Kranen i kummen der vannslangen kobles på.</dd></div>
-<div><dt>Dreneringsskrue (-D)</dt><dd>Liten skrue som slipper ut vann og inn luft når røret tømmes.</dd></div>
+<div><dt>Hydrant (H1–H6)</dt><dd>Vannuttak der kanonslangen kobles på. Rød kode på kartet. Har den dråpe, har den også dreneringsskrue.</dd></div>
+<div><dt>Dreneringsskrue</dt><dd>Liten skrue på hydranten som slipper ut vann og inn luft når røret tømmes.</dd></div>
+<div><dt>Fordelings- og dreneringskummen</dt><dd>Kummen ved Løvlies bru. Kranene her sender vannet mot sør eller nord i Hesteskoen, og den har egen dreneringsskrue.</dd></div>
+<div><dt>Dreneringskummen</dt><dd>Kum med dreneringskran for å tømme Skistua-kretsen. Tre gjerdestolper rundt.</dd></div>
 <div><dt>Armert slangestuss</dt><dd>Kort, stiv slangebit fra hydranten og opp av kummen.</dd></div>
 <div><dt>Krets</dt><dd>En vannlinje fra pumpa: Skistua (WLCP101) eller Hesteskoen (WLCP102).</dd></div>
 <div><dt>Aggregat</dt><dd><span class="tbd">Hva det er og hvor det står</span></dd></div>
@@ -397,21 +407,21 @@ footer b{color:#fff;font:700 20px "Barlow Condensed",sans-serif;display:block;ma
 <p class="sub">Det som må avklares før manualen er klar til bruk.</p>
 <ul class="open">
 <li>Brukernavn på PC-en.</li>
-<li>Gamle bokstavnavn (B, C, D, E, X, Q, ZXC) mot nytt system. Q ser ut til å være KF.</li>
-<li>Hvilken kum har oppstikkende hydrant: E, X eller KHN-1?</li>
-<li>Hvilken kum er siste i hver krets?</li>
-<li>Hvilke kummer har egen dreneringsskrue?</li>
+<li>Stemmer kretsene: H1–H2 Skistua, H3 sør, H4–H6 nord?</li>
+<li>Har bare H5 dreneringsskrue? (H4 er uten på Ulfs kart.)</li>
+<li>Er H2 og H6 siste i sin krets?</li>
+<li>Dreneringskummen: hvordan tømmes Skistua-kretsen nøyaktig?</li>
 <li>Plassering av strømuttak.</li>
 <li>Betydning av grønn ventil på PC-en.</li>
 <li>Er utlufting før tilkobling nødvendig?</li>
-<li>Vannet som sildrer i KF: fra pumpa eller fra Skistua-kretsen?</li>
-<li>Bilder: KF med kranene, hver kum, PC-skjermen.</li>
+<li>Vannet som sildrer i fordelings- og dreneringskummen: fra pumpa eller fra Skistua-kretsen?</li>
+<li>Bilder: hver hydrant, begge kummene og PC-skjermen.</li>
 </ul></div>
 </section>
 
 <nav class="next" id="nextnav" aria-label="Forrige og neste"></nav>
 </div></main>
-<footer><div class="wrap"><b>Snøproduksjon Sørli</b>Nittedal IL · Utkast v0.6, 2. desember 2026. Ikke bruk som eneste instruks før innholdet er kontrollert.</div></footer>
+<footer><div class="wrap"><b>Snøproduksjon Sørli</b>Nittedal IL · Utkast v1.0, 2. desember 2026. Ikke bruk som eneste instruks før innholdet er kontrollert.</div></footer>
 </div>
 
 <script>
@@ -421,35 +431,49 @@ if(LOGO.startsWith('data:'))document.querySelectorAll('[data-logo]').forEach(l=>
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 const kummer=[
-{id:'KS-1',krets:'Skistua',hyd:'I kummen',d:'',merk:''},
-{id:'KS-2',krets:'Skistua',hyd:'I kummen',d:'',merk:'Trolig siste i kretsen'},
-{id:'KF',krets:'Fordeling · Løvlies bru',hyd:'Kraner KF-N og KF-S',d:'KF-D',merk:'Ytterste rør går sør'},
-{id:'KHS-1',krets:'Hesteskoen sør',hyd:'I kummen',d:'',merk:''},
-{id:'KHS-2',krets:'Hesteskoen sør',hyd:'I kummen',d:'',merk:''},
-{id:'KHS-3',krets:'Hesteskoen sør',hyd:'I kummen',d:'',merk:'Trolig siste sør'},
-{id:'KHN-1',krets:'Hesteskoen nord',hyd:'Hydrantstag over bakken',d:'',merk:'Eneste kum nord'}];
+{id:'hydrant-1',navn:'H1',krets:'Hydrant i kum · Skistua',type:'Hydrant i kum',d:'Nei',merk:'Første på Skistua-kretsen'},
+{id:'kum-drenering',navn:'Dreneringskum',krets:'Skistua',type:'Dreneringskran',d:'Ja – brukes til å tømme kretsen',merk:'Mellom H1 og H2. Tre gjerdestolper rundt.'},
+{id:'hydrant-2',navn:'H2',krets:'Hydrant i kum · Skistua',type:'Hydrant i kum',d:'Nei',merk:'Trolig siste i kretsen'},
+{id:'kum-fordeling',navn:'Fordelings- og dreneringskum',krets:'Hesteskoen · Løvlies bru',type:'Kraner mot sør og nord',d:'Ja – dreneringsskrue',merk:'Ytterste rør går sør'},
+{id:'hydrant-3',navn:'H3',krets:'Hydrant med stag · Hesteskoen sør',type:'Hydrant med stag',d:'Selvdrenerende',merk:'Eneste mot sør – er også siste'},
+{id:'hydrant-4',navn:'H4',krets:'Hydrant i kum · Hesteskoen nord',type:'Hydrant i kum',d:'',merk:'Første mot nord'},
+{id:'hydrant-5',navn:'H5',krets:'Hydrant i kum · Hesteskoen nord',type:'Hydrant i kum',d:'Ja – dreneringsskrue',merk:''},
+{id:'hydrant-6',navn:'H6',krets:'Hydrant i kum · Hesteskoen nord',type:'Hydrant i kum',d:'Nei',merk:'Trolig siste mot nord'}];
 const v=x=>x?esc(x):'<span class="tbd">fyll inn</span>';
-document.getElementById('kumkort').innerHTML=kummer.map(k=>`<article class="kum" id="kum-${k.id.toLowerCase()}"><div class="top"><b>${esc(k.id)}</b><span>${esc(k.krets)}</span></div><div class="photo">Foto kommer</div><dl><dt>Hydrant</dt><dd>${v(k.hyd)}</dd><dt>Drenering</dt><dd>${v(k.d)}</dd><dt>Merknad</dt><dd>${k.merk?esc(k.merk):'–'}</dd></dl></article>`).join('');
+document.getElementById('kumkort').innerHTML=kummer.map(k=>`<article class="kum" id="${k.id}"><div class="top"><b>${esc(k.navn)}</b><span>${esc(k.krets)}</span></div><div class="photo">Foto kommer</div><dl><dt>Type</dt><dd>${v(k.type)}</dd><dt>Drenering</dt><dd>${v(k.d)}</dd><dt>Merknad</dt><dd>${k.merk?esc(k.merk):'–'}</dd></dl></article>`).join('');
 
-/* kumnavn blir lenker til kortet */
-const ids=new Set(kummer.map(k=>k.id));
-document.querySelectorAll('span.tag').forEach(s=>{const t=s.textContent.trim();const base=/^KF-[NSD]$/.test(t)?'KF':t;
-  if(ids.has(base)){const a=document.createElement('a');a.className='tag';a.href='#kum-'+base.toLowerCase();a.textContent=t;s.replaceWith(a)}});
+/* navn blir lenker til kortet */
+const byName=Object.fromEntries(kummer.map(k=>[k.navn,k.id]));byName['Fordelings- og dreneringskummen']='kum-fordeling';byName['Dreneringskummen']='kum-drenering';
+document.querySelectorAll('span.tag').forEach(s=>{const id=byName[s.textContent.trim()];
+  if(id){const a=document.createElement('a');a.className='tag';a.href='#'+id;a.textContent=s.textContent;s.replaceWith(a)}});
 
 /* visninger */
 const views=[...document.querySelectorAll('.view')],home=document.getElementById('hjem'),sub=document.getElementById('sub');
 const tabs=[...document.querySelectorAll('#tabs a')],nextnav=document.getElementById('nextnav');
+const bar=document.querySelector('.bar'),subnav=document.getElementById('subnav'),chips=[...subnav.querySelectorAll('a')];
+const secs=chips.map(a=>document.getElementById(a.getAttribute('href').slice(1)));
+function setPad(){const bh=bar.offsetHeight;document.documentElement.style.setProperty('--barh',bh+'px');
+  document.documentElement.style.scrollPaddingTop=(bh+(subnav.hidden?0:subnav.offsetHeight)+16)+'px'}
+new ResizeObserver(setPad).observe(bar);
+let spyQ=0;
+function spy(){if(subnav.hidden)return;const off=bar.offsetHeight+subnav.offsetHeight+40;let cur=0;
+  secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<=off)cur=i});
+  if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)cur=secs.length-1;
+  chips.forEach((c,i)=>c.classList.toggle('on',i===cur));
+  const c=chips[cur],w=subnav.querySelector('.wrap');if(c&&(c.offsetLeft<w.scrollLeft||c.offsetLeft+c.offsetWidth>w.scrollLeft+w.clientWidth))w.scrollTo({left:c.offsetLeft-16,behavior:'smooth'})}
+addEventListener('scroll',()=>{if(!spyQ)spyQ=requestAnimationFrame(()=>{spyQ=0;spy()})},{passive:true});
+chips.forEach(c=>c.addEventListener('click',e=>{if(location.hash===c.getAttribute('href')){e.preventDefault();route()}}));
 function show(id,target){
   const vw=views.find(x=>x.id===id);
-  if(!vw){home.hidden=false;sub.hidden=true;document.title='Snøproduksjon – brukermanual';window.scrollTo(0,0);return}
-  home.hidden=true;sub.hidden=false;views.forEach(x=>x.hidden=x!==vw);
+  if(!vw){home.hidden=false;sub.hidden=true;subnav.hidden=true;document.title='Snøproduksjon – brukermanual';window.scrollTo(0,0);return}
+  home.hidden=true;sub.hidden=false;views.forEach(x=>x.hidden=x!==vw);subnav.hidden=id!=='info';setPad();spy();
   document.getElementById('vkick').textContent=vw.dataset.k;
   document.getElementById('vname').textContent=vw.dataset.t;document.getElementById('vlead').textContent=vw.dataset.l;
   tabs.forEach(t=>t.classList.toggle('on',t.getAttribute('href')==='#'+id));
   const i=views.indexOf(vw),p=views[i-1],n=views[i+1];
   nextnav.innerHTML=(p?`<a href="#${p.id}">← Forrige<b>${esc(p.dataset.t)}</b></a>`:'<a href="#">← Tilbake<b>Hovedmeny</b></a>')+(n?`<a class="r" href="#${n.id}">Neste →<b>${esc(n.dataset.t)}</b></a>`:`<a class="r" href="#">Ferdig →<b>Hovedmeny</b></a>`);
   document.title=vw.dataset.t+' – Snøproduksjon';
-  if(target){const d=target.closest('details');if(d)d.open=true;requestAnimationFrame(()=>{if(target.matches('.sec')){target.scrollIntoView({block:'start'});return}target.scrollIntoView({block:'center'});target.classList.remove('flash');void target.offsetWidth;target.classList.add('flash')})}else window.scrollTo(0,0)}
+  if(target){const d=target.closest('details');if(d)d.open=true;requestAnimationFrame(()=>{if(target.matches('.sec')){target.scrollIntoView({block:'start'});spy();return}target.scrollIntoView({block:'center'});target.classList.remove('flash');void target.offsetWidth;target.classList.add('flash')})}else window.scrollTo(0,0)}
 function route(){const h=decodeURIComponent(location.hash.slice(1));
   if(!h){show(null);return}
   if(views.some(x=>x.id===h)){show(h);return}
@@ -487,7 +511,7 @@ document.addEventListener('click',e=>{if(!e.target.closest('.search'))document.q
 
 /* oppstart: alltid hovedmenyen, unntatt direkte kumlenker (QR) */
 if('scrollRestoration' in history)history.scrollRestoration='manual';
-if(location.hash.startsWith('#kum-'))route();
+if(/^#(hydrant-|kum-)/.test(location.hash))route();
 else{try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}show(null)}
 
 /* snøfall */
