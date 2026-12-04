@@ -328,13 +328,35 @@ dl.gloss dt{font:700 20px "Barlow Condensed",sans-serif;color:var(--head)}dl.glo
 .etabs button{font:700 15px Barlow,sans-serif;border:0;background:none;color:var(--head);padding:8px 16px;border-radius:999px;cursor:pointer;min-height:40px}
 .etabs button.on{background:var(--head);color:#fff}.etabs span{font-weight:600;opacity:.75;margin-left:6px;font-size:13px}
 .meld{margin:28px 0 0;padding-top:14px;border-top:1px dashed var(--line);font-size:14px;color:var(--mut)}
-.meld button,.faqask button{font:600 14px Barlow,sans-serif}.meld button{background:none;border:0;padding:0;color:var(--acc);text-decoration:underline;cursor:pointer}
-.faqask{margin:6px 0 24px;font-size:14px;color:var(--mut)}
+.meld button{font:600 14px Barlow,sans-serif}.meld button{background:none;border:0;padding:0;color:var(--acc);text-decoration:underline;cursor:pointer}
+.faqask{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:22px 0 0;padding:18px 20px;border-radius:16px;background:linear-gradient(135deg,#eaf3fd,#f6faff);border:1px solid #c9dcf3;box-shadow:var(--sh)}
+.faqask>svg{width:34px;height:34px;flex:none;color:var(--acc);fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.faqask>div{flex:1 1 260px}.faqask b{display:block;font:700 22px/1.15 Barlow,sans-serif;color:var(--head)}.faqask p{margin:4px 0 0;color:var(--mut);font-size:15px}
+.faqask .kb{font-size:16px;padding:12px 20px}
+.msokh{margin-top:48px}
+.msok{padding:20px 22px}.msok #mq{min-height:52px;font-size:18px}.msok form .kb{min-height:52px;padding:0 24px;font-size:16px}
 .faq .a .fby{display:block;font-size:13px;color:var(--mut);margin-top:2px}
 .eintro{margin:0 0 10px;color:var(--mut)}
 .eform select{font:500 16px Barlow,sans-serif;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:44px}
 .etp{font:700 12px/1 Barlow,sans-serif;padding:4px 9px;border-radius:999px;background:var(--ice,#e8f1fb);color:var(--head);margin-right:8px;vertical-align:3px;white-space:nowrap}
 .etp.FAQ{background:#dff3e6;color:#1f6b3a}.etp.Feil{background:#fde4e2;color:#a32b22}.etp.Bilde{background:#efe6fb;color:#5b3a99}.etp.Spørsmål{background:#fff4d6;color:#8a5a00}
+.kb.big{font-size:17px;padding:14px 24px;min-height:52px}
+.efilt{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 8px}
+.efilt button{font:700 14px Barlow,sans-serif;border:1px solid var(--line);background:var(--paper);color:var(--head);border-radius:999px;padding:7px 13px;min-height:36px;cursor:pointer}
+.efilt.sm button{font-size:13px;padding:5px 11px;min-height:32px}
+.efilt button.on{background:var(--head);color:#fff;border-color:var(--head)}.efilt span{opacity:.7;margin-left:5px;font-weight:600}
+.egj{border:0;padding:0;margin:0;display:flex;gap:8px;flex-wrap:wrap}.egj legend{font-weight:600;font-size:14px;color:var(--mut);padding:0;margin-bottom:6px;width:100%}
+.egj label{cursor:pointer}.egj input{position:absolute;opacity:0;pointer-events:none}
+.egj span{display:inline-block;font:700 15px Barlow,sans-serif;border:1px solid var(--line);border-radius:999px;padding:9px 16px;background:var(--bg);color:var(--head)}
+.egj input:checked+span{background:var(--head);color:#fff;border-color:var(--head)}.egj input:focus-visible+span{outline:2px solid var(--acc)}
+.efra{margin:0;font-size:13px;color:var(--mut)}
+.es.Ny{background:#eceff3;color:#4a5563}.es.Avventer{background:#fff4d6;color:#8a5a00}.es.Avklart{background:#dff3e6;color:#1f6b3a}
+.ekat{font:700 12px/1 Barlow,sans-serif;padding:4px 9px;border-radius:999px;background:#e8f1fb;color:var(--head);white-space:nowrap}.ekat.u{background:#f1f1f1;color:#777}
+.efq{font:700 12px/1 Barlow,sans-serif;padding:4px 9px;border-radius:999px;background:#1f6b3a;color:#fff;white-space:nowrap}
+.etags{display:flex;gap:6px;flex-wrap:wrap;align-items:center;justify-content:flex-end}
+.ebh{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}.ebh summary{cursor:pointer;font:600 14px Barlow,sans-serif;color:var(--mut)}
+.ebh .erow{margin-top:8px}.ebh select{font:600 14px Barlow,sans-serif;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:36px}
+.ebh label{font-size:13px;color:var(--mut);display:inline-flex;gap:6px;align-items:center}
 .etool{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}.etool .sp{flex:1}.estat{color:var(--mut);font-size:14px}.estat.err{color:var(--red);font-weight:600}
 .eform,.epin{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:14px;box-shadow:var(--sh);display:grid;gap:10px}
 .eform[hidden],.epin[hidden]{display:none}
@@ -432,7 +454,7 @@ footer b{color:#fff;font:700 20px "Barlow Condensed",sans-serif;display:block;ma
 </svg>
 <div class="inner"><div class="wrap">
 <div class="brand"><div class="logo" data-logo>NIL</div><div><b>Nittedal IL</b>Snøproduksjon Sørli</div></div>
-<div class="pill"><i></i>Utkast v2.11 – under arbeid</div>
+<div class="pill"><i></i>Utkast v2.13 – under arbeid</div>
 <h1>Snøproduksjon, <span>steg for steg</span></h1>
 <p class="lead">Slik kobler du opp og ned de to TechnoAlpin TR8-kanonene og pumpeanlegget. Laget for frivillige – du trenger ingen forkunnskaper.</p>
 <div class="search hsearch"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.8-4.8"/></svg><input type="search" placeholder="Søk – f.eks. H4, drenering, ventil" autocomplete="off" aria-label="Søk i manualen"><div class="res"></div></div>
@@ -441,7 +463,7 @@ footer b{color:#fff;font:700 20px "Barlow Condensed",sans-serif;display:block;ma
 <a href="#kart"><svg class="ic"><use href="#i-map"/></svg><div><b>Kart</b><span>Hvor hydranter, kummer og strøm er</span></div><svg class="go"><use href="#i-arrow"/></svg></a>
 <a href="#start"><svg class="ic"><use href="#i-snow"/></svg><div><b>Starte produksjon</b><span>Kanon, strøm, vann og pumpe i riktig rekkefølge</span></div><svg class="go"><use href="#i-arrow"/></svg></a>
 <a href="#stopp"><svg class="ic"><use href="#i-stop"/></svg><div><b>Stanse produksjon</b><span>Stoppe, koble fra og tømme så ingenting fryser</span></div><svg class="go"><use href="#i-arrow"/></svg></a>
-<a href="#info"><svg class="ic"><use href="#i-book"/></svg><div><b>Praktisk info / FAQ</b><span>Hydranter, PC-en, feilsøking og ordliste</span></div><svg class="go"><use href="#i-arrow"/></svg></a>
+<a href="#info"><svg class="ic"><use href="#i-book"/></svg><div><b>Praktisk info / FAQ</b><span>Hydranter, PC-en, FAQ og ordliste</span></div><svg class="go"><use href="#i-arrow"/></svg></a>
 </div></nav>
 </header>
 </div>
@@ -459,9 +481,9 @@ footer b{color:#fff;font:700 20px "Barlow Condensed",sans-serif;display:block;ma
 <a href="#kontakt"><svg><use href="#i-phone"/></svg>Kontakter</a>
 <a href="#hydranter"><svg><use href="#i-map"/></svg>Hydranter og kummer</a>
 <a href="#pc"><svg><use href="#i-pc"/></svg>PC-en</a>
-<a href="#faq"><svg><use href="#i-q"/></svg>Feilsøking</a>
+<a href="#faq"><svg><use href="#i-q"/></svg>FAQ</a>
 <a href="#ord"><svg><use href="#i-book"/></svg>Ordliste</a>
-<a href="#apne"><svg><use href="#i-list"/></svg>Erfaringer</a>
+<a href="#apne"><svg><use href="#i-list"/></svg>Innspill og erfaringer</a>
 </div></nav>
 
 <main class="body"><div class="wrap">
@@ -525,7 +547,7 @@ footer b{color:#fff;font:700 20px "Barlow Condensed",sans-serif;display:block;ma
 <div class="note warn"><svg><use href="#i-warn"/></svg><p><b>Bare en svært liten åpning.</b> Akkurat nok til at det sildrer. Åpner du mer, mister kanonen trykk.</p></div>
 <ul><li>Bruk en stuss som leder vannet opp av kummen og ut av løypa.</li>
 <li>Gjøres <b>etter</b> at kanonen lager snø.</li></ul>
-<div class="note tip"><svg><use href="#i-info"/></svg><p><b>Erfaringspunkt.</b> Vi vet ennå ikke sikkert om dette er nødvendig, men det er et godt sikringstiltak mot frost. Legg inn det du ser under <a href="#erfaring">Erfaringer</a>.</p></div></div></li>
+<div class="note tip"><svg><use href="#i-info"/></svg><p><b>Erfaringspunkt.</b> Vi vet ennå ikke sikkert om dette er nødvendig, men det er et godt sikringstiltak mot frost. Legg inn det du ser under <a href="#erfaring">Innspill og erfaringer</a>.</p></div></div></li>
 <li><div class="card"><h4>Sikre anlegget</h4>
 <ul><li>Legg isolasjonsmattene tilbake i kummene du har brukt.</li>
 <li>Lukk lokkene så godt det går der stussen kommer ut. Skru igjen lokk på kummer du har brukt.</li>
@@ -560,16 +582,16 @@ footer b{color:#fff;font:700 20px "Barlow Condensed",sans-serif;display:block;ma
 
 
 
-<section class="view" id="info" data-k="Oppslag" data-t="Praktisk info / FAQ" data-l="Alt du kan slå opp: snøkanonene, kontakter, hydranter og kummer, PC-en, feilsøking og ordliste." hidden>
+<section class="view" id="info" data-k="Oppslag" data-t="Praktisk info / FAQ" data-l="Alt du kan slå opp: snøkanonene, kontakter, hydranter og kummer, PC-en, FAQ og ordliste." hidden>
 
 <div class="ihome" id="ihome">
 <a href="#kanon"><svg><use href="#i-snow"/></svg><b>Snøkanonene</b><span>TR8-AM: starte, stoppe og justere vinkel</span></a>
 <a href="#kontakt"><svg><use href="#i-phone"/></svg><b>Kontakter</b><span>Kontaktregister, support og nødnummer</span></a>
 <a href="#hydranter"><svg><use href="#i-map"/></svg><b>Hydranter og kummer</b><span>Navn, typer og kort for hver enkelt</span></a>
 <a href="#pc"><svg><use href="#i-pc"/></svg><b>PC-en</b><span>Logge inn, starte og stoppe pumpa</span></a>
-<a href="#faq"><svg><use href="#i-q"/></svg><b>Feilsøking / FAQ</b><span>Vanlige spørsmål og løsninger</span></a>
+<a href="#faq"><svg><use href="#i-q"/></svg><b>FAQ</b><span>Vanlige spørsmål og løsninger</span></a>
 <a href="#ord"><svg><use href="#i-book"/></svg><b>Ordliste</b><span>Ord og forkortelser</span></a>
-<a href="#apne"><svg><use href="#i-list"/></svg><b>Erfaringer</b><span>Erfaringer fra drift og innspill til manualen</span></a>
+<a href="#apne"><svg><use href="#i-list"/></svg><b>Innspill og erfaringer</b><span>Spør, del erfaringer og si fra om noe mangler</span></a>
 </div>
 <div class="sec first" id="kanon"><h3><svg><use href="#i-snow"/></svg>Snøkanonene</h3>
 <p class="sub">Vi har to TechnoAlpin TR8-AM. Her er det du trenger for å starte, stoppe, stille snøkvalitet og justere vinkelen. Teknisk oppsett tar de tekniske bidragsyterne seg av.</p>
@@ -723,7 +745,7 @@ footer b{color:#fff;font:700 20px "Barlow Condensed",sans-serif;display:block;ma
 </tbody></table></div>
 </div>
 
-<div class="sec faq" id="faq"><h3><svg><use href="#i-q"/></svg>Feilsøking / FAQ</h3>
+<div class="sec faq" id="faq"><h3><svg><use href="#i-q"/></svg>FAQ</h3>
 <p class="sub">Trykk på et spørsmål for å se svaret.</p>
 <details><summary>Ventilen på PC-en blir ikke grønn</summary><div class="a"><p>Trykket er sannsynligvis ikke oppe ennå. Vent noen minutter. <span class="tbd">Hvor lenge før man ringer?</span></p></div></details>
 <details><summary>Det sildrer vann i fordelings- og dreneringskummen etter at jeg har tømt</summary><div class="a"><p>Det kan komme fra pumpa eller fra den andre kretsen. Steng kranene mot Hesteskoen og se om vannet endrer seg. Gjør det ikke det, kommer det ikke fra din krets.</p></div></details>
@@ -733,8 +755,8 @@ footer b{color:#fff;font:700 20px "Barlow Condensed",sans-serif;display:block;ma
 <details><summary>Hvilken hydrant er siste i kretsen?</summary><div class="a"><p>Skistua: <span class="tag">H2</span>. Hesteskoen: <span class="tag">H3</span> på grenen mot nord og <span class="tag">H6</span> på grenen mot sør. Den siste hydranten åpnes så vidt mens kanonen går, og åpnes helt ved tømming så det kommer inn luft.</p></div></details>
 <details><summary>Hvordan vet jeg at det er trygt å koble fra slangen?</summary><div class="a"><p>Steng hydranten først og kjenn på slangen der den kommer opp av kummen. Er den myk, er den trykkløs. Er den hard, står den fortsatt under trykk – ikke koble fra.</p></div></details>
 <div id="faqdyn" hidden><h4 class="ksub">Spørsmål fra brukerne</h4><div id="faqdynl"></div></div>
-<p class="faqask"><button type="button" class="kb alt sm" data-meld-faq>+ Still et nytt spørsmål</button> Spørsmålet vises her når svaret er godkjent.</p>
-<h4 class="ksub">Finner du ikke svaret? Søk i TR8-manualen</h4>
+<div class="faqask"><svg><use href="#i-q"/></svg><div><b>Har du et spørsmål som ikke står her?</b><p>Still det, så svarer noen som vet. Gode spørsmål og svar blir lagt inn i listen over.</p></div><button type="button" class="kb" data-meld-faq>Spør eller gi innspill</button></div>
+<h4 class="ksub msokh">Finner du ikke svaret? Søk i TR8-manualen</h4>
 <div class="mslot" id="mslot-faq"></div>
 </div>
 
@@ -751,30 +773,34 @@ footer b{color:#fff;font:700 20px "Barlow Condensed",sans-serif;display:block;ma
 <div><dt>El-skap</dt><dd>Boksen bak på kanonen. Her sitter den ene røde hovedbryteren og nøkkelbryteren. Døra er låst og er ikke for frivillige.</dd></div>
 </dl></div>
 
-<div class="sec" id="apne"><h3><svg><use href="#i-list"/></svg>Erfaringer</h3>
-<p class="sub">Erfaringer fra snøproduksjonen og innspill til denne manualen. Alle kan lese, legge inn nye punkter og svare. Skriv gjerne navnet ditt.</p>
+<div class="sec" id="apne"><h3><svg><use href="#i-list"/></svg>Innspill og erfaringer</h3>
+<p class="sub">Spørsmål, erfaringer fra drift og innspill til manualen – alt på ett sted. Alle kan lese, skrive og svare.</p>
 <div class="erf" id="erfaring">
-<div class="etabs" id="etabs" role="tablist"><button type="button" role="tab" class="on" data-l="Drift">Snøproduksjon<span></span></button><button type="button" role="tab" data-l="Manual">Manualen<span></span></button></div>
-<p class="eintro" id="eintro">Ting vi tester ut i drift, og som kan føre til endringer i instruksen.</p>
-<div class="etool"><span class="estat" id="estat">Henter erfaringer …</span><span class="sp"></span><button type="button" class="kb" id="enew">+ Nytt erfaringspunkt</button></div>
-<form class="eform" id="eform" hidden autocomplete="off"><b class="eh" id="eformh">Nytt erfaringspunkt</b>
-<label id="etype" hidden>Type<select name="type"><option>Ønske</option><option>Feil</option><option>Spørsmål</option><option>Bilde</option><option value="FAQ">FAQ-spørsmål</option></select></label>
-<label>Tema<input name="tema" maxlength="120" required placeholder="F.eks. Snøkvalitet ved −3 °C"></label>
-<label><span id="etxtl">Hva vil vi finne ut, eller hva har du sett?</span><textarea name="tekst" maxlength="2000" rows="3"></textarea></label>
-<label>Ditt navn<input name="navn" maxlength="80"></label>
-<div class="erow"><button class="kb" type="submit">Legg inn</button><button class="kb alt" type="button" data-x>Avbryt</button></div></form>
+<div class="etool"><button type="button" class="kb big" id="enew">+ Spør eller gi innspill</button></div>
+<form class="eform" id="eform" hidden autocomplete="off"><b class="eh">Spør eller gi innspill</b>
+<label>Hva lurer du på, eller hva vil du si?<textarea name="tekst" maxlength="2000" rows="4" placeholder="Skriv fritt. Dato, temperatur og hydrant er nyttig hvis det gjelder drift."></textarea></label>
+<fieldset class="egj"><legend>Gjelder det …</legend>
+<label><input type="radio" name="liste" value="Drift"><span>Snøproduksjonen</span></label>
+<label><input type="radio" name="liste" value="Manual"><span>Manualen</span></label>
+<label><input type="radio" name="liste" value="" checked><span>Vet ikke</span></label></fieldset>
+<label>Navn (valgfritt)<input name="navn" maxlength="80"></label>
+<p class="efra" id="efra" hidden></p>
+<div class="erow"><button class="kb" type="submit">Send</button><button class="kb alt" type="button" data-x>Avbryt</button></div></form>
+<div class="efilt" id="efk" aria-label="Kategori"><button type="button" class="on" data-k="*">Alle<span></span></button><button type="button" data-k="Drift">Snøproduksjon<span></span></button><button type="button" data-k="Manual">Manualen<span></span></button><button type="button" data-k="">Ukategorisert<span></span></button></div>
+<div class="efilt sm" id="efs" aria-label="Status"><button type="button" class="on" data-s="*">Alle</button><button type="button" data-s="Ny">Ny<span></span></button><button type="button" data-s="Avventer">Avventer erfaring<span></span></button><button type="button" data-s="Avklart">Avklart<span></span></button><button type="button" data-s="FAQ">I FAQ-en<span></span></button></div>
+<p class="estat" id="estat">Henter innspill …</p>
 <div class="elist" id="elist">
-<article class="ep"><div class="et"><b>Sildring i siste hydrant</b><span class="es">Åpen</span></div><p>Er det nødvendig å la siste hydrant (H2 eller H6) sildre når kanonen står på H1, H4 eller H5? Hvor liten åpning holder?</p><p class="en">Ingen erfaringer ennå.</p></article>
-<article class="ep"><div class="et"><b>Utlufting av slange</b><span class="es">Åpen</span></div><p>Er det nødvendig å lufte ut slangen før den kobles til kanonen?</p><p class="en">Ingen erfaringer ennå.</p></article>
-<article class="ep"><div class="et"><b>Tid til trykk</b><span class="es">Åpen</span></div><p>Hvor lang tid tar det fra Start på PC-en til ventilen blir grønn?</p><p class="en">Ingen erfaringer ennå.</p></article>
-<article class="ep"><div class="et"><b>Tømming</b><span class="es">Åpen</span></div><p>Er manuell tømming av kretsene nødvendig? Rørene har varmekabler og god isolasjon. Fremgangsmåten i instruksen er forebyggende. Blir kretsene helt tomme når vi tømmer?</p><p class="en">Ingen erfaringer ennå.</p></article>
+<article class="ep"><div class="et"><b>Sildring i siste hydrant</b><span class="es Avventer">Avventer erfaring</span></div><p>Er det nødvendig å la siste hydrant (H2 eller H6) sildre når kanonen står på H1, H4 eller H5? Hvor liten åpning holder?</p></article>
+<article class="ep"><div class="et"><b>Utlufting av slange</b><span class="es Avventer">Avventer erfaring</span></div><p>Er det nødvendig å lufte ut slangen før den kobles til kanonen?</p></article>
+<article class="ep"><div class="et"><b>Tid til trykk</b><span class="es Avventer">Avventer erfaring</span></div><p>Hvor lang tid tar det fra Start på PC-en til ventilen blir grønn?</p></article>
+<article class="ep"><div class="et"><b>Tømming</b><span class="es Avventer">Avventer erfaring</span></div><p>Er manuell tømming av kretsene nødvendig? Blir kretsene helt tomme når vi tømmer?</p></article>
 </div></div>
 </div>
 </section>
 
 <nav class="next" id="nextnav" aria-label="Forrige og neste"></nav>
 </div></main>
-<footer><div class="wrap"><b>Snøproduksjon Sørli</b>Nittedal IL · Utkast v2.11, 4. desember 2026. Ikke bruk som eneste instruks før innholdet er kontrollert.</div></footer>
+<footer><div class="wrap"><b>Snøproduksjon Sørli</b>Nittedal IL · Utkast v2.13, 4. desember 2026. Ikke bruk som eneste instruks før innholdet er kontrollert.</div></footer>
 </div>
 
 <script>
@@ -991,73 +1017,78 @@ const KL={"s":"P2j7+4ylnlVLRbMAsbhI/A==","i":"l4Z6Ytv3vo4d5b8x","c":"Yzla1IZghl2
  f.addEventListener('submit',e=>{e.preventDefault();sok()});
  document.addEventListener('msok',e=>{syncP();q.value=e.detail||'';setTimeout(()=>{q.focus({preventScroll:true});if(q.value)sok()},300)});
 }
-/* erfaringer – lagres i Google-arket, lesing uten kode, skriving med kode */
+/* innspill og erfaringer – lagres i Google-arket, åpent for alle */
 {const $=id=>document.getElementById(id),list=$('elist'),st=$('estat'),form=$('eform');
- let DATA=null,LOADED=false,PENDING=null,L='Drift';
- const M=()=>L==='Manual',stLbl=(s,p)=>s==='Avklart'?(p&&p.type==='FAQ'?'I FAQ-en':(M()?'Gjort':'Avklart')):'Åpen';
+ let DATA=null,LOADED=false,FK='*',FS='*',FRA='';
+ const KAT={Drift:'Snøproduksjon',Manual:'Manualen','':'Ukategorisert'},STL={Ny:'Ny',Avventer:'Avventer erfaring',Avklart:'Avklart'};
+ const ORD={Ny:0,Avventer:1,Avklart:2};
  const say=(t,e)=>{st.textContent=t;st.classList.toggle('err',!!e)};
  const api=async o=>(await fetch(KONTAKT_API,{method:'POST',body:JSON.stringify(o)})).json();
  const nl=s=>esc(s).replace(/\n/g,'<br>');
- function render(){if(!DATA)return;
-   document.querySelectorAll('#etabs button').forEach(b=>{const n=DATA.filter(p=>p.liste===b.dataset.l&&p.status!=='Avklart').length;b.querySelector('span').textContent=n?n:''});
-   const D=DATA.filter(p=>p.liste===L),open=D.filter(p=>p.status!=='Avklart').length;
-   say(D.length?`${D.length} ${M()?'innspill':'punkter'}, ${open} åpne.`:(M()?'Ingen innspill ennå.':'Ingen punkter ennå.'));
-   renderFaq();
-   const ord=[...D].sort((a,b)=>(a.status==='Avklart')-(b.status==='Avklart'));
-   list.innerHTML=ord.map(p=>`<article class="ep${p.status==='Avklart'?' ok':''}" data-id="${esc(p.id)}"><div class="et"><b>${p.type?`<span class="etp ${esc(p.type)}">${esc(p.type)}</span>`:''}${esc(p.tema)}</b><span class="es">${stLbl(p.status,p)}</span></div>
-     <p>${nl(p.tekst)}</p>${p.type==='FAQ'&&p.status==='Avklart'&&p.faq?`<div class="efaq"><b>Svar i FAQ-en:</b> ${nl(p.faq)}</div>`:''}${p.navn?`<div class="em">Lagt inn av ${esc(p.navn)}${p.dato?', '+esc(p.dato):''}</div>`:''}
-     ${p.svar.length?`<ul class="esv">${p.svar.map(s=>`<li>${nl(s.tekst)}<span class="em">${esc(s.navn||'Anonym')}${s.dato?', '+esc(s.dato):''}<button type="button" class="lnk" data-del="${esc(s.id)}">slett</button></span></li>`).join('')}</ul>`:`<p class="en">${M()?'Ingen kommentarer ennå.':'Ingen erfaringer ennå.'}</p>`}
-     <div class="eact"><button type="button" class="kb sm" data-svar>${M()?'Kommenter':'Legg til erfaring'}</button>${p.type==='FAQ'?(p.status==='Avklart'?'<button type="button" class="kb alt sm" data-faq>Endre FAQ-teksten</button><button type="button" class="kb alt sm" data-unfaq>Trekk fra FAQ-en</button>':'<button type="button" class="kb sm" data-faq>Godkjenn som FAQ</button>'):`<button type="button" class="kb alt sm" data-st>${p.status==='Avklart'?'Åpne igjen':(M()?'Merk som gjort':'Merk som avklart')}</button>`}<button type="button" class="kb alt sm" data-mv>${M()?'Flytt til Snøproduksjon':'Flytt til Manualen'}</button><button type="button" class="kb alt sm" data-delp>Slett</button></div></article>`).join('')}
- function renderFaq(){const q=DATA.filter(p=>p.liste==='Manual'&&p.type==='FAQ'&&p.status==='Avklart'&&p.faq);
-   $('faqdyn').hidden=!q.length;
+ const okK=p=>FK==='*'||p.liste===FK, okS=p=>FS==='*'||(FS==='FAQ'?p.faqPub:p.status===FS);
+ function counts(){document.querySelectorAll('#efk button').forEach(b=>{const k=b.dataset.k,n=DATA.filter(p=>(k==='*'||p.liste===k)&&p.status!=='Avklart').length;b.querySelector('span').textContent=n?n:''});
+   document.querySelectorAll('#efs button[data-s]').forEach(b=>{const s=b.dataset.s,sp=b.querySelector('span');if(!sp)return;const n=DATA.filter(p=>okK(p)&&(s==='FAQ'?p.faqPub:p.status===s)).length;sp.textContent=n?n:''})}
+ function render(){if(!DATA)return;counts();renderFaq();
+   const D=DATA.filter(p=>okK(p)&&okS(p)).sort((a,b)=>ORD[a.status]-ORD[b.status]);
+   say(D.length?`${D.length} innspill vises.`:'Ingen innspill her.');
+   list.innerHTML=D.map(p=>`<article class="ep${p.status==='Avklart'?' ok':''}" data-id="${esc(p.id)}">
+     <div class="et"><b>${esc(p.tema)}</b><span class="etags">${p.faqPub?'<span class="efq">I FAQ-en</span>':''}<span class="ekat${p.liste?'':' u'}">${KAT[p.liste]}</span><span class="es ${p.status}">${STL[p.status]}</span></span></div>
+     ${p.tekst&&p.tekst!==p.tema?`<p>${nl(p.tekst)}</p>`:''}
+     ${p.faqPub?`<div class="efaq"><b>Svar i FAQ-en:</b> ${nl(p.faq)}</div>`:''}
+     <div class="em">${p.navn?esc(p.navn):'Anonym'}${p.dato?', '+esc(p.dato):''}${p.fra?' · fra '+esc(p.fra):''}</div>
+     ${p.svar.length?`<ul class="esv">${p.svar.map(s=>`<li>${nl(s.tekst)}<span class="em">${esc(s.navn||'Anonym')}${s.dato?', '+esc(s.dato):''}<button type="button" class="lnk" data-del="${esc(s.id)}">slett</button></span></li>`).join('')}</ul>`:''}
+     <div class="eact"><button type="button" class="kb sm" data-svar>Svar eller del erfaring</button></div>
+     <details class="ebh"><summary>Behandle</summary><div class="erow">
+       <label>Gjelder <select data-kat><option value="Drift"${p.liste==='Drift'?' selected':''}>Snøproduksjon</option><option value="Manual"${p.liste==='Manual'?' selected':''}>Manualen</option><option value=""${p.liste===''?' selected':''}>Ukategorisert</option></select></label>
+       <label>Status <select data-st><option value="Ny"${p.status==='Ny'?' selected':''}>Ny</option><option value="Avventer"${p.status==='Avventer'?' selected':''}>Avventer erfaring</option><option value="Avklart"${p.status==='Avklart'?' selected':''}>Avklart</option></select></label></div>
+       <div class="erow">${p.faqPub?'<button type="button" class="kb alt sm" data-faq>Endre FAQ-teksten</button><button type="button" class="kb alt sm" data-unfaq>Trekk fra FAQ-en</button>':'<button type="button" class="kb alt sm" data-faq>Godkjenn som FAQ</button>'}<button type="button" class="kb alt sm" data-delp>Slett</button></div></details></article>`).join('')}
+ function renderFaq(){const q=DATA.filter(p=>p.faqPub);$('faqdyn').hidden=!q.length;
    $('faqdynl').innerHTML=q.map(p=>`<details><summary>${esc(p.tema)}</summary><div class="a"><p>${nl(p.faq)}</p></div></details>`).join('')}
  async function load(){if(LOADED)return;LOADED=true;try{const r=await api({handling:'erf'});if(!r.ok)throw r.feil;DATA=r.punkter||[];render()}
-   catch(e){LOADED=false;say(e==='handling'?'Erfaringslisten er ikke koblet til ennå.':'Får ikke hentet erfaringer. Sjekk nettet.',true)}}
- /* kode: felles med kontakter og manualsøk */
- const needPin=fn=>fn();
+   catch(e){LOADED=false;say(e==='handling'?'Innspillslisten er ikke koblet til ennå.':'Får ikke hentet innspill. Sjekk nettet.',true)}}
  async function send(o,okMsg){say('Lagrer …');
-   try{const r=await api(o);if(!r.ok){if(r.feil==='kode'){window.NILPIN='';say('Feil kode.',true)}else say(r.feil==='sperret'?'For mange feil koder. Prøv igjen om 10 minutter.':'Noe gikk galt: '+r.feil,true);return false}
+   try{const r=await api(o);if(!r.ok){say('Noe gikk galt: '+r.feil,true);return false}
      DATA=r.punkter||[];render();if(okMsg)say(okMsg);return true}catch(_){say('Får ikke kontakt. Prøv igjen.',true);return false}}
+ function openForm(fra,liste){FRA=fra||'';form.hidden=false;form.reset();
+   const r=form.querySelector(`input[name=liste][value="${liste||''}"]`);if(r)r.checked=true;
+   $('efra').hidden=!FRA;$('efra').textContent=FRA?'Sendes fra: '+FRA:'';form.elements.tekst.focus();form.scrollIntoView({block:'center',behavior:'smooth'})}
+ /* felles inngang fra alle sider */
+ function innspill(fra,liste){location.hash='apne';setTimeout(()=>openForm(fra,liste),350)}
  document.querySelectorAll('#erfaring [data-x]').forEach(b=>b.addEventListener('click',()=>{form.hidden=true}));
- function setL(l){L=l;document.querySelectorAll('#etabs button').forEach(b=>{const on=b.dataset.l===l;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
-   $('eintro').textContent=M()?'Ønsker, feil, spørsmål og bilder som mangler i denne manualen. Si fra om noe er uklart eller feil.':'Ting vi tester ut i drift, og som kan føre til endringer i instruksen.';
-   $('enew').textContent=M()?'+ Nytt innspill':'+ Nytt erfaringspunkt';$('eformh').textContent=M()?'Nytt innspill til manualen':'Nytt erfaringspunkt';
-   $('etype').hidden=!M();$('etxtl').textContent=M()?'Hva gjelder det? Si gjerne hvilken side eller hvilket steg.':'Hva vil vi finne ut, eller hva har du sett?';
-   form.elements.tema.placeholder=M()?'F.eks. Bilde av H3 mangler':'F.eks. Snøkvalitet ved −3 °C';form.hidden=true;render()}
- /* innspill fra hvilken som helst side */
- function innspill(type,tema){location.hash='apne';setTimeout(()=>{setL('Manual');needPin(()=>{form.hidden=false;form.reset();form.elements.type.value=type;form.elements.tema.value=tema;
-   const f=type==='FAQ'?form.elements.tema:form.elements.tekst;f.focus();form.scrollIntoView({block:'center',behavior:'smooth'})})},350)}
- const meldIn=(el,navn)=>{if(!el||el.querySelector(':scope>.meld'))return;const p=document.createElement('p');p.className='meld';
-   p.innerHTML='Noe som mangler, er uklart eller feil her? <button type="button">Gi innspill til manualen →</button>';
-   p.querySelector('button').onclick=()=>innspill('Ønske',navn+': ');el.appendChild(p)};
- document.querySelectorAll('section.view').forEach(v=>{if(v.id!=='info'){const w=v.querySelector('.wrap')||v;meldIn(w,v.dataset.t||v.id)}});
- document.querySelectorAll('#info div.sec').forEach(s=>{if(s.id!=='apne'){const h=s.querySelector('h3');meldIn(s,h?h.textContent.trim():s.id)}});
- document.querySelector('[data-meld-faq]').addEventListener('click',()=>innspill('FAQ',''));
- if('IntersectionObserver' in window)new IntersectionObserver((es,o)=>{if(es.some(x=>x.isIntersecting)){load();o.disconnect()}}).observe($('faqdyn').parentNode.querySelector('.faqask'));
- $('etabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setL(b.dataset.l)});
- $('enew').addEventListener('click',()=>needPin(()=>{form.hidden=false;form.reset();form.elements.tema.focus()}));
+ $('enew').addEventListener('click',()=>openForm('',''));
  form.addEventListener('submit',async e=>{e.preventDefault();const f=form.elements;
-   if(!f.tekst.value.trim()){if(M()&&f.type.value==='FAQ')f.tekst.value=f.tema.value;else{say('Skriv litt om hva det gjelder.',true);f.tekst.focus();return}}
-   if(await send({handling:'erfny',liste:L,type:f.type.value,tema:f.tema.value,tekst:f.tekst.value,navn:f.navn.value},M()?'Innspillet er lagt inn.':'Punktet er lagt inn.'))form.hidden=true});
+   if(!f.tekst.value.trim()){say('Skriv hva det gjelder.',true);f.tekst.focus();return}
+   if(await send({handling:'erfny',tekst:f.tekst.value,navn:f.navn.value,liste:f.liste.value,fra:FRA},'Takk! Innspillet er lagt inn.')){form.hidden=true;FK='*';FS='*';
+     document.querySelectorAll('#efk button,#efs button').forEach(b=>b.classList.toggle('on',b.dataset.k==='*'||b.dataset.s==='*'));render();say('Takk! Innspillet er lagt inn.')}});
+ $('efk').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;FK=b.dataset.k;$('efk').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));render()});
+ $('efs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;FS=b.dataset.s;$('efs').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));render()});
+ list.addEventListener('change',e=>{const art=e.target.closest('.ep');if(!art)return;const id=art.dataset.id;
+   if(e.target.matches('[data-kat]'))send({handling:'erfkat',id,liste:e.target.value},'Kategorien er endret.');
+   if(e.target.matches('[data-st]'))send({handling:'erfstatus',id,status:e.target.value},'Statusen er endret.')});
  list.addEventListener('click',e=>{const art=e.target.closest('.ep');if(!art||!DATA)return;const id=art.dataset.id,p=DATA.find(x=>x.id===id);if(!p)return;
-   if(e.target.closest('[data-svar]'))needPin(()=>{if(art.querySelector('.ereply'))return;
-       const d=document.createElement('form');d.className='ereply';d.innerHTML='<textarea name="tekst" rows="3" maxlength="2000" required placeholder="'+(M()?'Kommentar, svar eller forslag':'Hva så du? Dato, temperatur og hydrant hjelper.')+'"></textarea><input name="navn" maxlength="80" placeholder="Ditt navn"><div class="erow"><button class="kb sm" type="submit">Lagre</button><button class="kb alt sm" type="button">Avbryt</button></div>';
+   if(e.target.closest('[data-svar]')){if(art.querySelector('.ereply:not(.efaqf)'))return;
+       const d=document.createElement('form');d.className='ereply';d.innerHTML='<textarea name="tekst" rows="3" maxlength="2000" required placeholder="Svar, eller fortell hva du har sett. Dato, temperatur og hydrant hjelper."></textarea><input name="navn" maxlength="80" placeholder="Ditt navn"><div class="erow"><button class="kb sm" type="submit">Lagre</button><button class="kb alt sm" type="button">Avbryt</button></div>';
        d.querySelector('[type=button]').onclick=()=>d.remove();
-       d.onsubmit=async ev=>{ev.preventDefault();await send({handling:'erfsvar',forelder:id,tekst:d.elements.tekst.value,navn:d.elements.navn.value},'Erfaringen er lagret.')};
-       art.querySelector('.eact').after(d);d.elements.tekst.focus()});
-   else if(e.target.closest('[data-st]'))needPin(()=>send({handling:'erfstatus',id,status:p.status==='Avklart'?'Åpen':'Avklart'}));
+       d.onsubmit=async ev=>{ev.preventDefault();await send({handling:'erfsvar',forelder:id,tekst:d.elements.tekst.value,navn:d.elements.navn.value},'Svaret er lagret.')};
+       art.querySelector('.eact').after(d);d.elements.tekst.focus()}
    else if(e.target.closest('[data-faq]')){if(art.querySelector('.efaqf'))return;
        const d=document.createElement('form');d.className='ereply efaqf';
-       d.innerHTML='<b class="eh">Godkjenn som FAQ</b><p class="em">Stram gjerne opp spørsmålet og svaret. Det du lagrer her, vises på Feilsøking-siden.</p><label class="em">Spørsmål<input name="tema" maxlength="200" required></label><label class="em">Svar<textarea name="svar" rows="5" maxlength="4000" required></textarea></label><div class="erow"><button class="kb sm" type="submit">Publiser i FAQ-en</button><button class="kb alt sm" type="button">Avbryt</button></div>';
+       d.innerHTML='<b class="eh">Godkjenn som FAQ</b><p class="em">Stram gjerne opp spørsmålet og svaret. Det du lagrer her, vises på FAQ-siden.</p><label class="em">Spørsmål<input name="tema" maxlength="200" required></label><label class="em">Svar<textarea name="svar" rows="5" maxlength="4000" required></textarea></label><div class="erow"><button class="kb sm" type="submit">Publiser i FAQ-en</button><button class="kb alt sm" type="button">Avbryt</button></div>';
        d.elements.tema.value=p.tema;d.elements.svar.value=p.faq||p.svar.map(s=>s.tekst).join('\n\n');
        d.querySelector('[type=button]').onclick=()=>d.remove();
        d.onsubmit=async ev=>{ev.preventDefault();await send({handling:'erffaq',id,godkjenn:true,tema:d.elements.tema.value,svar:d.elements.svar.value},'Publisert i FAQ-en.')};
-       art.querySelector('.eact').after(d);d.elements.svar.focus()}
+       art.querySelector('.ebh').after(d);d.elements.svar.focus()}
    else if(e.target.closest('[data-unfaq]'))send({handling:'erffaq',id,godkjenn:false},'Trukket fra FAQ-en.');
-   else if(e.target.closest('[data-mv]'))needPin(()=>send({handling:'erfflytt',id,liste:M()?'Drift':'Manual',type:p.type||'Spørsmål'},M()?'Flyttet til Snøproduksjon.':'Flyttet til Manualen.'));
-   else if(e.target.closest('[data-delp]'))needPin(()=>{if(confirm(`Slette «${p.tema}» med alle svar?`))send({handling:'erfslett',id},'Punktet er slettet.')});
-   else{const s=e.target.closest('[data-del]');if(s)needPin(()=>{if(confirm('Slette denne erfaringen?'))send({handling:'erfslett',id:s.dataset.del},'Erfaringen er slettet.')})}});
- if('IntersectionObserver' in window)new IntersectionObserver((es,o)=>{if(es.some(x=>x.isIntersecting)){load();o.disconnect()}}).observe($('erfaring'));else load();
+   else if(e.target.closest('[data-delp]')){if(confirm(`Slette «${p.tema}» med alle svar?`))send({handling:'erfslett',id},'Innspillet er slettet.')}
+   else{const s=e.target.closest('[data-del]');if(s&&confirm('Slette dette svaret?'))send({handling:'erfslett',id:s.dataset.del},'Svaret er slettet.')}});
+ /* knapp nederst på hver side */
+ const meldIn=(el,navn)=>{if(!el||el.querySelector(':scope>.meld'))return;const p=document.createElement('p');p.className='meld';
+   p.innerHTML='Spørsmål, erfaring, eller mangler noe her? <button type="button">Spør eller gi innspill →</button>';
+   p.querySelector('button').onclick=()=>innspill(navn,'');el.appendChild(p)};
+ document.querySelectorAll('section.view').forEach(v=>{if(v.id!=='info')meldIn(v,v.dataset.t||v.id)});
+ document.querySelectorAll('#info div.sec').forEach(s=>{if(s.id!=='apne'){const h=s.querySelector('h3');meldIn(s,h?h.textContent.trim():s.id)}});
+ document.querySelector('[data-meld-faq]').addEventListener('click',()=>innspill('FAQ',''));
+ if('IntersectionObserver' in window){const io=new IntersectionObserver((es,o)=>{if(es.some(x=>x.isIntersecting)){load();o.disconnect()}});io.observe($('erfaring'));io.observe(document.querySelector('.faqask'))}else load();
 }
 /* oppstart: alltid hovedmenyen, unntatt direkte kumlenker (QR) */
 if('scrollRestoration' in history)history.scrollRestoration='manual';
