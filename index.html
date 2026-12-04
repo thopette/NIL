@@ -340,6 +340,19 @@ dl.gloss dt{font:700 20px "Barlow Condensed",sans-serif;color:var(--head)}dl.glo
 .eform select{font:500 16px Barlow,sans-serif;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:44px}
 .etp{font:700 12px/1 Barlow,sans-serif;padding:4px 9px;border-radius:999px;background:var(--ice,#e8f1fb);color:var(--head);margin-right:8px;vertical-align:3px;white-space:nowrap}
 .etp.FAQ{background:#dff3e6;color:#1f6b3a}.etp.Feil{background:#fde4e2;color:#a32b22}.etp.Bilde{background:#efe6fb;color:#5b3a99}.etp.Spørsmål{background:#fff4d6;color:#8a5a00}
+.etoast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,140%);opacity:0;z-index:100;display:flex;gap:12px;align-items:center;
+  background:#0d2a5c;color:#fff;font:700 16px Barlow,sans-serif;padding:13px 22px;border-radius:999px;box-shadow:0 10px 30px rgba(8,25,60,.35);transition:transform .35s cubic-bezier(.2,1.3,.4,1),opacity .25s;pointer-events:none;max-width:calc(100vw - 32px);white-space:nowrap}
+.etoast.on{transform:translate(-50%,0);opacity:1}.etoast.ok{background:#1f6b3a}.etoast.err{background:#a32b22}
+.etoast b{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.2);font-size:15px}
+.spin{display:inline-flex;gap:5px}.spin i{width:8px;height:8px;border-radius:50%;background:#9cd2ff;animation:snow 1s infinite ease-in-out}
+.spin i:nth-child(2){animation-delay:.15s}.spin i:nth-child(3){animation-delay:.3s}
+@keyframes snow{0%,100%{transform:translateY(-4px);opacity:.4}50%{transform:translateY(4px);opacity:1}}
+.ep.busy,.eform.busy{position:relative;pointer-events:none}
+.ep.busy>*,.eform.busy>*{opacity:.45;transition:opacity .2s}
+.ep.busy::after,.eform.busy::after{content:"";position:absolute;inset:0;border-radius:14px;background:linear-gradient(100deg,transparent 30%,rgba(156,210,255,.35) 50%,transparent 70%);background-size:250% 100%;animation:shine 1.1s linear infinite}
+@keyframes shine{from{background-position:120% 0}to{background-position:-120% 0}}
+body.ebusy #erfaring button{cursor:progress}
+@media(prefers-reduced-motion:reduce){.spin i,.ep.busy::after,.eform.busy::after{animation:none}}
 .kb.big{font-size:17px;padding:14px 24px;min-height:52px}
 .efilt{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 8px}
 .efilt button{font:700 14px Barlow,sans-serif;border:1px solid var(--line);background:var(--paper);color:var(--head);border-radius:999px;padding:7px 13px;min-height:36px;cursor:pointer}
@@ -454,7 +467,7 @@ footer b{color:#fff;font:700 20px "Barlow Condensed",sans-serif;display:block;ma
 </svg>
 <div class="inner"><div class="wrap">
 <div class="brand"><div class="logo" data-logo>NIL</div><div><b>Nittedal IL</b>Snøproduksjon Sørli</div></div>
-<div class="pill"><i></i>Utkast v2.19 – under arbeid</div>
+<div class="pill"><i></i>Utkast v2.20 – under arbeid</div>
 <h1>Snøproduksjon, <span>steg for steg</span></h1>
 <p class="lead">Slik kobler du opp og ned de to TechnoAlpin TR8-kanonene og pumpeanlegget. Laget for frivillige – du trenger ingen forkunnskaper.</p>
 <div class="search hsearch"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.8-4.8"/></svg><input type="search" placeholder="Søk – f.eks. H4, drenering, ventil" autocomplete="off" aria-label="Søk i manualen"><div class="res"></div></div>
@@ -798,7 +811,7 @@ footer b{color:#fff;font:700 20px "Barlow Condensed",sans-serif;display:block;ma
 
 <nav class="next" id="nextnav" aria-label="Forrige og neste"></nav>
 </div></main>
-<footer><div class="wrap"><b>Snøproduksjon Sørli</b>Nittedal IL · Utkast v2.19, 4. desember 2026. Ikke bruk som eneste instruks før innholdet er kontrollert.</div></footer>
+<footer><div class="wrap"><b>Snøproduksjon Sørli</b>Nittedal IL · Utkast v2.20, 4. desember 2026. Ikke bruk som eneste instruks før innholdet er kontrollert.</div></footer>
 </div>
 
 <script>
@@ -1044,9 +1057,17 @@ const KL={"s":"P2j7+4ylnlVLRbMAsbhI/A==","i":"l4Z6Ytv3vo4d5b8x","c":"Yzla1IZghl2
    $('faqdynl').innerHTML=q.map(p=>`<details><summary>${esc(p.tema)}</summary><div class="a"><p>${nl(p.faq)}</p></div></details>`).join('')}
  async function load(){if(LOADED)return;LOADED=true;try{const r=await api({handling:'erf'});if(!r.ok)throw r.feil;DATA=r.punkter||[];render()}
    catch(e){LOADED=false;say(e==='handling'?'Innspillslisten er ikke koblet til ennå.':'Får ikke hentet innspill. Sjekk nettet.',true)}}
- async function send(o,okMsg){say('Lagrer …');
-   try{const r=await api(o);if(!r.ok){say('Noe gikk galt: '+r.feil,true);return false}
-     DATA=r.punkter||[];render();if(okMsg)say(okMsg);return true}catch(_){say('Får ikke kontakt. Prøv igjen.',true);return false}}
+ /* «Lagrer …»-indikator: toast nederst + kortet som jobber dempes med et lysbånd */
+ const toast=document.createElement('div');toast.className='etoast';toast.setAttribute('role','status');toast.setAttribute('aria-live','polite');document.body.appendChild(toast);
+ let tt=0;const showT=(h,cls)=>{clearTimeout(tt);toast.className='etoast on '+(cls||'');toast.innerHTML=h};
+ const hideT=ms=>{tt=setTimeout(()=>toast.classList.remove('on'),ms)};
+ async function send(o,okMsg){const key=o.id||o.forelder,el=key?list.querySelector(`.ep[data-id="${CSS.escape(key)}"]`)||list.querySelector(`li [data-eds="${CSS.escape(key)}"]`)?.closest('.ep'):form;
+   el&&el.classList.add('busy');document.body.classList.add('ebusy');
+   showT('<span class="spin"><i></i><i></i><i></i></span>Lagrer …');
+   try{const r=await api(o);if(!r.ok){showT('<b>!</b> Noe gikk galt: '+esc(r.feil),'err');hideT(5000);say('Noe gikk galt: '+r.feil,true);return false}
+     DATA=r.punkter||[];render();showT('<b>✓</b> '+esc(okMsg||'Lagret'),'ok');hideT(2200);if(okMsg)say(okMsg);return true}
+   catch(_){showT('<b>!</b> Får ikke kontakt. Prøv igjen.','err');hideT(5000);say('Får ikke kontakt. Prøv igjen.',true);return false}
+   finally{el&&el.classList.remove('busy');document.body.classList.remove('ebusy')}}
  function openForm(fra,liste){FRA=fra||'';form.hidden=false;form.reset();
    const r=form.querySelector(`input[name=liste][value="${liste||''}"]`);if(r)r.checked=true;
    form.elements.tekst.focus();form.scrollIntoView({block:'center',behavior:'smooth'})}
