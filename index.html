@@ -454,7 +454,7 @@ footer b{color:#fff;font:700 20px "Barlow Condensed",sans-serif;display:block;ma
 </svg>
 <div class="inner"><div class="wrap">
 <div class="brand"><div class="logo" data-logo>NIL</div><div><b>Nittedal IL</b>Snøproduksjon Sørli</div></div>
-<div class="pill"><i></i>Utkast v2.16 – under arbeid</div>
+<div class="pill"><i></i>Utkast v2.19 – under arbeid</div>
 <h1>Snøproduksjon, <span>steg for steg</span></h1>
 <p class="lead">Slik kobler du opp og ned de to TechnoAlpin TR8-kanonene og pumpeanlegget. Laget for frivillige – du trenger ingen forkunnskaper.</p>
 <div class="search hsearch"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.8-4.8"/></svg><input type="search" placeholder="Søk – f.eks. H4, drenering, ventil" autocomplete="off" aria-label="Søk i manualen"><div class="res"></div></div>
@@ -754,7 +754,7 @@ footer b{color:#fff;font:700 20px "Barlow Condensed",sans-serif;display:block;ma
 <details><summary>Åpner jeg med eller mot klokka?</summary><div class="a"><p><b>Mot klokka = åpne. Med klokka = stenge.</b> Gjelder hydrant- og dreneringsskruer.</p></div></details>
 <details><summary>Hvilken hydrant er siste i kretsen?</summary><div class="a"><p>Skistua: <span class="tag">H2</span>. Hesteskoen: <span class="tag">H3</span> på grenen mot nord og <span class="tag">H6</span> på grenen mot sør. Den siste hydranten åpnes så vidt mens kanonen går, og åpnes helt ved tømming så det kommer inn luft.</p></div></details>
 <details><summary>Hvordan vet jeg at det er trygt å koble fra slangen?</summary><div class="a"><p>Steng hydranten først og kjenn på slangen der den kommer opp av kummen. Er den myk, er den trykkløs. Er den hard, står den fortsatt under trykk – ikke koble fra.</p></div></details>
-<div id="faqdyn" hidden><h4 class="ksub">Spørsmål fra brukerne</h4><div id="faqdynl"></div></div>
+<div id="faqdyn" hidden><div id="faqdynl"></div></div>
 <div class="faqask"><svg><use href="#i-q"/></svg><div><b>Har du et spørsmål som ikke står her?</b><p>Still det, så svarer noen som vet. Gode spørsmål og svar blir lagt inn i listen over.</p></div><button type="button" class="kb" data-meld-faq>Spør eller gi innspill</button></div>
 <h4 class="ksub msokh">Finner du ikke svaret? Søk i TR8-manualen</h4>
 <div class="mslot" id="mslot-faq"></div>
@@ -784,9 +784,8 @@ footer b{color:#fff;font:700 20px "Barlow Condensed",sans-serif;display:block;ma
 <label><input type="radio" name="liste" value="Manual"><span>Manualen</span></label>
 <label><input type="radio" name="liste" value="" checked><span>Vet ikke</span></label></fieldset>
 <label>Navn (valgfritt)<input name="navn" maxlength="80"></label>
-<p class="efra" id="efra" hidden></p>
 <div class="erow"><button class="kb" type="submit">Send</button><button class="kb alt" type="button" data-x>Avbryt</button></div></form>
-<div class="efilt" id="efk" aria-label="Kategori"><button type="button" class="on" data-k="*">Alle<span></span></button><button type="button" data-k="Drift">Snøproduksjon<span></span></button><button type="button" data-k="Manual">Manualen<span></span></button><button type="button" data-k="">Ukategorisert<span></span></button></div>
+<div class="efilt" id="efk" aria-label="Kategori"><button type="button" class="on" data-k="std" title="Snøproduksjon og ukategoriserte">Snøproduksjon<span></span></button><button type="button" data-k="*">Alle<span></span></button><button type="button" data-k="Manual">Manualen<span></span></button><button type="button" data-k="">Ukategorisert<span></span></button></div>
 <div class="erow ebar"><p class="estat" id="estat">Henter innspill …</p><label class="evis"><input type="checkbox" id="evis"> Vis avklarte <span id="evisn"></span></label></div>
 <div class="elist" id="elist">
 <article class="ep"><div class="et"><b>Sildring i siste hydrant</b><span class="es Avventer">Avventer erfaring</span></div><p>Er det nødvendig å la siste hydrant (H2 eller H6) sildre når kanonen står på H1, H4 eller H5? Hvor liten åpning holder?</p></article>
@@ -799,7 +798,7 @@ footer b{color:#fff;font:700 20px "Barlow Condensed",sans-serif;display:block;ma
 
 <nav class="next" id="nextnav" aria-label="Forrige og neste"></nav>
 </div></main>
-<footer><div class="wrap"><b>Snøproduksjon Sørli</b>Nittedal IL · Utkast v2.16, 4. desember 2026. Ikke bruk som eneste instruks før innholdet er kontrollert.</div></footer>
+<footer><div class="wrap"><b>Snøproduksjon Sørli</b>Nittedal IL · Utkast v2.19, 4. desember 2026. Ikke bruk som eneste instruks før innholdet er kontrollert.</div></footer>
 </div>
 
 <script>
@@ -1018,14 +1017,14 @@ const KL={"s":"P2j7+4ylnlVLRbMAsbhI/A==","i":"l4Z6Ytv3vo4d5b8x","c":"Yzla1IZghl2
 }
 /* innspill og erfaringer – lagres i Google-arket, åpent for alle */
 {const $=id=>document.getElementById(id),list=$('elist'),st=$('estat'),form=$('eform');
- let DATA=null,LOADED=false,FK='*',VIS=false,FRA='';
+ let DATA=null,LOADED=false,FK='std',VIS=false,FRA='';
  const KAT={Drift:'Snøproduksjon',Manual:'Manualen','':'Ukategorisert'},STL={Ny:'Ny',Avventer:'Avventer erfaring',Avklart:'Avklart'};
  const ORD={Ny:0,Avventer:1,Avklart:2};
  const say=(t,e)=>{st.textContent=t;st.classList.toggle('err',!!e)};
  const api=async o=>(await fetch(KONTAKT_API,{method:'POST',body:JSON.stringify(o)})).json();
  const nl=s=>esc(s).replace(/\n/g,'<br>');
- const okK=p=>FK==='*'||p.liste===FK, okS=p=>VIS||p.status!=='Avklart';
- function counts(){document.querySelectorAll('#efk button').forEach(b=>{const k=b.dataset.k,n=DATA.filter(p=>(k==='*'||p.liste===k)&&p.status!=='Avklart').length;b.querySelector('span').textContent=n?n:''});
+ const inK=(p,k)=>k==='*'||(k==='std'?p.liste!=='Manual':p.liste===k), okK=p=>inK(p,FK), okS=p=>VIS||p.status!=='Avklart';
+ function counts(){document.querySelectorAll('#efk button').forEach(b=>{const k=b.dataset.k,n=DATA.filter(p=>inK(p,k)&&p.status!=='Avklart').length;b.querySelector('span').textContent=n?n:''});
    const na=DATA.filter(p=>okK(p)&&p.status==='Avklart').length;$('evisn').textContent=na?'('+na+')':''}
  function render(){if(!DATA)return;counts();renderFaq();
    const D=DATA.filter(p=>okK(p)&&okS(p)).sort((a,b)=>ORD[a.status]-ORD[b.status]);
@@ -1050,15 +1049,15 @@ const KL={"s":"P2j7+4ylnlVLRbMAsbhI/A==","i":"l4Z6Ytv3vo4d5b8x","c":"Yzla1IZghl2
      DATA=r.punkter||[];render();if(okMsg)say(okMsg);return true}catch(_){say('Får ikke kontakt. Prøv igjen.',true);return false}}
  function openForm(fra,liste){FRA=fra||'';form.hidden=false;form.reset();
    const r=form.querySelector(`input[name=liste][value="${liste||''}"]`);if(r)r.checked=true;
-   $('efra').hidden=!FRA;$('efra').textContent=FRA?'Sendes fra: '+FRA:'';form.elements.tekst.focus();form.scrollIntoView({block:'center',behavior:'smooth'})}
+   form.elements.tekst.focus();form.scrollIntoView({block:'center',behavior:'smooth'})}
  /* felles inngang fra alle sider */
  function innspill(fra,liste){location.hash='apne';setTimeout(()=>openForm(fra,liste),350)}
  document.querySelectorAll('#erfaring [data-x]').forEach(b=>b.addEventListener('click',()=>{form.hidden=true}));
  $('enew').addEventListener('click',()=>openForm('',''));
  form.addEventListener('submit',async e=>{e.preventDefault();const f=form.elements;
    if(!f.tekst.value.trim()){say('Skriv hva det gjelder.',true);f.tekst.focus();return}
-   if(await send({handling:'erfny',tekst:f.tekst.value,navn:f.navn.value,liste:f.liste.value,fra:FRA},'Takk! Innspillet er lagt inn.')){form.hidden=true;FK='*';
-     document.querySelectorAll('#efk button').forEach(b=>b.classList.toggle('on',b.dataset.k==='*'));render();say('Takk! Innspillet er lagt inn.')}});
+   if(await send({handling:'erfny',tekst:f.tekst.value,navn:f.navn.value,liste:f.liste.value,fra:FRA},'Takk! Innspillet er lagt inn.')){form.hidden=true;if(!inK({liste:f.liste.value},FK))FK='*';
+     document.querySelectorAll('#efk button').forEach(b=>b.classList.toggle('on',b.dataset.k===FK));render();say('Takk! Innspillet er lagt inn.')}});
  $('efk').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;FK=b.dataset.k;$('efk').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));render()});
  $('evis').addEventListener('change',e=>{VIS=e.target.checked;render()});
  list.addEventListener('change',e=>{const art=e.target.closest('.ep');if(!art)return;const id=art.dataset.id;
