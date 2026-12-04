@@ -454,7 +454,7 @@ footer b{color:#fff;font:700 20px "Barlow Condensed",sans-serif;display:block;ma
 </svg>
 <div class="inner"><div class="wrap">
 <div class="brand"><div class="logo" data-logo>NIL</div><div><b>Nittedal IL</b>Snøproduksjon Sørli</div></div>
-<div class="pill"><i></i>Utkast v2.14 – under arbeid</div>
+<div class="pill"><i></i>Utkast v2.16 – under arbeid</div>
 <h1>Snøproduksjon, <span>steg for steg</span></h1>
 <p class="lead">Slik kobler du opp og ned de to TechnoAlpin TR8-kanonene og pumpeanlegget. Laget for frivillige – du trenger ingen forkunnskaper.</p>
 <div class="search hsearch"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.8-4.8"/></svg><input type="search" placeholder="Søk – f.eks. H4, drenering, ventil" autocomplete="off" aria-label="Søk i manualen"><div class="res"></div></div>
@@ -799,7 +799,7 @@ footer b{color:#fff;font:700 20px "Barlow Condensed",sans-serif;display:block;ma
 
 <nav class="next" id="nextnav" aria-label="Forrige og neste"></nav>
 </div></main>
-<footer><div class="wrap"><b>Snøproduksjon Sørli</b>Nittedal IL · Utkast v2.14, 4. desember 2026. Ikke bruk som eneste instruks før innholdet er kontrollert.</div></footer>
+<footer><div class="wrap"><b>Snøproduksjon Sørli</b>Nittedal IL · Utkast v2.16, 4. desember 2026. Ikke bruk som eneste instruks før innholdet er kontrollert.</div></footer>
 </div>
 
 <script>
@@ -1034,8 +1034,8 @@ const KL={"s":"P2j7+4ylnlVLRbMAsbhI/A==","i":"l4Z6Ytv3vo4d5b8x","c":"Yzla1IZghl2
      <div class="et"><b>${esc(p.tema)}</b><span class="etags">${p.faqPub?'<span class="efq">I FAQ-en</span>':''}<span class="ekat${p.liste?'':' u'}">${KAT[p.liste]}</span><span class="es ${p.status}">${STL[p.status]}</span></span></div>
      ${p.tekst&&p.tekst!==p.tema?`<p>${nl(p.tekst)}</p>`:''}
      ${p.faqPub?`<div class="efaq"><b>Svar i FAQ-en:</b> ${nl(p.faq)}</div>`:''}
-     <div class="em">${p.navn?esc(p.navn):'Anonym'}${p.dato?', '+esc(p.dato):''}${p.fra?' · fra '+esc(p.fra):''}</div>
-     ${p.svar.length?`<ul class="esv">${p.svar.map(s=>`<li>${nl(s.tekst)}<span class="em">${esc(s.navn||'Anonym')}${s.dato?', '+esc(s.dato):''}<button type="button" class="lnk" data-del="${esc(s.id)}">slett</button></span></li>`).join('')}</ul>`:''}
+     <div class="em">${p.navn?esc(p.navn):'Anonym'}${p.dato?', '+esc(p.dato):''}${p.fra?' · fra '+esc(p.fra):''}<button type="button" class="lnk" data-ed>rediger</button></div>
+     ${p.svar.length?`<ul class="esv">${p.svar.map(s=>`<li>${nl(s.tekst)}<span class="em">${esc(s.navn||'Anonym')}${s.dato?', '+esc(s.dato):''}<button type="button" class="lnk" data-eds="${esc(s.id)}">rediger</button><button type="button" class="lnk" data-del="${esc(s.id)}">slett</button></span></li>`).join('')}</ul>`:''}
      <div class="eact"><button type="button" class="kb sm" data-svar>Svar eller del erfaring</button></div>
      <details class="ebh"><summary>Behandle</summary><div class="erow">
        <label>Gjelder <select data-kat><option value="Drift"${p.liste==='Drift'?' selected':''}>Snøproduksjon</option><option value="Manual"${p.liste==='Manual'?' selected':''}>Manualen</option><option value=""${p.liste===''?' selected':''}>Ukategorisert</option></select></label>
@@ -1077,6 +1077,19 @@ const KL={"s":"P2j7+4ylnlVLRbMAsbhI/A==","i":"l4Z6Ytv3vo4d5b8x","c":"Yzla1IZghl2
        d.querySelector('[type=button]').onclick=()=>d.remove();
        d.onsubmit=async ev=>{ev.preventDefault();await send({handling:'erffaq',id,godkjenn:true,tema:d.elements.tema.value,svar:d.elements.svar.value},'Publisert i FAQ-en.')};
        art.querySelector('.ebh').after(d);d.elements.svar.focus()}
+   else if(e.target.closest('[data-ed]')){if(art.querySelector('.eedit'))return;
+       const d=document.createElement('form');d.className='ereply eedit';
+       d.innerHTML='<b class="eh">Rediger innspillet</b><label class="em">Overskrift<input name="tema" maxlength="120" required></label><label class="em">Tekst<textarea name="tekst" rows="4" maxlength="2000" required></textarea></label><div class="erow"><button class="kb sm" type="submit">Lagre</button><button class="kb alt sm" type="button">Avbryt</button></div>';
+       d.elements.tema.value=p.tema;d.elements.tekst.value=p.tekst;
+       d.querySelector('[type=button]').onclick=()=>d.remove();
+       d.onsubmit=async ev=>{ev.preventDefault();await send({handling:'erfendre',id,tema:d.elements.tema.value,tekst:d.elements.tekst.value},'Endringen er lagret.')};
+       art.querySelector('.et').after(d);d.elements.tekst.focus()}
+   else if(e.target.closest('[data-eds]')){const sid=e.target.closest('[data-eds]').dataset.eds,s=p.svar.find(x=>x.id===sid),li=e.target.closest('li');if(!s||li.querySelector('form'))return;
+       const d=document.createElement('form');d.className='ereply eedit';
+       d.innerHTML='<textarea name="tekst" rows="3" maxlength="2000" required></textarea><div class="erow"><button class="kb sm" type="submit">Lagre</button><button class="kb alt sm" type="button">Avbryt</button></div>';
+       d.elements.tekst.value=s.tekst;d.querySelector('[type=button]').onclick=()=>d.remove();
+       d.onsubmit=async ev=>{ev.preventDefault();await send({handling:'erfendre',id:sid,tekst:d.elements.tekst.value},'Endringen er lagret.')};
+       li.appendChild(d);d.elements.tekst.focus()}
    else if(e.target.closest('[data-unfaq]'))send({handling:'erffaq',id,godkjenn:false},'Trukket fra FAQ-en.');
    else if(e.target.closest('[data-delp]')){if(confirm(`Slette «${p.tema}» med alle svar?`))send({handling:'erfslett',id},'Innspillet er slettet.')}
    else{const s=e.target.closest('[data-del]');if(s&&confirm('Slette dette svaret?'))send({handling:'erfslett',id:s.dataset.del},'Svaret er slettet.')}});
