@@ -343,7 +343,7 @@ dl.gloss dt{font:700 20px "Barlow Condensed",sans-serif;color:var(--head)}dl.glo
 .kb.big{font-size:17px;padding:14px 24px;min-height:52px}
 .efilt{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 8px}
 .efilt button{font:700 14px Barlow,sans-serif;border:1px solid var(--line);background:var(--paper);color:var(--head);border-radius:999px;padding:7px 13px;min-height:36px;cursor:pointer}
-.efilt.sm button{font-size:13px;padding:5px 11px;min-height:32px}
+.ebar{justify-content:space-between;margin:2px 0 8px}.ebar .estat{margin:0}.evis{font-size:14px;color:var(--mut);display:inline-flex;gap:6px;align-items:center;cursor:pointer}.evis input{width:18px;height:18px;accent-color:var(--head)}
 .efilt button.on{background:var(--head);color:#fff;border-color:var(--head)}.efilt span{opacity:.7;margin-left:5px;font-weight:600}
 .egj{border:0;padding:0;margin:0;display:flex;gap:8px;flex-wrap:wrap}.egj legend{font-weight:600;font-size:14px;color:var(--mut);padding:0;margin-bottom:6px;width:100%}
 .egj label{cursor:pointer}.egj input{position:absolute;opacity:0;pointer-events:none}
@@ -454,7 +454,7 @@ footer b{color:#fff;font:700 20px "Barlow Condensed",sans-serif;display:block;ma
 </svg>
 <div class="inner"><div class="wrap">
 <div class="brand"><div class="logo" data-logo>NIL</div><div><b>Nittedal IL</b>Snøproduksjon Sørli</div></div>
-<div class="pill"><i></i>Utkast v2.13 – under arbeid</div>
+<div class="pill"><i></i>Utkast v2.14 – under arbeid</div>
 <h1>Snøproduksjon, <span>steg for steg</span></h1>
 <p class="lead">Slik kobler du opp og ned de to TechnoAlpin TR8-kanonene og pumpeanlegget. Laget for frivillige – du trenger ingen forkunnskaper.</p>
 <div class="search hsearch"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.8-4.8"/></svg><input type="search" placeholder="Søk – f.eks. H4, drenering, ventil" autocomplete="off" aria-label="Søk i manualen"><div class="res"></div></div>
@@ -787,8 +787,7 @@ footer b{color:#fff;font:700 20px "Barlow Condensed",sans-serif;display:block;ma
 <p class="efra" id="efra" hidden></p>
 <div class="erow"><button class="kb" type="submit">Send</button><button class="kb alt" type="button" data-x>Avbryt</button></div></form>
 <div class="efilt" id="efk" aria-label="Kategori"><button type="button" class="on" data-k="*">Alle<span></span></button><button type="button" data-k="Drift">Snøproduksjon<span></span></button><button type="button" data-k="Manual">Manualen<span></span></button><button type="button" data-k="">Ukategorisert<span></span></button></div>
-<div class="efilt sm" id="efs" aria-label="Status"><button type="button" class="on" data-s="*">Alle</button><button type="button" data-s="Ny">Ny<span></span></button><button type="button" data-s="Avventer">Avventer erfaring<span></span></button><button type="button" data-s="Avklart">Avklart<span></span></button><button type="button" data-s="FAQ">I FAQ-en<span></span></button></div>
-<p class="estat" id="estat">Henter innspill …</p>
+<div class="erow ebar"><p class="estat" id="estat">Henter innspill …</p><label class="evis"><input type="checkbox" id="evis"> Vis avklarte <span id="evisn"></span></label></div>
 <div class="elist" id="elist">
 <article class="ep"><div class="et"><b>Sildring i siste hydrant</b><span class="es Avventer">Avventer erfaring</span></div><p>Er det nødvendig å la siste hydrant (H2 eller H6) sildre når kanonen står på H1, H4 eller H5? Hvor liten åpning holder?</p></article>
 <article class="ep"><div class="et"><b>Utlufting av slange</b><span class="es Avventer">Avventer erfaring</span></div><p>Er det nødvendig å lufte ut slangen før den kobles til kanonen?</p></article>
@@ -800,7 +799,7 @@ footer b{color:#fff;font:700 20px "Barlow Condensed",sans-serif;display:block;ma
 
 <nav class="next" id="nextnav" aria-label="Forrige og neste"></nav>
 </div></main>
-<footer><div class="wrap"><b>Snøproduksjon Sørli</b>Nittedal IL · Utkast v2.13, 4. desember 2026. Ikke bruk som eneste instruks før innholdet er kontrollert.</div></footer>
+<footer><div class="wrap"><b>Snøproduksjon Sørli</b>Nittedal IL · Utkast v2.14, 4. desember 2026. Ikke bruk som eneste instruks før innholdet er kontrollert.</div></footer>
 </div>
 
 <script>
@@ -1019,18 +1018,18 @@ const KL={"s":"P2j7+4ylnlVLRbMAsbhI/A==","i":"l4Z6Ytv3vo4d5b8x","c":"Yzla1IZghl2
 }
 /* innspill og erfaringer – lagres i Google-arket, åpent for alle */
 {const $=id=>document.getElementById(id),list=$('elist'),st=$('estat'),form=$('eform');
- let DATA=null,LOADED=false,FK='*',FS='*',FRA='';
+ let DATA=null,LOADED=false,FK='*',VIS=false,FRA='';
  const KAT={Drift:'Snøproduksjon',Manual:'Manualen','':'Ukategorisert'},STL={Ny:'Ny',Avventer:'Avventer erfaring',Avklart:'Avklart'};
  const ORD={Ny:0,Avventer:1,Avklart:2};
  const say=(t,e)=>{st.textContent=t;st.classList.toggle('err',!!e)};
  const api=async o=>(await fetch(KONTAKT_API,{method:'POST',body:JSON.stringify(o)})).json();
  const nl=s=>esc(s).replace(/\n/g,'<br>');
- const okK=p=>FK==='*'||p.liste===FK, okS=p=>FS==='*'||(FS==='FAQ'?p.faqPub:p.status===FS);
+ const okK=p=>FK==='*'||p.liste===FK, okS=p=>VIS||p.status!=='Avklart';
  function counts(){document.querySelectorAll('#efk button').forEach(b=>{const k=b.dataset.k,n=DATA.filter(p=>(k==='*'||p.liste===k)&&p.status!=='Avklart').length;b.querySelector('span').textContent=n?n:''});
-   document.querySelectorAll('#efs button[data-s]').forEach(b=>{const s=b.dataset.s,sp=b.querySelector('span');if(!sp)return;const n=DATA.filter(p=>okK(p)&&(s==='FAQ'?p.faqPub:p.status===s)).length;sp.textContent=n?n:''})}
+   const na=DATA.filter(p=>okK(p)&&p.status==='Avklart').length;$('evisn').textContent=na?'('+na+')':''}
  function render(){if(!DATA)return;counts();renderFaq();
    const D=DATA.filter(p=>okK(p)&&okS(p)).sort((a,b)=>ORD[a.status]-ORD[b.status]);
-   say(D.length?`${D.length} innspill vises.`:'Ingen innspill her.');
+   say(D.length?`${D.length} innspill`:(VIS?'Ingen innspill her.':'Ingen åpne innspill her.'));
    list.innerHTML=D.map(p=>`<article class="ep${p.status==='Avklart'?' ok':''}" data-id="${esc(p.id)}">
      <div class="et"><b>${esc(p.tema)}</b><span class="etags">${p.faqPub?'<span class="efq">I FAQ-en</span>':''}<span class="ekat${p.liste?'':' u'}">${KAT[p.liste]}</span><span class="es ${p.status}">${STL[p.status]}</span></span></div>
      ${p.tekst&&p.tekst!==p.tema?`<p>${nl(p.tekst)}</p>`:''}
@@ -1058,10 +1057,10 @@ const KL={"s":"P2j7+4ylnlVLRbMAsbhI/A==","i":"l4Z6Ytv3vo4d5b8x","c":"Yzla1IZghl2
  $('enew').addEventListener('click',()=>openForm('',''));
  form.addEventListener('submit',async e=>{e.preventDefault();const f=form.elements;
    if(!f.tekst.value.trim()){say('Skriv hva det gjelder.',true);f.tekst.focus();return}
-   if(await send({handling:'erfny',tekst:f.tekst.value,navn:f.navn.value,liste:f.liste.value,fra:FRA},'Takk! Innspillet er lagt inn.')){form.hidden=true;FK='*';FS='*';
-     document.querySelectorAll('#efk button,#efs button').forEach(b=>b.classList.toggle('on',b.dataset.k==='*'||b.dataset.s==='*'));render();say('Takk! Innspillet er lagt inn.')}});
+   if(await send({handling:'erfny',tekst:f.tekst.value,navn:f.navn.value,liste:f.liste.value,fra:FRA},'Takk! Innspillet er lagt inn.')){form.hidden=true;FK='*';
+     document.querySelectorAll('#efk button').forEach(b=>b.classList.toggle('on',b.dataset.k==='*'));render();say('Takk! Innspillet er lagt inn.')}});
  $('efk').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;FK=b.dataset.k;$('efk').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));render()});
- $('efs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;FS=b.dataset.s;$('efs').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));render()});
+ $('evis').addEventListener('change',e=>{VIS=e.target.checked;render()});
  list.addEventListener('change',e=>{const art=e.target.closest('.ep');if(!art)return;const id=art.dataset.id;
    if(e.target.matches('[data-kat]'))send({handling:'erfkat',id,liste:e.target.value},'Kategorien er endret.');
    if(e.target.matches('[data-st]'))send({handling:'erfstatus',id,status:e.target.value},'Statusen er endret.')});
