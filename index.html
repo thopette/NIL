@@ -327,10 +327,14 @@ dl.gloss dt{font:700 20px "Barlow Condensed",sans-serif;color:var(--head)}dl.glo
 .etabs{display:flex;gap:4px;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:4px;width:max-content;max-width:100%;margin-bottom:10px}
 .etabs button{font:700 15px Barlow,sans-serif;border:0;background:none;color:var(--head);padding:8px 16px;border-radius:999px;cursor:pointer;min-height:40px}
 .etabs button.on{background:var(--head);color:#fff}.etabs span{font-weight:600;opacity:.75;margin-left:6px;font-size:13px}
+.meld{margin:28px 0 0;padding-top:14px;border-top:1px dashed var(--line);font-size:14px;color:var(--mut)}
+.meld button,.faqask button{font:600 14px Barlow,sans-serif}.meld button{background:none;border:0;padding:0;color:var(--acc);text-decoration:underline;cursor:pointer}
+.faqask{margin:6px 0 24px;font-size:14px;color:var(--mut)}
+.faq .a .fby{display:block;font-size:13px;color:var(--mut);margin-top:2px}
 .eintro{margin:0 0 10px;color:var(--mut)}
 .eform select{font:500 16px Barlow,sans-serif;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:44px}
 .etp{font:700 12px/1 Barlow,sans-serif;padding:4px 9px;border-radius:999px;background:var(--ice,#e8f1fb);color:var(--head);margin-right:8px;vertical-align:3px;white-space:nowrap}
-.etp.Feil{background:#fde4e2;color:#a32b22}.etp.Bilde{background:#efe6fb;color:#5b3a99}.etp.Spørsmål{background:#fff4d6;color:#8a5a00}
+.etp.FAQ{background:#dff3e6;color:#1f6b3a}.etp.Feil{background:#fde4e2;color:#a32b22}.etp.Bilde{background:#efe6fb;color:#5b3a99}.etp.Spørsmål{background:#fff4d6;color:#8a5a00}
 .etool{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}.etool .sp{flex:1}.estat{color:var(--mut);font-size:14px}.estat.err{color:var(--red);font-weight:600}
 .eform,.epin{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:14px;box-shadow:var(--sh);display:grid;gap:10px}
 .eform[hidden],.epin[hidden]{display:none}
@@ -727,6 +731,8 @@ footer b{color:#fff;font:700 20px "Barlow Condensed",sans-serif;display:block;ma
 <details><summary>Åpner jeg med eller mot klokka?</summary><div class="a"><p><b>Mot klokka = åpne. Med klokka = stenge.</b> Gjelder hydrant- og dreneringsskruer.</p></div></details>
 <details><summary>Hvilken hydrant er siste i kretsen?</summary><div class="a"><p>Skistua: <span class="tag">H2</span>. Hesteskoen: <span class="tag">H3</span> på grenen mot nord og <span class="tag">H6</span> på grenen mot sør. Den siste hydranten åpnes så vidt mens kanonen går, og åpnes helt ved tømming så det kommer inn luft.</p></div></details>
 <details><summary>Hvordan vet jeg at det er trygt å koble fra slangen?</summary><div class="a"><p>Steng hydranten først og kjenn på slangen der den kommer opp av kummen. Er den myk, er den trykkløs. Er den hard, står den fortsatt under trykk – ikke koble fra.</p></div></details>
+<div id="faqdyn" hidden><h4 class="ksub">Spørsmål fra brukerne</h4><div id="faqdynl"></div></div>
+<p class="faqask"><button type="button" class="kb alt sm" data-meld-faq>+ Still et nytt spørsmål</button> Svarene havner her når noen har svart.</p>
 <h4 class="ksub">Finner du ikke svaret? Søk i TR8-manualen</h4>
 <div class="mslot" id="mslot-faq"></div>
 </div>
@@ -751,9 +757,9 @@ footer b{color:#fff;font:700 20px "Barlow Condensed",sans-serif;display:block;ma
 <p class="eintro" id="eintro">Ting vi tester ut i drift, og som kan føre til endringer i instruksen.</p>
 <div class="etool"><span class="estat" id="estat">Henter erfaringer …</span><span class="sp"></span><button type="button" class="kb" id="enew">+ Nytt erfaringspunkt</button></div>
 <form class="eform" id="eform" hidden autocomplete="off"><b class="eh" id="eformh">Nytt erfaringspunkt</b>
-<label id="etype" hidden>Type<select name="type"><option>Ønske</option><option>Feil</option><option>Spørsmål</option><option>Bilde</option></select></label>
+<label id="etype" hidden>Type<select name="type"><option>Ønske</option><option>Feil</option><option>Spørsmål</option><option>Bilde</option><option value="FAQ">FAQ-spørsmål</option></select></label>
 <label>Tema<input name="tema" maxlength="120" required placeholder="F.eks. Snøkvalitet ved −3 °C"></label>
-<label><span id="etxtl">Hva vil vi finne ut, eller hva har du sett?</span><textarea name="tekst" maxlength="2000" rows="3" required></textarea></label>
+<label><span id="etxtl">Hva vil vi finne ut, eller hva har du sett?</span><textarea name="tekst" maxlength="2000" rows="3"></textarea></label>
 <label>Ditt navn<input name="navn" maxlength="80"></label>
 <div class="erow"><button class="kb" type="submit">Legg inn</button><button class="kb alt" type="button" data-x>Avbryt</button></div></form>
 <div class="epin" id="epin" hidden><b class="eh">Skriv koden</b><p>Samme kode som for kontaktlisten.</p><div class="erow"><input id="epinin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" placeholder="Kode" aria-label="Kode"><button class="kb" type="button" id="epinok">OK</button><button class="kb alt" type="button" data-x>Avbryt</button></div></div>
@@ -996,11 +1002,15 @@ const KL={"s":"P2j7+4ylnlVLRbMAsbhI/A==","i":"l4Z6Ytv3vo4d5b8x","c":"Yzla1IZghl2
    document.querySelectorAll('#etabs button').forEach(b=>{const n=DATA.filter(p=>p.liste===b.dataset.l&&p.status!=='Avklart').length;b.querySelector('span').textContent=n?n:''});
    const D=DATA.filter(p=>p.liste===L),open=D.filter(p=>p.status!=='Avklart').length;
    say(D.length?`${D.length} ${M()?'innspill':'punkter'}, ${open} åpne.`:(M()?'Ingen innspill ennå.':'Ingen punkter ennå.'));
+   renderFaq();
    const ord=[...D].sort((a,b)=>(a.status==='Avklart')-(b.status==='Avklart'));
    list.innerHTML=ord.map(p=>`<article class="ep${p.status==='Avklart'?' ok':''}" data-id="${esc(p.id)}"><div class="et"><b>${p.type?`<span class="etp ${esc(p.type)}">${esc(p.type)}</span>`:''}${esc(p.tema)}</b><span class="es">${stLbl(p.status)}</span></div>
      <p>${nl(p.tekst)}</p>${p.navn?`<div class="em">Lagt inn av ${esc(p.navn)}${p.dato?', '+esc(p.dato):''}</div>`:''}
      ${p.svar.length?`<ul class="esv">${p.svar.map(s=>`<li>${nl(s.tekst)}<span class="em">${esc(s.navn||'Anonym')}${s.dato?', '+esc(s.dato):''}<button type="button" class="lnk" data-del="${esc(s.id)}">slett</button></span></li>`).join('')}</ul>`:`<p class="en">${M()?'Ingen kommentarer ennå.':'Ingen erfaringer ennå.'}</p>`}
-     <div class="eact"><button type="button" class="kb sm" data-svar>${M()?'Kommenter':'Legg til erfaring'}</button><button type="button" class="kb alt sm" data-st>${p.status==='Avklart'?'Åpne igjen':(M()?'Merk som gjort':'Merk som avklart')}</button><button type="button" class="kb alt sm" data-delp>Slett</button></div></article>`).join('')}
+     <div class="eact"><button type="button" class="kb sm" data-svar>${M()?'Kommenter':'Legg til erfaring'}</button><button type="button" class="kb alt sm" data-st>${p.status==='Avklart'?'Åpne igjen':(M()?'Merk som gjort':'Merk som avklart')}</button><button type="button" class="kb alt sm" data-mv>${M()?'Flytt til Snøproduksjon':'Flytt til Manualen'}</button><button type="button" class="kb alt sm" data-delp>Slett</button></div></article>`).join('')}
+ function renderFaq(){const q=DATA.filter(p=>p.liste==='Manual'&&p.type==='FAQ'&&p.svar.length);
+   $('faqdyn').hidden=!q.length;
+   $('faqdynl').innerHTML=q.map(p=>`<details><summary>${esc(p.tema)}</summary><div class="a">${p.tekst&&p.tekst!==p.tema?`<p class="em">${nl(p.tekst)}</p>`:''}${p.svar.map(s=>`<p>${nl(s.tekst)}<span class="fby">${esc(s.navn||'Anonym')}${s.dato?', '+esc(s.dato):''}</span></p>`).join('')}</div></details>`).join('')}
  async function load(){if(LOADED)return;LOADED=true;try{const r=await api({handling:'erf'});if(!r.ok)throw r.feil;DATA=r.punkter||[];render()}
    catch(e){LOADED=false;say(e==='handling'?'Erfaringslisten er ikke koblet til ennå.':'Får ikke hentet erfaringer. Sjekk nettet.',true)}}
  /* kode: felles med kontakter og manualsøk */
@@ -1018,9 +1028,20 @@ const KL={"s":"P2j7+4ylnlVLRbMAsbhI/A==","i":"l4Z6Ytv3vo4d5b8x","c":"Yzla1IZghl2
    $('enew').textContent=M()?'+ Nytt innspill':'+ Nytt erfaringspunkt';$('eformh').textContent=M()?'Nytt innspill til manualen':'Nytt erfaringspunkt';
    $('etype').hidden=!M();$('etxtl').textContent=M()?'Hva gjelder det? Si gjerne hvilken side eller hvilket steg.':'Hva vil vi finne ut, eller hva har du sett?';
    form.elements.tema.placeholder=M()?'F.eks. Bilde av H3 mangler':'F.eks. Snøkvalitet ved −3 °C';form.hidden=true;render()}
+ /* innspill fra hvilken som helst side */
+ function innspill(type,tema){location.hash='apne';setTimeout(()=>{setL('Manual');needPin(()=>{form.hidden=false;form.reset();form.elements.type.value=type;form.elements.tema.value=tema;
+   const f=type==='FAQ'?form.elements.tema:form.elements.tekst;f.focus();form.scrollIntoView({block:'center',behavior:'smooth'})})},350)}
+ const meldIn=(el,navn)=>{if(!el||el.querySelector(':scope>.meld'))return;const p=document.createElement('p');p.className='meld';
+   p.innerHTML='Noe som mangler, er uklart eller feil her? <button type="button">Gi innspill til manualen →</button>';
+   p.querySelector('button').onclick=()=>innspill('Ønske',navn+': ');el.appendChild(p)};
+ document.querySelectorAll('section.view').forEach(v=>{if(v.id!=='info'){const w=v.querySelector('.wrap')||v;meldIn(w,v.dataset.t||v.id)}});
+ document.querySelectorAll('#info div.sec').forEach(s=>{if(s.id!=='apne'){const h=s.querySelector('h3');meldIn(s,h?h.textContent.trim():s.id)}});
+ document.querySelector('[data-meld-faq]').addEventListener('click',()=>innspill('FAQ',''));
+ if('IntersectionObserver' in window)new IntersectionObserver((es,o)=>{if(es.some(x=>x.isIntersecting)){load();o.disconnect()}}).observe($('faqdyn').parentNode.querySelector('.faqask'));
  $('etabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setL(b.dataset.l)});
  $('enew').addEventListener('click',()=>needPin(()=>{form.hidden=false;form.reset();form.elements.tema.focus()}));
  form.addEventListener('submit',async e=>{e.preventDefault();const f=form.elements;
+   if(!f.tekst.value.trim()){if(M()&&f.type.value==='FAQ')f.tekst.value=f.tema.value;else{say('Skriv litt om hva det gjelder.',true);f.tekst.focus();return}}
    if(await send({handling:'erfny',liste:L,type:f.type.value,tema:f.tema.value,tekst:f.tekst.value,navn:f.navn.value},M()?'Innspillet er lagt inn.':'Punktet er lagt inn.'))form.hidden=true});
  list.addEventListener('click',e=>{const art=e.target.closest('.ep');if(!art||!DATA)return;const id=art.dataset.id,p=DATA.find(x=>x.id===id);if(!p)return;
    if(e.target.closest('[data-svar]'))needPin(()=>{if(art.querySelector('.ereply'))return;
@@ -1029,6 +1050,7 @@ const KL={"s":"P2j7+4ylnlVLRbMAsbhI/A==","i":"l4Z6Ytv3vo4d5b8x","c":"Yzla1IZghl2
        d.onsubmit=async ev=>{ev.preventDefault();await send({handling:'erfsvar',forelder:id,tekst:d.elements.tekst.value,navn:d.elements.navn.value},'Erfaringen er lagret.')};
        art.querySelector('.eact').after(d);d.elements.tekst.focus()});
    else if(e.target.closest('[data-st]'))needPin(()=>send({handling:'erfstatus',id,status:p.status==='Avklart'?'Åpen':'Avklart'}));
+   else if(e.target.closest('[data-mv]'))needPin(()=>send({handling:'erfflytt',id,liste:M()?'Drift':'Manual',type:p.type||'Spørsmål'},M()?'Flyttet til Snøproduksjon.':'Flyttet til Manualen.'));
    else if(e.target.closest('[data-delp]'))needPin(()=>{if(confirm(`Slette «${p.tema}» med alle svar?`))send({handling:'erfslett',id},'Punktet er slettet.')});
    else{const s=e.target.closest('[data-del]');if(s)needPin(()=>{if(confirm('Slette denne erfaringen?'))send({handling:'erfslett',id:s.dataset.del},'Erfaringen er slettet.')})}});
  if('IntersectionObserver' in window)new IntersectionObserver((es,o)=>{if(es.some(x=>x.isIntersecting)){load();o.disconnect()}}).observe($('erfaring'));else load();
