@@ -298,6 +298,7 @@ b.in{font-weight:700;color:var(--head)}
 #info:not(.paged) .sec{display:none}
 #info.paged .ihome{display:none}
 .erf{margin-top:32px}
+.choice{background:#fff8e6;border:2px solid #f0c95a;border-radius:16px;padding:16px 20px;margin:0 0 22px}.choice .ch{display:block;font:700 22px/1.2 Barlow,sans-serif;color:var(--head);margin-bottom:6px}.choice ul{margin:0;padding-left:20px}.choice li{margin:4px 0}
 .fbg{font:600 12px/1 Barlow,sans-serif;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:3px 8px;vertical-align:4px;margin-left:6px;letter-spacing:.02em}
 /* PRAKTISK INFO */
 .subnav{position:sticky;top:var(--barh,66px);z-index:25;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:8px max(5vw,18px)}
@@ -479,7 +480,7 @@ footer b{color:#fff;font:700 20px "Barlow Condensed",sans-serif;display:block;ma
 </svg>
 <div class="inner"><div class="wrap">
 <div class="brand"><div class="logo" data-logo>NIL</div><div><b>Nittedal IL</b>Snøproduksjon Sørli</div></div>
-<div class="pill"><i></i>Utkast v2.24 – under arbeid</div>
+<div class="pill"><i></i>Utkast v2.26 – under arbeid</div>
 <h1>Snøproduksjon, <span>steg for steg</span></h1>
 <p class="lead">Slik kobler du opp og ned de to TechnoAlpin TR8-kanonene og pumpeanlegget. Laget for frivillige – du trenger ingen forkunnskaper.</p>
 <div class="search hsearch"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.8-4.8"/></svg><input type="search" placeholder="Søk – f.eks. H4, drenering, ventil" autocomplete="off" aria-label="Søk i manualen"><div class="res"></div></div>
@@ -577,19 +578,24 @@ footer b{color:#fff;font:700 20px "Barlow Condensed",sans-serif;display:block;ma
 </section>
 
 <section class="view" id="stopp" data-k="Steg 1–9" data-t="Stanse produksjon" data-l="Når kanonen stopper og du må koble fra – for eksempel på nattevakt. Alt vann skal ut, ellers fryser det." hidden>
+<div class="choice"><b class="ch">Kort stopp eller lengre nedstenging?</b>
+<ul><li><b>Kort stopp</b> (vi starter igjen snart): slanger og strømkabel kan ligge ute.</li>
+<li><b>Lengre nedstenging:</b> slanger og strømkabler skal inn i garasjen. Se steg 9.</li></ul></div>
 <ol class="steps">
 <li><div class="card"><h4>Stopp kanonen</h4><p>Har den ikke stoppet selv: trykk stopp på displayet og vent til den står helt stille.</p></div></li>
 <li><div class="card"><h4>Steng hydranten</h4><p>Gå til hydranten kanonen er koblet til og steng den: <b>med klokka</b>.</p></div></li>
 <li><div class="card"><h4>Sjekk at slangen er trykkløs</h4><p>Kjenn på slangen der den kommer opp av kummen. Den skal være <b>myk</b>.</p>
 <div class="note warn"><svg><use href="#i-warn"/></svg><p><b>Er slangen hard, står den fortsatt under trykk.</b> Ikke koble fra. Sjekk at hydranten er helt stengt, og kjenn på nytt.</p></div></div></li>
-<li><div class="card"><h4>Koble fra og tøm slangen</h4><p>Koble slangen fra stussen og få ut så mye vann som mulig.</p></div></li>
+<li><div class="card"><h4>Koble fra og tøm slangen</h4><p>Koble slangen fra stussen og få ut så mye vann som mulig. Legg slangen over skulderen og gå sakte gjennom hele lengden, så den blir godt drenert.</p></div></li>
 <li><div class="card"><h4>Stopp pumpa på PC-en</h4><p>Gå inn i garasjen, logg inn og trykk <b>Stop</b> på kretsen. Ventilsymbolet skal bli <b>grått</b>: da er det ikke trykk mot kretsen.</p>
 <details class="how"><summary>Slik gjør du det på PC-en</summary><div class="in"><ol>
 <li>Velg bruker <span class="tbd">brukernavn</span> og trykk pil høyre.</li>
 <li>Trykk <b>Stop</b> ved WLCP101 – Skistua eller WLCP102 – Hesteskoen.</li>
-<li>Sjekk at ventilsymbolet på linjen blir grått.</li></ol></div></details></div></li>
+<li>Sjekk at ventilsymbolet på linjen blir grått.</li></ol></div></details>
+<div class="note tip"><svg><use href="#i-info"/></svg><p><b>Lengre nedstenging?</b> Ta med slangene nå, når du likevel skal til garasjen.</p></div></div></li>
 <li><div class="card"><h4>Tøm vannrøret <span class="fbg">forebyggende</span></h4>
 <p>For å få vannet ut må det komme inn luft i enden av røret. <b>Åpne derfor alltid den siste hydranten i kretsen.</b></p>
+<p>Følg punktet for <b>vannkretsen du har brukt</b>: Skistua (WLCP101) er <span class="tag">H1</span> og <span class="tag">H2</span>. Hesteskoen (WLCP102) er <span class="tag">H3</span> til <span class="tag">H6</span>.</p>
 <ul><li><b>Skistua:</b> åpne dreneringskrana i <span class="tag">Dreneringskummen</span>, og åpne <span class="tag">H2</span> (siste hydrant) så det kommer inn luft.</li>
 <li><b>Hesteskoen:</b> åpne dreneringsskruen i <span class="tag">Fordelings- og dreneringskummen</span> og på hydrantene med dråpe på kartet. Åpne siste hydrant på grenen du brukte, <span class="tag">H3</span> eller <span class="tag">H6</span>, så det kommer inn luft.</li>
 <li>La stå åpent til det ikke kommer mer vann.</li></ul>
@@ -597,7 +603,15 @@ footer b{color:#fff;font:700 20px "Barlow Condensed",sans-serif;display:block;ma
 <div class="note tip"><svg><use href="#i-info"/></svg><p><b>Mot klokka = åpne. Med klokka = stenge.</b></p></div></div></li>
 <li><div class="card"><h4>Sjekk fordelings- og dreneringskummen (bare Hesteskoen)</h4><p>Det kan sildre litt vann i <span class="tag">Fordelings- og dreneringskummen</span> hele tiden. Steng de to kranene mot Hesteskoen. Endrer ikke vannet seg, kommer det ikke fra din krets. <span class="tbd">må verifiseres</span></p></div></li>
 <li><div class="card"><h4>Skru igjen</h4><p>Lukk alle dreneringskraner og -skruer du åpnet, siste hydrant (H2, H3 eller H6), og kranene i fordelings- og dreneringskummen.</p></div></li>
-<li><div class="card"><h4>Isolasjon og lokk</h4><p>Legg isolasjonsmattene på plass og lås eller skru igjen lokkene.</p></div></li>
+<li><div class="card"><h4>Rydd opp</h4>
+<p><b>Isolasjon og lokk:</b> legg isolasjonsmattene på plass og lås eller skru igjen lokkene.</p>
+<p><b>Slanger</b></p>
+<ul><li><b>Kort stopp</b> (produksjonen tas opp igjen snart): slangene kan ligge ute, så sant de er godt drenert.</li>
+<li><b>Lengre nedstenging:</b> ta slangene inn i den varme garasjen på Skistua. Legg dem utstrakt opp trappa, med utløpssiden ned mot porten, så vannet renner mot sluket.</li></ul>
+<p><b>Strømkabel</b></p>
+<ul><li><b>Kort stopp:</b> kabelen kan ligge ute. Sjekk at kanonens røde hovedbrytere står på <b>I</b>, så varmekablene er aktive.</li>
+<li><b>Lengre nedstenging:</b> ta strømkablene inn i den nye garasjen og legg dem i kassene sine.</li></ul>
+<p><b>Kanonen:</b> ved langvarig nedstenging tar teknisk personell inn selve kanonen.</p></div></li>
 </ol>
 </section>
 
@@ -819,7 +833,7 @@ footer b{color:#fff;font:700 20px "Barlow Condensed",sans-serif;display:block;ma
 
 <nav class="next" id="nextnav" aria-label="Forrige og neste"></nav>
 </div></main>
-<footer><div class="wrap"><b>Snøproduksjon Sørli</b>Nittedal IL · Utkast v2.24, 4. desember 2026. Ikke bruk som eneste instruks før innholdet er kontrollert.</div></footer>
+<footer><div class="wrap"><b>Snøproduksjon Sørli</b>Nittedal IL · Utkast v2.26, 4. desember 2026. Ikke bruk som eneste instruks før innholdet er kontrollert.</div></footer>
 </div>
 
 <script>
