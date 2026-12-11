@@ -298,6 +298,7 @@ b.in{font-weight:700;color:var(--head)}
 #info:not(.paged) .sec{display:none}
 #info.paged .ihome{display:none}
 .erf{margin-top:32px}
+.faqed{font-size:14px;color:var(--mut);margin:10px 0 0}
 .choice{background:#fff8e6;border:2px solid #f0c95a;border-radius:16px;padding:16px 20px;margin:0 0 22px}.choice .ch{display:block;font:700 22px/1.2 Barlow,sans-serif;color:var(--head);margin-bottom:6px}.choice ul{margin:0;padding-left:20px}.choice li{margin:4px 0}
 .fbg{font:600 12px/1 Barlow,sans-serif;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:3px 8px;vertical-align:4px;margin-left:6px;letter-spacing:.02em}
 /* PRAKTISK INFO */
@@ -480,7 +481,7 @@ footer b{color:#fff;font:700 20px "Barlow Condensed",sans-serif;display:block;ma
 </svg>
 <div class="inner"><div class="wrap">
 <div class="brand"><div class="logo" data-logo>NIL</div><div><b>Nittedal IL</b>Snøproduksjon Sørli</div></div>
-<div class="pill"><i></i>Utkast v2.28 – under arbeid</div>
+<div class="pill"><i></i>Utkast v2.29 – under arbeid</div>
 <h1>Snøproduksjon, <span>steg for steg</span></h1>
 <p class="lead">Slik kobler du opp og ned de to TechnoAlpin TR8-kanonene og pumpeanlegget. Laget for frivillige – du trenger ingen forkunnskaper.</p>
 <div class="search hsearch"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.8-4.8"/></svg><input type="search" placeholder="Søk – f.eks. H4, drenering, ventil" autocomplete="off" aria-label="Søk i manualen"><div class="res"></div></div>
@@ -538,8 +539,8 @@ footer b{color:#fff;font:700 20px "Barlow Condensed",sans-serif;display:block;ma
 <li>Snøkvalitet skal stå på <b>4 eller 5</b>.</li></ul>
 <div class="note tip"><svg><use href="#i-info"/></svg><p>Få på strøm tidlig. Kanonen har varmekabler som da kan begynne å varme.</p></div></div></li>
 <li><div class="card"><h4>Legg ut og koble til vannslangen</h4>
-<ul><li><b>H1, H2 og H3</b> (hydrant med stag): koble slangen rett på staget / røret over bakken.</li>
-<li><b>H4, H5 og H6</b> (hydrant i kum): bruk den armerte stussen fra tilkoblingen nede i kummen og opp. Den gir fin bøy og beskytter mot kanten.</li>
+<ul><li><b>H1, H2 og H3</b> (hydrant med stag): koble slangen rett på hydranten.</li>
+<li><b>H4, H5 og H6</b> (hydrant i kum): bruk den armerte stussen som siste kobling mot hydranten. Da slites ikke slangen når kumlokket lukkes.</li>
 <li>Strekk slangen frem til kanonen og koble den helt inn. Minst mulig tvist og slake svinger.</li>
 <li>Sjekk at koblingene sitter godt.</li></ul>
 <div class="note warn"><svg><use href="#i-warn"/></svg><p><b>Ikke åpne hydranten ennå.</b> Vannet slippes på først når kanonen er startet og blåser.</p></div></div></li>
@@ -789,6 +790,7 @@ footer b{color:#fff;font:700 20px "Barlow Condensed",sans-serif;display:block;ma
 
 <div class="sec faq" id="faq"><h3><svg><use href="#i-q"/></svg>FAQ</h3>
 <p class="sub">Trykk på et spørsmål for å se svaret.</p>
+<div id="faqstat">
 <details><summary>Ventilen på PC-en blir ikke grønn</summary><div class="a"><p>Trykket er sannsynligvis ikke oppe ennå. Vent noen minutter. <span class="tbd">Hvor lenge før man ringer?</span></p></div></details>
 <details><summary>Det sildrer vann i Fordeling og drenering (K2) etter at jeg har tømt</summary><div class="a"><p>Det kan komme fra pumpa eller fra den andre kretsen. Steng kranene mot Hesteskoen og se om vannet endrer seg. Gjør det ikke det, kommer det ikke fra din krets.</p></div></details>
 <details><summary>Kanonen tømmer seg ikke helt</summary><div class="a"><p>Den står trolig ikke i vater. Juster plasseringen neste gang den rigges.</p></div></details>
@@ -796,7 +798,9 @@ footer b{color:#fff;font:700 20px "Barlow Condensed",sans-serif;display:block;ma
 <details><summary>Åpner jeg med eller mot klokka?</summary><div class="a"><p><b>Mot klokka = åpne. Med klokka = stenge.</b> Gjelder hydrant- og dreneringsskruer.</p></div></details>
 <details><summary>Hvilken hydrant er siste i kretsen?</summary><div class="a"><p>Skistua: <span class="tag">H2</span>. Hesteskoen: <span class="tag">H3</span> på grenen mot nord og <span class="tag">H6</span> på grenen mot sør. Den siste hydranten åpnes så vidt mens kanonen går, og åpnes helt ved tømming så det kommer inn luft.</p></div></details>
 <details><summary>Hvordan vet jeg at det er trygt å koble fra slangen?</summary><div class="a"><p>Steng hydranten først og kjenn på slangen der den kommer opp av kummen. Er den myk, er den trykkløs. Er den hard, står den fortsatt under trykk – ikke koble fra.</p></div></details>
+</div>
 <div id="faqdyn" hidden><div id="faqdynl"></div></div>
+<p class="faqed" id="faqed" hidden>Spørsmål og svar kan endres under <a href="#apne" data-faqfilter>Innspill og erfaringer › FAQ</a>.</p>
 <div class="faqask"><svg><use href="#i-q"/></svg><div><b>Har du et spørsmål som ikke står her?</b><p>Still det, så svarer noen som vet. Gode spørsmål og svar blir lagt inn i listen over.</p></div><button type="button" class="kb" data-meld-faq>Spør eller gi innspill</button></div>
 <h4 class="ksub msokh">Finner du ikke svaret? Søk i TR8-manualen</h4>
 <div class="mslot" id="mslot-faq"></div>
@@ -827,7 +831,7 @@ footer b{color:#fff;font:700 20px "Barlow Condensed",sans-serif;display:block;ma
 <label><input type="radio" name="liste" value="" checked><span>Vet ikke</span></label></fieldset>
 <label>Navn (valgfritt)<input name="navn" maxlength="80"></label>
 <div class="erow"><button class="kb" type="submit">Send</button><button class="kb alt" type="button" data-x>Avbryt</button></div></form>
-<div class="efilt" id="efk" aria-label="Kategori"><button type="button" class="on" data-k="std" title="Snøproduksjon og ukategoriserte">Snøproduksjon<span></span></button><button type="button" data-k="*">Alle<span></span></button><button type="button" data-k="Manual">Manualen<span></span></button><button type="button" data-k="">Ukategorisert<span></span></button></div>
+<div class="efilt" id="efk" aria-label="Kategori"><button type="button" class="on" data-k="std" title="Snøproduksjon og ukategoriserte">Snøproduksjon<span></span></button><button type="button" data-k="*">Alle<span></span></button><button type="button" data-k="Manual">Manualen<span></span></button><button type="button" data-k="">Ukategorisert<span></span></button><button type="button" data-k="FAQ">FAQ<span></span></button></div>
 <div class="erow ebar"><p class="estat" id="estat">Henter innspill …</p><label class="evis"><input type="checkbox" id="evis"> Vis avklarte <span id="evisn"></span></label></div>
 <div class="elist" id="elist">
 <article class="ep"><div class="et"><b>Sildring i siste hydrant</b><span class="es Avventer">Avventer erfaring</span></div><p>Er det nødvendig å la siste hydrant (H2 eller H6) sildre når kanonen står på H1, H4 eller H5? Hvor liten åpning holder?</p></article>
@@ -840,7 +844,7 @@ footer b{color:#fff;font:700 20px "Barlow Condensed",sans-serif;display:block;ma
 
 <nav class="next" id="nextnav" aria-label="Forrige og neste"></nav>
 </div></main>
-<footer><div class="wrap"><b>Snøproduksjon Sørli</b>Nittedal IL · Utkast v2.28, 4. desember 2026. Ikke bruk som eneste instruks før innholdet er kontrollert.</div></footer>
+<footer><div class="wrap"><b>Snøproduksjon Sørli</b>Nittedal IL · Utkast v2.29, 4. desember 2026. Ikke bruk som eneste instruks før innholdet er kontrollert.</div></footer>
 </div>
 
 <script>
@@ -1065,8 +1069,8 @@ const KL={"s":"P2j7+4ylnlVLRbMAsbhI/A==","i":"l4Z6Ytv3vo4d5b8x","c":"Yzla1IZghl2
  const say=(t,e)=>{st.textContent=t;st.classList.toggle('err',!!e)};
  const api=async o=>(await fetch(KONTAKT_API,{method:'POST',body:JSON.stringify(o)})).json();
  const nl=s=>esc(s).replace(/\n/g,'<br>');
- const inK=(p,k)=>k==='*'||(k==='std'?p.liste!=='Manual':p.liste===k), okK=p=>inK(p,FK), okS=p=>VIS||p.status!=='Avklart';
- function counts(){document.querySelectorAll('#efk button').forEach(b=>{const k=b.dataset.k,n=DATA.filter(p=>inK(p,k)&&p.status!=='Avklart').length;b.querySelector('span').textContent=n?n:''});
+ const inK=(p,k)=>k==='*'||(k==='FAQ'?p.faqPub:k==='std'?p.liste!=='Manual':p.liste===k), okK=p=>inK(p,FK), okS=p=>VIS||FK==='FAQ'||p.status!=='Avklart';
+ function counts(){document.querySelectorAll('#efk button').forEach(b=>{const k=b.dataset.k,n=DATA.filter(p=>inK(p,k)&&(k==='FAQ'||p.status!=='Avklart')).length;b.querySelector('span').textContent=n?n:''});
    const na=DATA.filter(p=>okK(p)&&p.status==='Avklart').length;$('evisn').textContent=na?'('+na+')':''}
  function render(){if(!DATA)return;counts();renderFaq();
    const D=DATA.filter(p=>okK(p)&&okS(p)).sort((a,b)=>ORD[a.status]-ORD[b.status]);
@@ -1082,7 +1086,8 @@ const KL={"s":"P2j7+4ylnlVLRbMAsbhI/A==","i":"l4Z6Ytv3vo4d5b8x","c":"Yzla1IZghl2
        <label>Gjelder <select data-kat><option value="Drift"${p.liste==='Drift'?' selected':''}>Snøproduksjon</option><option value="Manual"${p.liste==='Manual'?' selected':''}>Manualen</option><option value=""${p.liste===''?' selected':''}>Ukategorisert</option></select></label>
        <label>Status <select data-st><option value="Ny"${p.status==='Ny'?' selected':''}>Ny</option><option value="Avventer"${p.status==='Avventer'?' selected':''}>Avventer erfaring</option><option value="Avklart"${p.status==='Avklart'?' selected':''}>Avklart</option></select></label></div>
        <div class="erow">${p.faqPub?'<button type="button" class="kb alt sm" data-faq>Endre FAQ-teksten</button><button type="button" class="kb alt sm" data-unfaq>Trekk fra FAQ-en</button>':'<button type="button" class="kb alt sm" data-faq>Godkjenn som FAQ</button>'}<button type="button" class="kb alt sm" data-delp>Slett</button></div></details></article>`).join('')}
- function renderFaq(){const q=DATA.filter(p=>p.faqPub);$('faqdyn').hidden=!q.length;
+ function renderFaq(){const q=DATA.filter(p=>p.faqPub).sort((a,b)=>(b.navn==='Manualen')-(a.navn==='Manualen'));$('faqdyn').hidden=!q.length;
+   const alle=q.some(p=>p.navn==='Manualen');$('faqstat').hidden=alle;$('faqed').hidden=!q.length;
    $('faqdynl').innerHTML=q.map(p=>`<details><summary>${esc(p.tema)}</summary><div class="a"><p>${nl(p.faq)}</p></div></details>`).join('')}
  async function load(){if(LOADED)return;LOADED=true;try{const r=await api({handling:'erf'});if(!r.ok)throw r.feil;DATA=r.punkter||[];render()}
    catch(e){LOADED=false;say(e==='handling'?'Innspillslisten er ikke koblet til ennå.':'Får ikke hentet innspill. Sjekk nettet.',true)}}
@@ -1108,6 +1113,7 @@ const KL={"s":"P2j7+4ylnlVLRbMAsbhI/A==","i":"l4Z6Ytv3vo4d5b8x","c":"Yzla1IZghl2
    if(!f.tekst.value.trim()){say('Skriv hva det gjelder.',true);f.tekst.focus();return}
    if(await send({handling:'erfny',tekst:f.tekst.value,navn:f.navn.value,liste:f.liste.value,fra:FRA},'Takk! Innspillet er lagt inn.')){form.hidden=true;if(!inK({liste:f.liste.value},FK))FK='*';
      document.querySelectorAll('#efk button').forEach(b=>b.classList.toggle('on',b.dataset.k===FK));render();say('Takk! Innspillet er lagt inn.')}});
+ document.querySelector('[data-faqfilter]').addEventListener('click',()=>{setTimeout(()=>{FK='FAQ';$('efk').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.k==='FAQ'));render()},300)});
  $('efk').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;FK=b.dataset.k;$('efk').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));render()});
  $('evis').addEventListener('change',e=>{VIS=e.target.checked;render()});
  list.addEventListener('change',e=>{const art=e.target.closest('.ep');if(!art)return;const id=art.dataset.id;
